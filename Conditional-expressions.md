@@ -1,4 +1,4 @@
-Conditional expression are almost the same in most programming languages and _Sidef_ will not make an exception, so we'll have the classic <b>if</b>, <b>while</b> and <b>for</b> conditional expressions.
+Conditional expression are almost the same in most programming languages and _Sidef_ will not make an exception, so we'll have the classic `if`, `while` and `for` conditional expressions.
 
 
 ```
@@ -30,7 +30,7 @@ Also, we have the ternary operator and the <i>case and switch statements</i>:
 bool ? (true) : (false);
 ```
 
-Given/when is recommended for <i>when</i>ing real objects:
+Given/when is recommended for `when`ing real objects:
 ```
 given (someChar)
   when ('a') do { say "a" }
@@ -39,7 +39,7 @@ given (someChar)
 end
 ```
 
-Switch/case is recommended for <i>casing</i> boolean expressions:
+Switch/case is recommended for `case`ing boolean expressions:
 ```
 switch (var value = someFunction())
   case (value == 0) do {
@@ -54,7 +54,7 @@ switch (var value = someFunction())
 end;
 ```
 
-<b>case</b> and <b>when</b> methods can be used together:
+`case` and `when` methods can be used together:
 ```
 switch (var value = someFunction())
   case (value < 0) do {
