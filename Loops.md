@@ -7,6 +7,21 @@ while (true) {
 }
 ```
 
+`for` loop:
+```ruby
+for (var i = 0; i <= 10; i++) {
+   say i;
+}
+```
+
+`for`each loop:
+```
+var arr = [2, 3, 5, 7, 11];
+for arr { |item|
+    say item;
+}
+```
+
 Repetition block:
 ```ruby
 { |n|
@@ -20,21 +35,6 @@ Recursive block:
   say "Hello, World!";
   __BLOCK__.run;
 }.run;
-```
-
-`for` loop:
-```ruby
-for (var i = 0; i <= 10; i++) {
-   say i;
-}
-```
-
-Iteration over arrays:
-```
-var arr = [2, 3, 5, 7, 11];
-for arr { |item|
-    say item;
-}
 ```
 
 Things to remember:
