@@ -2,6 +2,8 @@
 
 Sidef is an interpreted programming language, written in Perl and influenced by Ruby, Go, and JavaScript.
 
+### Installation
+
 To install Sidef, download the [latest version](https://github.com/ioanaf/sidef/archive/Home.zip), unzip it and follow the installation steps:
 > `perl Build.PL`<br/>
 > `./Build test`<br/>
