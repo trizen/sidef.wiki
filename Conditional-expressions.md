@@ -76,3 +76,18 @@ end;
 >    `case` will execute the block if its argument is `true`.<br/>
 >    `when` will execute the block it its argument is the same as the given/switch argument.<br/>
 >    `given` and `switch` are synonyms.
+***
+
+When a value is found, the statement breaks automatically, but we have the `continue` keyword which will make the statement not to brake.
+
+```
+switch (1)
+   when (2-1) do {
+      say "It's 2-1";
+      continue;       # will fall through
+   }
+   when (3-2) do {
+      say "It's 3-2";
+   }
+end
+```
