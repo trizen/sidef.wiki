@@ -31,7 +31,7 @@ bool ? (true) : (false);
 ```
 
 Given/when is recommended for `when`ing real objects:
-```
+```ruby
 given (someChar)
   when ('a') do { say "a" }
   when ('b') do { say "b" }
