@@ -35,7 +35,7 @@ Given/when is recommended for `when`ing real objects:
 given (someChar)
   when ('a') do { say "a" }
   when ('b') do { say "b" }
-  default { say "None!" }
+  default { say "Unknown!" }
 end
 ```
 
