@@ -38,8 +38,8 @@ for arr { |item|
 ```
 
 Things to remember:
-1. `run` is used for running blocks of code.
-2. `for` loop is used for iteration.
-3. `while` is used to run the block as long as the condition is `true`.
-4. `|x,y,z|` is used to capture the block arguments in variables.
-5. Any block is an object, so it can be stored in variables and executed at any time.
+ 1. `run` is used for running blocks of code.
+ 2. `for` loop is used for iteration.
+ 3. `while` is used to run the block as long as the condition is `true`.
+ 4. `|x,y,z|` is used to capture the block arguments in variables.
+ 5. Any block is an object, so it can be stored in variables and executed at any time.
