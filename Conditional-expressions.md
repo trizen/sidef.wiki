@@ -40,7 +40,7 @@ end
 ```
 
 Switch/case is recommended for `case`ing boolean expressions:
-```
+```ruby
 switch (var value = someFunction())
   case (value == 0) do {
        say "Null value!";
@@ -55,7 +55,7 @@ end;
 ```
 
 `case` and `when` methods can be used together:
-```
+```ruby
 switch (var value = someFunction())
   case (value < 0) do {
        say "Negative value!";
@@ -89,5 +89,6 @@ end
 **NOTE**
 >    `case` will execute the block if its argument is `true`.<br/>
 >    `when` will execute the block it its argument is the same as the given/switch argument.<br/>
+>    `end` is optional and exists for reading purposes only.<br/>
 >    `given` and `switch` are synonyms.
 ***
