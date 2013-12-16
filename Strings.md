@@ -29,3 +29,5 @@ Most used methods are:
 .sub(/regex/, 'str')    # regexp substitution (returns a new string)
 .gsub(/regex/, 'str')   # global regexp substitution (returns a new string)
 ```
+
+For more methods, see: [String.pod](https://github.com/ioanaf/sidef/blob/master/lib/Sidef/Types/String/String.pod)
