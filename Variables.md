@@ -43,7 +43,7 @@ say x.len?;          # true
 ```
 
 Appending the `=` sign at the end of almost any operator, the variable will be changed in place:
-```
+```ruby
 var x = 5;
 x += 10;
 say x;       # prints: 15
