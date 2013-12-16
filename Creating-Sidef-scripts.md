@@ -1,6 +1,6 @@
 ### Creating the first Sidef script
 
-A Sidef script can be written in any text editor, and, by convention, it has the <i>sf</i> extension.
+A Sidef script can be written in any text editor, and, by convention, it has the **.sf** extension.
 
 The content of a simple _Hello World_ program looks like this:
 
