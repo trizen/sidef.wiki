@@ -676,8 +676,10 @@ Sidef also borrow from Perl the function-like quotes and implements some new one
 ```none
 var sstr = %q{single {} quoted string};
 var dstr = %Q«double «» quoted string»;
-var arr  = %w(word1 word2);
-var arr  = %W(double quoted words);
+var arr1 = %w(word1 word2);
+var arr2 = %W(double quoted words);
+var arr3 = <single <quoted> words>;
+var arr4 = «double «quoted» words»;
 var reg  = %r「some\h+regxp?」;
 var file = %f„filename.txt”;
 var dir  = %d‘/my/dir’;
