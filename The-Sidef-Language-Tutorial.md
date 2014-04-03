@@ -312,7 +312,7 @@ This variables are defined only if they are used anywhere inside the program.
 
 ### Block underscore variable
 
-The special underscore (`_`) variable is block-scoped and it initialized at compile-time in every block of the script. It serves very important purposes, especially inside the blocks of a method call. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator.
+The special underscore (`_`) variable is block-scoped and it is initialized at compile-time in every block of the script. It serves very important purposes, especially inside the blocks of a method call. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator.
 
 ```ruby
 [25,36,49].map {.sqrt}
