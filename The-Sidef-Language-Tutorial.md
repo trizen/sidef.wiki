@@ -445,8 +445,10 @@ To name the arguments of a block, Sidef borrows the Ruby's way of doing this, by
 
 ```ruby
 { |a, b|
+
    say a;            # prints: 1
    say b;            # prints: 2
+
 }.call(1, 2);
 ```
 
@@ -454,8 +456,10 @@ If the block is called with more arguments than it can accept, the rest of the a
 
 ```ruby
 {  |lang|
+
    say lang;                          # prints: "Sidef"
    say _.dump;                        # prints: ["Perl", "Ruby"]
+
 }.call("Sidef", "Perl", "Ruby");
 ```
 
@@ -463,7 +467,7 @@ If the block is called with more arguments than it can accept, the rest of the a
 
 Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
 
-```perl
+```ruby
 func hello (name) {
    say "Hello, #{name}!";
 }
@@ -472,7 +476,7 @@ hello("Sidef");
 ```
 
 Recursive functions:
-```perl
+```ruby
 func factorial (n) {
    (n > 1) && (
        return (n * factorial(n - 1));
@@ -494,7 +498,7 @@ Anonymous functions:
 ```
 
 Storing functions in variables:
-```perl
+```ruby
 var varFunc = func (name) {
      say "#{name} says 'Hello!'"
 };
@@ -502,7 +506,7 @@ varFunc.call('Sidef');
 ```
 
 Replacing functions:
-```perl
+```ruby
 func someFunc (name) {
    say "Hello, #{name}";
 };
