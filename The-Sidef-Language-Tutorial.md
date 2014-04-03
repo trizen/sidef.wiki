@@ -4,7 +4,7 @@ Sidef is an interpreted programming language, written in Perl and influenced by 
 
 ## Installation
 
-To install Sidef, download the [latest version](https://github.com/ioanaf/sidef/archive/Home.zip), unzip it and follow the installation steps:
+To install Sidef, download the [latest version](https://github.com/ioanaf/sidef/archive/master.zip), unzip it and follow the installation steps:
 > `perl Build.PL`<br/>
 > `./Build test`<br/>
 > `sudo ./Build install --install_path script=/usr/bin`
