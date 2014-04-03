@@ -204,6 +204,15 @@ Declaring multiple variables on the same line works exactly like expected:
 var (x, y, z) = (3.14, false, "foo");
 ```
 
+You can, also, declare variables to have some default values, which are assigned at compile-time.
+```ruby 
+var (x, y=755, z=777) = (666, 655);
+
+say x;        # prints: 666
+say y;        # prints: 655
+say z;        # prints: 777
+```
+
 ### Manipulating variables
 
 Any method applied to a variable is applied to the object stored inside the variable.<br/>
@@ -457,6 +466,29 @@ someFunc = func (name, age) {
    say "Hello, #{name}! You claim to be #{age} years old.";
 };
 someFunc("Sidef", 100);
+```
+
+### Function parameters
+
+The parameters of a function can be defined to have a default value when the function is called with a less number of arguments than required.
+
+```ruby
+func hello (name="Sidef") {
+    say "Hello, #{name}!";
+}
+
+hello();           # prints: "Hello, Sidef!"
+hello("World");    # prints: "Hello, World!"
+```
+
+The default value of the parameter is evaluated at compile-time, and it can be any expression you like, but make sure to put it inside parentheses.
+```ruby
+func add (i=(2.sqrt), j=(1/10)) {
+     i + j
+}
+
+say add();           # prints the result of sqrt(2) + 1/10
+say add(21, 21);     # prints the magic number: 42
 ```
 
 ## Loops
