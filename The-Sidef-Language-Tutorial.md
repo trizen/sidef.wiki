@@ -444,7 +444,7 @@ By default, the arguments are stored inside the underscore (`_`) special variabl
 To name the arguments of a block, Sidef borrows the Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
 
 ```ruby
-{ |a, b|
+{  |a, b|
 
    say a;            # prints: 1
    say b;            # prints: 2
@@ -461,6 +461,16 @@ If the block is called with more arguments than it can accept, the rest of the a
    say _.dump;                        # prints: ["Perl", "Ruby"]
 
 }.call("Sidef", "Perl", "Ruby");
+```
+
+### Default values of arguments
+
+If the block is called with no arguments, we might want to assume that the programmer wants to compute something by using the implicit default value. This can be assigned at compile-time, by using the special `arg=value` syntax.
+
+```ruby
+{ |a, b=1|
+  say (a + b);          # prints the result of: 9 + 1
+}.call(9);
 ```
 
 ## Functions
