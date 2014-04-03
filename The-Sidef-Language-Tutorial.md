@@ -860,13 +860,21 @@ Creating a long tree in Sidef is as simple as it can get:
 ```ruby
 var tree = 'root':'child':'grandchild':'end';
 ```
-creates a new hash which looks like this:
+creates a new `Pair` of `Pairs` which looks like this:
 ```ruby
-{ 'root' => {
-             'child' => {
-                          'grandchild' => 'end'
-                        }
-            }
+Pair.new('root',
+    Pair.new('child',
+        Pair.new('grandchild', 'end')
+    )
+)
+```
+
+For traversing the tree, you can use:
+```ruby
+while (true) {
+    say tree.first;
+    tree.second.is_a(Pair) || break;
+    tree = tree.second;
 }
 ```
 
@@ -879,7 +887,13 @@ var array_of_pairs = [
 ];
 ```
 
-Now, each element of the array is a hash with a single `key => value`.
+Now, each element of the array is a `Pair` and can be accessed by using the `first` and `second` methods:
+
+```ruby
+array_of_pairs.each { |pair|
+    say "#{pair.first} == #{pair.second}";
+}
+```
 
 ### Working with hashes
 
