@@ -412,6 +412,53 @@ assign2ref(\x, 20);
 say x;                 # prints: 20
 ```
 
+## Blocks
+
+In Sidef, a `block of code` is an object which encapsulates one or more expressions. The block is delimited by a pair of curly braces (`{}`).
+
+```ruby
+var block = {
+    say "Hello, World!";
+};
+```
+
+### Block calls
+
+Being an object, we have the possibility to call methods on it:
+
+```ruby 
+block.run;          # this runs the block (with no arguments)
+block.call(1, 2);   # this calls the block (with optional arguments)
+```
+
+### Block named arguments
+
+By default, the arguments are stored inside the underscore (`_`) special variable of the block. It is defined at compile-time in every block of the script.
+
+```ruby
+{
+   say _.dump;        # prints: [1, 2]
+}.call(1,2);
+```
+
+To name the arguments of a block, Sidef borrows the Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
+
+```ruby
+{ |a, b|
+   say a;            # prints: 1
+   say b;            # prints: 2
+}.call(1, 2);
+```
+
+If the block is called with more arguments than it can accept, the rest of the arguments are stored inside the underscore (`_`) special variable.
+
+```ruby
+{  |lang|
+   say lang;                          # prints: "Sidef"
+   say _.dump;                        # prints: ["Perl", "Ruby"]
+}.call("Sidef", "Perl", "Ruby");
+```
+
 ## Functions
 
 Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
