@@ -59,6 +59,14 @@ var x = 1+2;       # Also correct.
 There are some keywords in Sidef, which are better described as built-in functions.
 
 ```ruby
+my
+var
+func
+class
+const
+static
+define
+
 print                                    # print a list of arguments to the standard output
 println                                  # same as 'print' but with a newline character at the end
 printf                                   # formats and prints a string to the standard output
@@ -82,6 +90,7 @@ next                                     # go to the next loop iteration
 
 require                                  # load a Perl module
 include                                  # load a Sidef module
+import                                   # import a list of functions from a given module
 ```
 
 ### Unary operators
