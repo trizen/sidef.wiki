@@ -88,7 +88,7 @@ files.map{.toFile}.each { |file|
 
 ### Keywords
 
-There are some keywords in Sidef, which are better described as built-in functions.
+Initially, Sidef was intended to have no keywords, but elegance. Anyway, as it turns out, keywords can simplify some things, at the cost of can't having a variable with the same name as that of a keyword. Bellow is the list of Sidef's keywords:
 
 ```ruby
 my                                       # declare a fully dynamic run-time variable
