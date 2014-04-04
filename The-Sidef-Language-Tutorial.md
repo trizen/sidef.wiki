@@ -122,11 +122,11 @@ var original = *ref;     # dereferencing
 This objects deal with the data types in Sidef and implements the useful methods visible to the user.
 
 ```ruby
-Array
 File
 Fcntl
 Dir
 Arr Array
+Pair
 Hash
 Str String
 Num Number
@@ -320,7 +320,7 @@ The special underscore (`_`) variable is block-scoped and it is initialized at c
 ```
 
 The `.sqrt` really means `_.sqrt`, and `.to_s.say` means `_.to_s.say`.
-The code works like this: the `map` method will iterate over the anonymous array and will assign each number to the special block-variable `_`, then it will evaluate the block and will store the returned value inside a new array. When it done, the `map` method will return the new array on which we call the `each` method on with a block-argument. The `each` method, as the `map` method, will iterate over the self-array and will assign each item to the special underscore variable, then will execute the block argument which will print out the numbers (5, 6, 7) to the standard output.
+The code works like this: the `map` method will iterate over the anonymous array and will assign each number to the special block-variable `_`, then it will evaluate the block and will store the returned value inside a new array. When it done, the `map` method will return the new array on which we call the `each` method with a block-argument. The `each` method, as the `map` method, will iterate over the self-array and will assign each item to the special underscore variable, then will execute the block argument which will print out the numbers (5, 6, 7) to the standard output.
 
 ### Magic variables
 
@@ -919,6 +919,47 @@ var keys_array = hash.keys.sort({|a,b| hash[b] <=> hash[a]});
 
 For more methods, see: [Hash.pod](https://github.com/ioanaf/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
 
+## Files
+
+A `File` is a built-in type in Sidef, in the same way as a `String` or an `Array` is.
+
+Declaring a `File` object:
+```ruby
+var file1 = File.new('/tmp/abc.txt');
+var file2 = %f(/tmp/abc.txt);           # the same thing
+```
+
+Being an object, it can have some interesting methods, and it does. The following code will simply edit a file in place:
+
+```ruby
+File.new('/tmp/abc.txt').edit { |line|
+    line.gsub(/this/, 'that');              # replaces 'this' with 'that' anywhere inside the file
+};
+```
+
+### File handles
+
+A `FileHandle` object is usually returned by one of the `File.open_*` methods.
+
+```ruby
+var fh   = file.open_r;             # open the file for reading
+var bool = file.open_r(\var fh);    # same thing but returns a Boolean value
+```
+
+To read the content of a file inside a string, we can use the `.slurp` method on a `FileHandle` object:
+
+```ruby
+var content = fh.slurp;             # reads the content of the file and returns the result
+```
+
+To read one line at a time, we can use a `while`-condition loop:
+
+```ruby
+while (fh.readline(\var line)) {
+     say "[#{$.}] #{line.chomp}";
+}
+```
+
 ## Conditional expressions
 
 Conditional expression are almost the same in most programming languages and _Sidef_ will not make an exception, so we'll have the classic `if`, `while` and `for` conditional expressions.
@@ -1064,7 +1105,7 @@ while(var match = (string =~ /(\S+)/g)) {
 ## Classes
 
 Things start to get a little bit more complex. If you're not familiar with classes, you might say "_What the hell is a class?_".<br/>
-Well, a class is a just a distinct group of functions which we now call them <i>methods</i>, and a bunch of class variables.
+Well, a class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of class variables.
 
 ```ruby
 class Person (name, age, address) {
