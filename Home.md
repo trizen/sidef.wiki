@@ -56,14 +56,34 @@ var x = 1+2;       # Also correct.
 
 ### Real-world programs
 
-Here are some real-world programs written in Sidef:
+To have a feeling about the syntax of Sidef, bellow you can find some real-world programs written in Sidef:
 
+**Recursive factorial**
+
+* Find the factorial for a given `n`, using the recursive factorial function, which is defined as: `n! = n * (n-1)!`
 ```ruby
 func factorial(n=1) {
     n > 1 ? (factorial(n-1) * n) : 1;
 };
 
 say factorial(5);   # prints: 120
+```
+
+**Multi-file edit**
+
+* Edit a list of files in place, by replacing the string `"Goodbye London!"` with `"Hello New York!"`.
+```ruby
+var files = %w(
+                /tmp/a.txt
+                b.txt
+                c.txt
+              );
+
+files.map{.toFile}.each { |file|
+    say file.edit { |line|
+        line.gsub("Goodbye London!", "Hello New York!");
+    };
+}
 ```
 
 ### Keywords
