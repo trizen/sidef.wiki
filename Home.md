@@ -325,6 +325,15 @@ var x = 'o';
 x.say;                  # o
 ```
 
+By using the `:=` operator on `var`iables, we can create static variables which are assigned to them only if they are not defined.</br>
+
+```ruby
+var value = "a";
+value := "b";
+value := "c";
+say value;           # prints the first value ("a")
+```
+
 <b>RUN-TIME VARIABLES</b>
 
 They are semi-declared at compile-time, but brings into existence only at run-time. Their scope is determined based on the place on which they are declared. They are best used inside recursive functions.<br/>
@@ -399,10 +408,11 @@ lines
 
 ### Constants
 
-Sidef implements two kinds of constants (actually, three if we count the functional constants).
+Sidef implements two kinds of constants (actually, four if we count the `static` variables and the function-based constants).
 
+**const**
 
-The traditional way of creating constants in Sidef, is using the `const` keyword:
+The traditional way of creating constants in Sidef, is by using the `const` keyword:
 ```ruby
 const pi = 3.14;
 pi += 10;              # does nothing
@@ -411,29 +421,34 @@ pi = 13;               # pi is still 3.14
 pi.set_value('val');   # this changes the constant
 ```
 
-By using the `:=` operator on `var`iables, we can create static variables which are assigned to them only if they are not defined.</br>
+**define**
+
+* This keyword will define a compile-time evaluated constant and will not behave like a variable, but will point directly to the object at which it evaluated to.
 
 ```ruby
-var value = "a";
-value := "b";
-value := "c";
-say value;           # prints the first value ("a")
+define PHI   (1.25.sqrt + 0.5);
+define IHP (-(1.25.sqrt - 0.5));
+
+say (PHI**7 - IHP**7 / PHI-IHP);
 ```
 
-To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
+**static**
+
+* To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
 
 ```ruby
 func myConst (x) {
     static a = x;   # assigned only once
-    a;              # returns the value of 'a'
+    return a;       # returns the value of 'a'
 }(42);
 
 say myConst();        # prints 42
 say myConst(7);       # prints 42, regardless of arguments
 ```
 
+**func**
 
-Another way of creating constants is to use a function with no parameters:
+* Another way of creating constants is to use a function with no parameters:
 ```ruby
 func Φ { Math.sqrt(1.25) + 0.5 };
 say Φ();                # prints: 1.61803398874989484820458683436563811772
