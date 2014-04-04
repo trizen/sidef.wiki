@@ -874,7 +874,7 @@ say arr.dump;   # prints: ['sidef', 'perl', 'baz'];
 
 ### Internal representation
 
-The secret behind the implementation of arrays will not be secret anymore. Each element of an array is actually a variable which stores an object. This means that you can do anything with an array element that can be done with a `var`iable.
+Each element of an array is, actually, a variable which stores an object. This means that you can do anything with an array element that can be done with a `var`iable.
 
 ## Hashes
 
