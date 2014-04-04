@@ -1,0 +1,1159 @@
+### What is Sidef?
+
+Sidef is a modern interpreted programming language, written in Perl and influenced by Ruby, Go, and JavaScript.
+
+## Installation
+
+To install Sidef, download the [latest version](https://github.com/ioanaf/sidef/archive/master.zip), unzip it and follow the installation steps:
+> `perl Build.PL`<br/>
+> `./Build test`<br/>
+> `sudo ./Build install --install_path script=/usr/bin`
+***
+
+For packaging Sidef, run:<br/>
+> `perl Build.PL --destdir "/my/package/path" --installdirs vendor`<br/>
+> `./Build test`<br/>
+> `./Build install --install_path script=/usr/bin`
+***
+
+If the installation succeeded, you should be able to run the <i>sidef</i> command:
+> `sidef -h`
+***
+
+## Creating the first Sidef script
+
+A Sidef script can be written in any text editor, and, by convention, it has the **.sf** extension.
+
+The content of a simple _Hello World_ program looks like this:
+
+```ruby
+#!/usr/bin/sidef
+
+say "Hello, 世界";
+```
+***
+
+If we save the content in a new file, called **hello.sf**, we can execute the code by running:
+> sidef hello.sf
+***
+
+## Syntax
+
+The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are important differences compared to other programming languages syntax.
+
+In Sidef, the whitespace is relevant, especially in separating operators from objects:
+```ruby
+1+2 * 3+4;    # means: (1+2) * (3+4)
+```
+
+<br/>Be very careful at the `=` operator. It's <b>NOT</b> an operator, nor a special token. It's a method. In fact, Sidef is made only from <i>objects</i> and <i>methods</i>. I lied when I said that `+` and `*` are operators. I may write <i>operator</i>, but I really mean <i>method</i>. Keep in mind that there is no such thing as <i>operator precedence</i> in Sidef.
+
+```ruby
+var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
+var x = (1 + 2);   # Correct.
+var x = 1+2;       # Also correct.
+```
+
+### Keywords
+
+There are some keywords in Sidef, which are better described as built-in functions.
+
+```ruby
+print                                    # print a list of arguments to the standard output
+println                                  # same as 'print' but with a newline character at the end
+printf                                   # formats and prints a string to the standard output
+say                                      # alias for 'println'
+
+nil                                      # 'not initialized' value
+true                                     # boolean representation for a true value
+false                                    # boolean representation for a false value
+
+if                                       # 'if' condition
+while                                    # 'while' condition
+for                                      # 'for' loop
+foreach                                  # alias for 'for'
+try                                      # 'try/catch' statement
+switch                                   # 'switch/case' statement
+given                                    # alias for 'switch'
+continue                                 # fall-through in a 'switch/case' statement
+return                                   # stop anything and return a value from a function
+break                                    # break the current loop
+next                                     # go to the next loop iteration
+
+require                                  # load a Perl module
+include                                  # load a Sidef module
+```
+
+### Unary operators
+
+Unary operators are those operators which can take only one argument. In Sidef we have the following unary operators:
+
+```ruby
++                                        # same object
+-                                        # the negative value of a number
+~                                        # the 'not' value of a number
+&                                        # takes reference to a variable
+\                                        # alias for '&'
+*                                        # dereference
+:                                        # initializes a new hash
+!                                        # the negation of a boolean value
+```
+
+Examples:
+```ruby
+var x = 42;
+
+say +x;            #  42
+say -x;            # -42
+say ~x;            # -43
+say !(true);       # false
+
+# Create a new hash with ':'
+var hash = :(
+   "key" => "value"
+);
+
+var ref = \hash;         # referencing
+var original = *ref;     # dereferencing
+```
+
+### Core objects
+
+This objects deal with the data types in Sidef and implements the useful methods visible to the user.
+
+```ruby
+File
+Fcntl
+Dir
+Arr Array
+Pair
+Hash
+Str String
+Num Number
+Math
+Pipe
+Byte Bytes
+Chr Char
+Chrs Chars
+Bool
+Sys
+Sig
+Regex
+Time
+```
+
+Ignoring the performance differences, a string `""` is just the same thing as `String.new()`.
+
+```ruby
+[1,2,3];                   # same as: Array.new(1,2,3);
+                           # same as: 1..3;
+
+true;                      # same as: Bool.new(1);
+false;                     # same as: Bool.new();
+
+say "hello";               # same as: Sys.say("hello");
+/^some[regex]?/i;          # same as: Regex.new('^some[regex]?', 'i');
+:("key" => "value");       # same as: Hash.new("key", "value");
+```
+
+### Methods
+
+Methods are not statically defined inside the compiler, so they can be anything you like, even expressions which evaluates to a string.
+
+```ruby
+obj.method(arg);
+```
+
+There are two method separators in Sidef: `.` and `->`.
+
+```ruby
+20 + 5.sqrt;    # means: (20 + (5.sqrt))
+20 + 5->sqrt;   # means: ((20 + 5).sqrt)
+```
+
+`->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, but `.` will just apply the method on the object which precedes the dot.
+
+Space is also important in separating methods from objects:
+
+```ruby
+20 + 5 . sqrt;  # means: ((20 + 5).sqrt)
+20 + 5 sqrt;    # same as above
+```
+
+In the above example, the methods are linear and are executed sequentially.
+
+As said above, Sidef supports run-time defined methods as well, so we can write something like this when is really needed:
+```ruby
+say ( 50->( ['+', '-'][2.rand] )(30) );   # prints 20 or 80
+```
+
+When a method is not found for a given object, Sidef will warn you about this at run-time.
+
+## Variables
+
+Variables can be declared like so:
+```ruby
+var num = 42;
+var str = "42";
+var bool = true;
+```
+
+Declaring multiple variables on the same line works exactly like expected:
+
+```ruby
+var (x, y, z) = (3.14, false, "foo");
+```
+
+You can, also, declare variables to have some default values, which are assigned at compile-time.
+```ruby 
+var (x, y=755, z=777) = (666, 655);
+
+say x;        # prints: 666
+say y;        # prints: 655
+say z;        # prints: 777
+```
+
+### Manipulating variables
+
+Any method applied to a variable is applied to the object stored inside the variable.<br/>
+
+```ruby
+var x = "sidef";
+say x.toUpperCase;   # prints "SIDEF"
+```
+
+Special `!` at the end of a method changes the variable in-place (just like in Ruby):
+```ruby
+var x = "sidef";
+x.toUpperCase!;   # notice the '!'
+say x;            # prints "SIDEF"
+```
+
+Special `:` at the end of a method returns the original variable.
+```ruby
+var x = "sidef";
+x.say:.split!('').sort!.join!('');   # prints "sidef" and returns the original variable for 'split'
+say x;                               # prints "defis"
+```
+
+Special `?` at the end of a method will test the object in boolean context and returns `true` or `false`.
+```ruby
+var x = "something";
+say x.len?;          # true
+```
+
+Appending the `=` sign at the end of arithmetic operators, the variable will be changed in place:
+```ruby
+var x = 5;
+x += 10;
+say x;       # prints: 15
+```
+
+### Variable types
+
+In Sidef exists three kinds of variables: <b>static variables</b>, <b>stack variables</b> and <b>run-time</b> variables.<br/>
+
+
+<b>STATIC VARIABLES</b>
+
+This way of declaring variables is the fastest and the most efficient way, but are very rarely used. A variable of this kind is static, declared at compile-time and block-scoped.<br/>
+
+```ruby
+static someName = "Sidef";
+```
+
+<b>STACK VARIABLES</b>
+
+This variables are also declared at compile-time, but are more dynamically. They have a stack hidden inside them, which helps with recursive blocks and recursive functions.
+
+```ruby
+var x = 'o';
+
+{
+    x.say;              # o
+    var x = 'm';
+    x.say;              # m
+    {
+        x.say;          # m
+        var x = 'b';
+        x.say;          # b
+    }.run;
+    x.say;              # m
+}.run;
+
+x.say;                  # o
+```
+
+<b>RUN-TIME VARIABLES</b>
+
+They are semi-declared at compile-time, but brings into existence only at run-time. Their scope is determined based on the place on which they are declared. They are best used inside recursive functions.<br/>
+
+Run-time variable declaration:
+```ruby
+x = 23;    # x is 23
+(y = 10);  # y is undefined outside the parentheses!
+my z;      # run-time declaration, but not defined!
+```
+***
+
+### Special variables
+
+Currently, there are only two real predefined variables: `ARGV` and `ENV`.
+
+```ruby
+foreach ARGV { |arg|
+   say arg;
+}
+
+say ENV['HOME'];
+```
+
+This variables are defined only if they are used anywhere inside the program.
+
+### Block underscore variable
+
+The special underscore (`_`) variable is block-scoped and it is initialized at compile-time in every block of the script. It serves very important purposes, especially inside the blocks of a method call. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator.
+
+```ruby
+[25,36,49].map {.sqrt}
+          .each{.to_s.say};
+```
+
+The `.sqrt` really means `_.sqrt`, and `.to_s.say` means `_.to_s.say`.
+The code works like this: the `map` method will iterate over the anonymous array and will assign each number to the special block-variable `_`, then it will evaluate the block and will store the returned value inside a new array. When it done, the `map` method will return the new array on which we call the `each` method with a block-argument. The `each` method, as the `map` method, will iterate over the self-array and will assign each item to the special underscore variable, then will execute the block argument which will print out the numbers (5, 6, 7) to the standard output.
+
+### Magic variables
+
+Sidef's magic variables are directly bound to Perl's magic variables.
+
+```perl
+$/ = '';        # changes the input record separator
+$\ = "\n";      # change the output record separator
+$, = "\n";      # changes the field record separator
+say $^PERL;     # prints the path to perl executable
+```
+
+### File-handle constants
+
+This constants looks like variables, but are actually file handles.
+
+```ruby
+STDERR.print("Some error!");
+STDOUT.print("Some output...");
+STDIN.readline();  # reads a line from the standard input
+```
+
+Like in Perl, there is also the `DATA` file-handle which will point to the data stored after the `__END__` or `__DATA__` tokens.
+
+```ruby
+while (var line = DATA.readline != nil) {
+    say "=>> #{line.chomp}";
+}
+
+__DATA__
+here are
+some data
+lines
+```
+
+### Constants
+
+Sidef implements two kinds of constants (actually, three if we count the functional constants).
+
+
+The traditional way of creating constants in Sidef, is using the `const` keyword:
+```ruby
+const pi = 3.14;
+pi += 10;              # does nothing
+say pi;                # prints: 3.14
+pi = 13;               # pi is still 3.14
+pi.set_value('val');   # this changes the constant
+```
+
+By using the `:=` operator on `var`iables, we can create static variables which are assigned to them only if they are not defined.</br>
+
+```ruby
+var value = "a";
+value := "b";
+value := "c";
+say value;           # prints the first value ("a")
+```
+
+To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
+
+```ruby
+func myConst (x) {
+    static a = x;   # assigned only once
+    a;              # returns the value of 'a'
+}(42);
+
+say myConst();        # prints 42
+say myConst(7);       # prints 42, regardless of arguments
+```
+
+
+Another way of creating constants is to use a function with no parameters:
+```ruby
+func Φ { Math.sqrt(1.25) + 0.5 };
+say Φ();                # prints: 1.61803398874989484820458683436563811772
+```
+
+### Variable references
+
+Like other programming languages, Sidef is capable of taking references to variables.
+
+```ruby
+var name = "sidef";
+
+var ref = &name;        # C-like
+var ref = \name;        # Perl-like (same thing)
+
+var original = *ref;
+```
+
+Variable references are useful when passing them to functions (or methods) for assigning values.
+
+```ruby
+func assign2ref (ref, value) {
+    *ref = value;
+}
+
+var x = 10;
+assign2ref(\x, 20);
+say x;                 # prints: 20
+```
+
+## Blocks
+
+In Sidef, a `block of code` is an object which encapsulates one or more expressions. The block is delimited by a pair of curly braces (`{}`).
+
+```ruby
+var block = {
+    say "Hello, World!";
+};
+```
+
+### Block calls
+
+Being an object, we have the possibility to call methods on it:
+
+```ruby 
+block.run;          # this runs the block (with no arguments)
+block.call(1, 2);   # this calls the block (with optional arguments)
+```
+
+### Block named arguments
+
+By default, the arguments are stored inside the underscore (`_`) special variable of the block. It is defined at compile-time in every block of the script.
+
+```ruby
+{
+   say _.dump;        # prints: [1, 2]
+}.call(1,2);
+```
+
+To name the arguments of a block, Sidef borrows the Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
+
+```ruby
+{  |a, b|
+
+   say a;            # prints: 1
+   say b;            # prints: 2
+
+}.call(1, 2);
+```
+
+If the block is called with more arguments than it can accept, the rest of the arguments are stored inside the underscore (`_`) special variable.
+
+```ruby
+{  |lang|
+
+   say lang;                          # prints: "Sidef"
+   say _.dump;                        # prints: ["Perl", "Ruby"]
+
+}.call("Sidef", "Perl", "Ruby");
+```
+
+### Default values of arguments
+
+If the block is called with no arguments, we might want to assume that the programmer wants to compute something by using the implicit default value. This can be assigned at compile-time, by using the special `arg=value` syntax.
+
+```ruby
+say { |a, b=1| a + b }.call(9);        # prints the result of: 9 + 1
+```
+
+## Functions
+
+Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
+
+```ruby
+func hello (name) {
+   say "Hello, #{name}!";
+}
+
+hello("Sidef");
+```
+
+Recursive functions:
+```ruby
+func factorial (n) {
+   (n > 1) && (
+       return (n * factorial(n - 1));
+   );
+   return 1;
+}
+
+say factorial(5);     # prints: 120
+```
+
+Anonymous functions:
+```ruby
+{ # fibonacci
+    func (n) {
+        n < 2 ? n
+              : ((__FUNC__(n-2)) + (__FUNC__(n-1)));
+    }(_).to_s.say;
+} * 10;
+```
+
+Storing functions in variables:
+```ruby
+var varFunc = func (name) {
+     say "#{name} says 'Hello!'"
+};
+varFunc.call('Sidef');
+```
+
+Replacing functions:
+```ruby
+func someFunc (name) {
+   say "Hello, #{name}";
+};
+someFunc("Sidef");
+
+# Functions can be changed like variables
+someFunc = func (name, age) {
+   say "Hello, #{name}! You claim to be #{age} years old.";
+};
+someFunc("Sidef", 100);
+```
+
+### Function parameters
+
+The parameters of a function can be defined to have a default value when the function is called with a less number of arguments than required.
+
+```ruby
+func hello (name="Sidef") {
+    say "Hello, #{name}!";
+}
+
+hello();           # prints: "Hello, Sidef!"
+hello("World");    # prints: "Hello, World!"
+```
+
+The default value of the parameter is evaluated at compile-time, and it can be any expression you like, but make sure to put it inside parentheses.
+```ruby
+func add (i=(2.sqrt), j=(1/10)) {
+     i + j
+}
+
+say add();           # prints the result of sqrt(2) + 1/10
+say add(21, 21);     # prints the magic number: 42
+```
+
+## Loops
+
+Creating loops in Sidef is simple as it can get.
+
+`while` loop:
+```ruby
+while (true) {
+  println( "Sidef is looping!" );
+}
+```
+
+`for` loop:
+```ruby
+for (var i = 0; i <= 10; i++) {
+   say i;
+}
+```
+
+`for`each loop:
+```
+var arr = [2, 3, 5, 7, 11];
+for arr { |item|
+    say item;
+}
+```
+
+Repetition block:
+```ruby
+{ |n|
+  say "Hello there! (#{n})";
+} * 10;
+```
+
+Recursive block:
+```ruby
+{
+  say "Hello, World!";
+  __BLOCK__.run;
+}.run;
+```
+
+Things to remember:
+ 1. `run` is used for running blocks of code.
+ 2. `for` loop is used for iteration.
+ 3. `while` is used to run the block as long as the condition is `true`.
+ 4. `|x,y,z|` is used to capture the block arguments in variables.
+ 5. The keyword `break` will break a loop.
+ 6. Any block is an object and can be stored in variables and executed at any time.
+
+## Strings
+
+```ruby
+"I am a string"
+```
+
+A string is a group of characters which exists in the same object.<br/>
+
+```ruby
+var newStr = ("a" + "b");
+say newStr;  # prints: "ab"
+```
+
+A Sidef-string have many methods which will really help working with strings in a new exciting way.<br/>
+
+Most used methods are:
+```ruby
+.toUpperCase            # uppercase the string
+.toLowerCase            # lowercase the string
+.wordcase               # capitalize each word
+.capitalize             # capitalize the string
+.reverse                # reverse the string
+.trim()                 # removes leading and trailing whitespace
+
+.length                 # string size, in characters
+.isEmpty                # true if string has 0 length
+
+.div(N)                 # divide the string in N chunks
+.split(N)               # split the string by N characters
+.split('str')           # split the string by 'str'
+.split(/regex/)         # split the string by a regular expression
+.each{|c| ...}          # iterate over string characters
+
+.charAt(3)              # returns the character at the specified index
+.substring(beg, len)    # returns a sub-string from position beg
+.beginsWith('str')      # true if string begins with 'str'
+.endsWith('str')        # true if string ends with 'str'
+.contains('str')        # returns true if string contains 'str'
+.matches(/regex/)       # returns true if string matches the regexp
+
+.sub(/regex/, 'str')    # regexp substitution (returns a new string)
+.gsub(/regex/, 'str')   # global regexp substitution (returns a new string)
+```
+
+For more methods, see: [String.pod](https://github.com/ioanaf/sidef/blob/master/lib/Sidef/Types/String/String.pod)
+
+### String quotes
+
+Being a new programming language, Sidef has built-in support for Unicode quotes.
+
+```none
+var dstr = „double quoted”;
+var sstr = ‚single quoted’;
+```
+
+The difference between double-quoted and single-quoted strings is the following:
+ 1. double-quoted strings can interpolate code.
+    * example: `"code: #{say 'inside string'}"`
+ 2. double-quoted strings understand special escapes.
+    * example: `"\n, \t, \Q...\E"`
+
+while the single-quoted strings can't do any of this.
+
+```ruby
+say 'single\tquoted';   # prints the string as it is
+say "double\tquoted";   # replaces '\t' with a tab-character
+
+var name = "string";
+say 'single quoted #{name}';     # prints the string as it is
+say "double quoted #{name}";     # prints: "double quoted string"
+```
+
+Sidef also borrow from Perl the function-like quotes and implements some new ones:
+
+```none
+var sstr = %q{single {} quoted string};
+var dstr = %Q«double «» quoted string»;
+var arr1 = %w(word1 word2);
+var arr2 = %W(double quoted words);
+var arr3 = <single <quoted> words>;
+var arr4 = «double «quoted» words»;
+var reg  = %r「some\h+regxp?」;
+var file = %f„filename.txt”;
+var dir  = %d‘/my/dir’;
+```
+
+Simple HERE-doc support:
+```perl
+var str = <<'EOF';
+some
+text
+EOF
+```
+
+Multiple HERE-docs can be combined:
+```perl
+print(<<'EOF', "- - -\n", <<'EOT' + <<"EOD");
+1 2 3
+EOF
+4 5 6
+EOT
+7 8 9
+EOD
+```
+
+## Numbers
+
+In Sidef, numbers play an important role and are treated correspondingly. By default, the number are represented by the [Math::BigFloat](https://metacpan.org/pod/Math::BigFloat) module, which give numbers a really good precision in calculations.
+
+```ruby
+say Math.pi(100);   # The first 100 decimal digits of PI
+say 2**999;         # 535754303593133660474212524530...0214915826312193418602834034688
+```
+
+Catalan numbers:
+```ruby
+var c = [1];
+
+func catalan (n) {
+    c[n-1] := (catalan(n-1) * (4 * n - 2) / (n + 1));
+}
+
+for (0..45) { |i|
+    "%d\t%s\n".printf(i, catalan(i));
+}
+```
+
+Sidef supports the `-N` switch which can change the internal number representation of numbers.
+For example `sidef -Nfast script.sf` will use Perl's standard representation for numbers.<br/>
+
+For a faster number computation with `Math::BigFloat`, please consider installing the [Math::GMP](https://metacpan.org/pod/Math::GMP) module.
+
+The number implementations can be defined inside Sidef scripts, which are loaded at compile-time and override the value of `-N` switch.
+
+```ruby
+__USE_BIGNUM__
+say 1/17;              # 0.05882352941176470588235294117647058823529
+
+__USE_INTNUM__
+say 1/17;              # 0
+
+__USE_RATNUM__
+say 1/17;              # 1/17
+
+__USE_FASTNUM__
+say 1/17;              # 0.0588235294117647
+```
+
+## Arrays
+
+```ruby
+var array = [1, 2, 3, 4, 5];
+
+array[0] = 6;
+array[1] = 7;
+
+say array.dump;
+```
+
+Arrays are simple objects which can store other objects. In Sidef, an array can grow as long as the system memory permits it.<br/>
+
+Array autovivification:
+```ruby
+var array = [];
+array[3][4] = "hei";
+say array.dump;
+```
+
+If you're familiar with Perl, you already know about autovivification. It's the feature responsible for dynamic creation of data structures.
+
+### Array filtering
+
+As said, an array is an object, so it has methods which can take arguments and can return values or change the array in-place.<br/>
+
+`grep`ing some elements from an array:
+```ruby
+var newArr = arr.grep { _ > 10 };
+```
+
+`map`ing an array:
+```ruby
+var newArr = arr.map {|n| 2*n + n**2};
+```
+
+`sort`ing an array:
+```ruby
+# generic sort
+var newArr = arr.sort;
+
+# case insensitive sort
+var newArr = arr.sort {|a,b| a.lc <=> b.lc};
+```
+
+### Splices
+
+A splice is a sub-array, just like a sub-string is for a string.<br/>
+
+```ruby
+var arr = ["foo", "bar", "baz"];
+
+var splice = arr[0,1];
+splice[0,1] = ["sidef", "perl"];
+
+say arr.dump;   # prints: ['sidef', 'perl', 'baz'];
+```
+
+### Internal representation
+
+The secret behind the implementation of arrays will not be secret anymore. Each element of an array is actually a variable which stores an object. This means that you can do anything with an array element that can be done with a `var`iable.
+
+## Hashes
+
+Hashes are used to quickly locate a data record (e.g., a dictionary definition) given its search key.
+
+```ruby
+var hash = :(
+    "name" => "foo",
+    "age"  => -1,
+);
+```
+
+Working with hashes is just like working with arrays, but instead of number index, a string is required instead.
+
+```ruby
+say hash['name'];   # fetches the value for 'name'
+```
+
+Changing a hash value:
+```ruby
+hash['age'] = 99;
+```
+
+### Slices
+
+Just like arrays, hashes supports slices too.
+
+```ruby
+var slice = hash["key1", "key2", "key3"];
+
+# changing the value in the original hash
+slice["key1"] = 123;
+```
+
+### Trees
+
+Creating a long tree in Sidef is as simple as it can get:
+
+```ruby
+var tree = 'root':'child':'grandchild':'end';
+```
+creates a new `Pair` of `Pairs` which looks like this:
+```ruby
+Pair.new('root',
+    Pair.new('child',
+        Pair.new('grandchild', 'end')
+    )
+)
+```
+
+For traversing the tree, you can use:
+```ruby
+while (true) {
+    say tree.first;
+    tree.second.is_a(Pair) || break;
+    tree = tree.second;
+}
+```
+
+This is also useful for creating an array of pairs:
+```ruby
+var array_of_pairs = [
+    red:   9,
+    blue:  4,
+    green: 0,
+];
+```
+
+Now, each element of the array is a `Pair` and can be accessed by using the `first` and `second` methods:
+
+```ruby
+array_of_pairs.each { |pair|
+    say "#{pair.first} == #{pair.second}";
+}
+```
+
+### Working with hashes
+
+Hashes, like everything else, are objects which have many methods built-in, helping in dealing with hash tables.<br/>
+
+Sorting by value:
+```ruby
+# Sorting in ascending order
+var asc_array = hash.sort_by{|_,b| b};
+
+# Sorting in descending order
+var des_array = hash.sort_by{|_,b| b}.reverse;
+```
+
+For sorting the keys based on values, you can use traditional key-sorting:
+```ruby
+# Sorting in ascending order
+var keys_array = hash.keys.sort{|a,b| hash[a] <=> hash[b]};
+
+# Sorting in descending order
+var keys_array = hash.keys.sort{|a,b| hash[b] <=> hash[a]};
+```
+
+For more methods, see: [Hash.pod](https://github.com/ioanaf/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
+
+## Files
+
+A `File` is a built-in type in Sidef, in the same way as a `String` or an `Array` is.
+
+Declaring a `File` object:
+```ruby
+var file1 = File.new('/tmp/abc.txt');
+var file2 = %f(/tmp/abc.txt);           # the same thing
+```
+
+Being an object, it can have some interesting methods, and it does. The following code will simply edit a file in place:
+
+```ruby
+File.new('/tmp/abc.txt').edit { |line|
+    line.gsub(/this/, 'that');              # replaces 'this' with 'that' anywhere inside the file
+};
+```
+
+### File handles
+
+A `FileHandle` object is usually returned by one of the `File.open_*` methods.
+
+```ruby
+var fh   = file.open_r;             # open the file for reading
+var bool = file.open_r(\var fh);    # same thing but returns a Boolean value
+```
+
+To read the content of a file inside a string, we can use the `.slurp` method on a `FileHandle` object:
+
+```ruby
+var content = fh.slurp;             # reads the content of the file and returns the result
+```
+
+To read one line at a time, we can use a `while`-condition loop:
+
+```ruby
+while (fh.readline(\var line)) {
+     say "[#{$.}] #{line.chomp}";
+}
+```
+
+## Conditional expressions
+
+Conditional expression are almost the same in most programming languages and _Sidef_ will not make an exception, so we'll have the classic `if`, `while` and `for` conditional expressions.
+
+
+```
+if (bool) {
+
+}
+elsif (bool) {
+
+}
+else {
+
+}
+```
+
+```
+while (bool) {
+
+}
+```
+
+```
+for (var i = 0; i <= 10; i++) {
+
+}
+```
+
+Also, we have the ternary operator and the <i>case and switch statements</i>:
+```
+bool ? (true) : (false);
+```
+
+Given/when is recommended for `when`ing real objects:
+```ruby
+given (someChar)
+  when ('a') do { say "a" }
+  when ('b') do { say "b" }
+  default { say "Unknown!" }
+end
+```
+
+Switch/case is recommended for `case`ing boolean expressions:
+```ruby
+switch (var value = someFunction())
+  case (value == 0) do {
+       say "Null value!";
+  }
+  case (value < 0) do {
+       say "Negative value!";
+  }
+  default {
+       say "Positive value!";
+  }
+end;
+```
+
+`case` and `when` methods can be used together:
+```ruby
+switch (var value = someFunction())
+  case (value < 0) do {
+       say "Negative value!";
+  }
+  when (0) do {
+       say "Null value!";
+  }
+  when (1) do {
+       say "Value is: 1";
+  }
+  default {
+       say "Value is greater than 1!";
+  }
+end;
+```
+
+When a value is found, the statement breaks automatically, but we have the `continue` keyword which will make the statement not to brake.
+
+```ruby
+switch (1)
+   when (2 - 1) do {
+      say "It's 2-1.";
+      continue;       # will fall through
+   }
+   when (3 - 2) do {
+      say "It's 3-2.";
+   }
+end
+```
+
+**NOTE**
+>    `case` will execute the block if its argument is `true`.<br/>
+>    `when` will execute the block it its argument is the same as the given/switch argument.<br/>
+>    `end` is optional and exists for reading purposes only.<br/>
+>    `given` and `switch` are synonyms.
+***
+
+## Regular expressions
+
+Sidef borrows the regular expressions from Perl. Any regular expression is analyzed and compiled by Perl's regexp engine, so we have all the good stuff we are already familiar with.
+
+```ruby
+var regex = /^my+[regex]?\z/ixmsu;
+```
+
+Matching against regular expressions:
+
+```ruby
+var string = 'something';
+
+if (string =~ regex) {
+   say "Matches!";
+}
+```
+
+
+Storing the captured matches:
+```ruby
+var string = "Sidef and Perl";
+var match = (string =~ /(\w+)\h+and\h+(\w+)/);
+
+if (match.isSuccessful) {
+   var captures = match.captures;
+   say captures[0];                # prints: Sidef
+   say captures[1];                # prints: Perl
+}
+```
+
+Global matching:
+```ruby
+var string = 'Sidef <3 regular expressions';
+
+while(var match = string.gmatch(/(\S+)/)) {
+    (match.cap)[0].say;
+}
+
+# Same thing:
+while(var match = (string =~ /(\S+)/g)) {
+    (match.cap)[0].say;
+}
+```
+
+## Classes
+
+Things start to get a little bit more complex. If you're not familiar with classes, you might say "_What the hell is a class?_".<br/>
+Well, a class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of class variables.
+
+```ruby
+class Person (name, age, address) {
+    func position (self) {
+        # GPS.locate(self.address);
+    }
+
+    func increment_age (self, amount) {
+         self.age(self.age + amount);
+    }
+}
+
+var obj = Person.new("Foo", 50, "St. Bar");
+say obj.age;               # prints: 50
+say obj.name;              # prints: "Foo"
+
+obj.name("Baz");           # changes name to "Baz"
+say obj.name;              # prints: "Baz"
+
+obj.increment_age(1);      # increments age by 1
+say obj.age;               # prints: 51
+```
+
+Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't need to worry about creating separated `get_*` and `set_*` methods.
+
+## Interacting with Perl modules
+
+Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load a Perl module. If a Perl module can't be found, it will warn you about this.
+
+
+It is highly recommended to require Perl modules using a `try/catch` block.
+```ruby
+var lwp = (
+     try   { require 'LWP::UserAgent'->new('show_progress' => 1) }
+     catch { STDERR.print("Can't load the 'LWP::UserAgent' module!\n"); Sys.exit(2) }
+);
+
+var content = Str.new(lwp.get("http://www.google.com").decoded_content);
+say content.length;
+```
+
+For functional Perl modules, the undefined `->()` method should be used to denote that the module is function-oriented.
+
+```ruby
+var spec = (
+     try   { require 'File::Spec::Functions'->() }
+     catch { STDERR.print("Can't load the 'File::Spec::Functions' module!\n"); Sys.exit(2) }
+);
+
+say spec.rel2abs(spec.curdir);
+```
