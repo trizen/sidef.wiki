@@ -88,7 +88,7 @@ files.map{.toFile}.each { |file|
 
 ### Keywords
 
-Initially, Sidef was intended to have no keywords, but elegance. Anyway, as it turns out, keywords can simplify some things, at the cost of can't having a variable with the same name as that of a keyword. Bellow is the list of Sidef's keywords:
+Initially, Sidef was intended to have no keywords, but elegance. Anyway, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. Bellow is the devil's list of forbidden variable names:
 
 ```ruby
 my                                       # declare a fully dynamic run-time variable
