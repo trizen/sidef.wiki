@@ -4,7 +4,7 @@ Sidef is a modern interpreted programming language, written in Perl and influenc
 
 ## Installation
 
-To install Sidef, download the [latest version](https://github.com/ioanaf/sidef/archive/master.zip), unzip it and follow the installation steps:
+To install Sidef, download the [latest version](https://github.com/trizen/sidef/archive/master.zip), unzip it and follow the installation steps:
 > `perl Build.PL`<br/>
 > `./Build test`<br/>
 > `sudo ./Build install --install_path script=/usr/bin`
@@ -663,7 +663,7 @@ Most used methods are:
 .gsub(/regex/, 'str')   # global regexp substitution (returns a new string)
 ```
 
-For more methods, see: [String.pod](https://github.com/ioanaf/sidef/blob/master/lib/Sidef/Types/String/String.pod)
+For more methods, see: [String.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/String/String.pod)
 
 ### String quotes
 
@@ -926,7 +926,7 @@ var keys_array = hash.keys.sort{|a,b| hash[a] <=> hash[b]};
 var keys_array = hash.keys.sort{|a,b| hash[b] <=> hash[a]};
 ```
 
-For more methods, see: [Hash.pod](https://github.com/ioanaf/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
+For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
 
 ## Files
 
