@@ -75,8 +75,8 @@ say factorial(5);   # prints: 120
 ```ruby
 var files = %w(
                 /tmp/a.txt
-                b.txt
-                c.txt
+                /tmp/b.txt
+                /tmp/c.txt
               );
 
 files.map{.toFile}.each { |file|
