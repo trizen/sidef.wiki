@@ -39,14 +39,14 @@ If we save the content in a new file, called **hello.sf**, we can execute the co
 
 ## Syntax
 
-The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are important differences compared to other programming languages syntax.
+The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences.
 
 In Sidef, the whitespace is relevant, especially in separating operators from objects:
 ```ruby
 1+2 * 3+4;    # means: (1+2) * (3+4)
 ```
 
-<br/>Be very careful at the `=` operator. It's <b>NOT</b> an operator, nor a special token. It's a method. In fact, Sidef is made only from <i>objects</i> and <i>methods</i>. I lied when I said that `+` and `*` are operators. I may write <i>operator</i>, but I really mean <i>method</i>. Keep in mind that there is no such thing as <i>operator precedence</i> in Sidef.
+<br/>Be very careful at the `=` operator. It's <b>NOT</b> an operator, nor a special token. It's a method. In fact, Sidef is made only from <i>objects</i> and <i>methods</i>. I may write <i>operator</i>, but I really mean <i>method</i>. Keep in mind that there is no such thing as <i>operator precedence</i> in Sidef.
 
 ```ruby
 var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
@@ -54,18 +54,30 @@ var x = (1 + 2);   # Correct.
 var x = 1+2;       # Also correct.
 ```
 
+### Real-world programs
+
+Here are some real-world programs written in Sidef:
+
+```ruby
+func factorial(n=1) {
+    n > 1 ? (factorial(n-1) * n) : 1;
+};
+
+say factorial(5);   # prints: 120
+```
+
 ### Keywords
 
 There are some keywords in Sidef, which are better described as built-in functions.
 
 ```ruby
-my
-var
-func
-class
-const
-static
-define
+my                                       # declare a fully dynamic run-time variable
+var                                      # declare a semi-dynamic variable, with a stack
+func                                     # declare a function
+class                                    # declare a class
+const                                    # declare a run-time static constant
+static                                   # declare a run-time static variable
+define                                   # declare a compile-time static constant
 
 print                                    # print a list of arguments to the standard output
 println                                  # same as 'print' but with a newline character at the end
