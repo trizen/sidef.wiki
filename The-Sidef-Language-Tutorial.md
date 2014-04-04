@@ -911,10 +911,10 @@ var des_array = hash.sort_by{|_,b| b}.reverse;
 For sorting the keys based on values, you can use traditional key-sorting:
 ```ruby
 # Sorting in ascending order
-var keys_array = hash.keys.sort({|a,b| hash[a] <=> hash[b]});
+var keys_array = hash.keys.sort{|a,b| hash[a] <=> hash[b]};
 
 # Sorting in descending order
-var keys_array = hash.keys.sort({|a,b| hash[b] <=> hash[a]});
+var keys_array = hash.keys.sort{|a,b| hash[b] <=> hash[a]};
 ```
 
 For more methods, see: [Hash.pod](https://github.com/ioanaf/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
