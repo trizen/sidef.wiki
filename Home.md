@@ -410,7 +410,7 @@ lines
 
 Sidef implements two kinds of constants (actually, four if we count the `static` variables and the function-based constants).
 
-**const**
+* **const**
 
 The traditional way of creating constants in Sidef, is by using the `const` keyword:
 ```ruby
@@ -421,9 +421,9 @@ pi = 13;               # pi is still 3.14
 pi.set_value('val');   # this changes the constant
 ```
 
-**define**
+* **define**
 
-* This keyword will define a compile-time evaluated constant and will not behave like a variable, but will point directly to the object at which it evaluated to.
+This keyword will define a compile-time evaluated constant and will not behave like a variable, but will point directly to the object at which it evaluated to.
 
 ```ruby
 define PHI   (1.25.sqrt + 0.5);
@@ -432,9 +432,9 @@ define IHP (-(1.25.sqrt - 0.5));
 say (PHI**7 - IHP**7 / PHI-IHP);
 ```
 
-**static**
+* **static**
 
-* To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
+To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
 
 ```ruby
 func myConst (x) {
@@ -446,9 +446,9 @@ say myConst();        # prints 42
 say myConst(7);       # prints 42, regardless of arguments
 ```
 
-**func**
+* **func**
 
-* Another way of creating constants is to use a function with no parameters:
+Another way of creating constants is to use a function with no parameters:
 ```ruby
 func Φ { Math.sqrt(1.25) + 0.5 };
 say Φ();                # prints: 1.61803398874989484820458683436563811772
