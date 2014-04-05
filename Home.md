@@ -20,6 +20,24 @@ If the installation succeeded, you should be able to run the <i>sidef</i> comman
 > `sidef -h`
 ***
 
+## Run Sidef without installing it
+
+It is possible to run Sidef without to have to install it. If you're using a Linux OS, all you need to do is to execute the following commands:
+
+```bash
+wget 'https://github.com/trizen/sidef/archive/master.zip' -O 'master.zip'
+unzip 'master.zip'
+cd 'sidef-master/bin/'
+perl sidef -v
+```
+
+The above lines will download and unpack the latest version of Sidef and will execute the `bin/sidef` script which will print the current version of the language.
+
+To run a script, run:
+```bash
+perl sidef ../scripts/sierpinski_carpet.sf
+```
+
 ## Creating the first Sidef script
 
 A Sidef script can be written in any text editor, and, by convention, it has the **.sf** extension.
