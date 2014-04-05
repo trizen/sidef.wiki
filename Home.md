@@ -33,7 +33,7 @@ perl sidef -v
 
 The above lines will download and unpack the latest version of Sidef and will execute the `bin/sidef` script which will print the current version of the language.
 
-To run a script, run:
+To execute a Sidef script, run:
 ```bash
 perl sidef ../scripts/sierpinski_carpet.sf
 ```
