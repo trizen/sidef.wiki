@@ -1,6 +1,6 @@
 ### What is Sidef?
 
-Sidef is a modern interpreted programming language, written in Perl and influenced by Ruby, Go, and JavaScript.
+Sidef is a dynamic typed, modern, interpreted programming language, written in Perl and influenced by Ruby, Go, and JavaScript.
 
 ## Installation
 
