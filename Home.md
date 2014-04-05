@@ -796,7 +796,7 @@ for (0..45) { |i|
 Sidef supports the `-N` switch which can change the internal number representation of numbers.
 For example `sidef -Nfast script.sf` will use Perl's standard representation for numbers.<br/>
 
-For a faster number computation with `Math::BigFloat`, please consider installing the [Math::GMP](https://metacpan.org/pod/Math::GMP) module.
+For a faster number computation with `Math::BigFloat`, please consider installing the [Math::BigInt::GMP](https://metacpan.org/pod/Math::BigInt::GMP) module.
 
 The number implementations can be defined inside Sidef scripts, which are loaded at compile-time and override the value of `-N` switch.
 
