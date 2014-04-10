@@ -22,7 +22,7 @@ If the installation succeeded, you should be able to run the <i>sidef</i> comman
 
 ## Run Sidef without installing it
 
-It is possible to run Sidef without to have to install it. If you're using a Linux OS, all you need to do is to execute the following commands:
+It is possible to run Sidef without to have to install it. If you're using a Unix-like OS, all you need to do is to execute the following commands:
 
 ```bash
 wget 'https://github.com/trizen/sidef/archive/master.zip' -O 'master.zip'
