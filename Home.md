@@ -654,10 +654,18 @@ for (var i = 0; i <= 10; i++) {
 ```
 
 `for`each loop:
-```
-var arr = [2, 3, 5, 7, 11];
+```ruby
+var arr = 1..5;
 for arr { |item|
     say item;
+}
+```
+
+Array `each` method:
+```ruby
+var arr = 1..5;
+arr.each { |i|
+    say i**2;
 }
 ```
 
