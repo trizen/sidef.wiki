@@ -414,7 +414,7 @@ STDIN.readline();  # reads a line from the standard input
 Like in Perl, there is also the `DATA` file-handle which will point to the data stored after the `__END__` or `__DATA__` tokens.
 
 ```ruby
-while (var line = DATA.readline != nil) {
+while (DATA.readline(\var line)) {
     say "=>> #{line.chomp}";
 }
 
