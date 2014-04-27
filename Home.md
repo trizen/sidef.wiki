@@ -801,7 +801,7 @@ EOD
 
 ## Numbers
 
-In Sidef, numbers play an important role and are treated correspondingly. By default, the number are represented by the [Math::BigFloat](https://metacpan.org/pod/Math::BigFloat) module, which give numbers a really good precision in calculations.
+In Sidef, numbers play an important role and are treated correspondingly. By default, the numbers are represented by the [Math::BigFloat](https://metacpan.org/pod/Math::BigFloat) module, which gives them a really good precision in calculations.
 
 ```ruby
 say Math.pi(100);   # The first 100 decimal digits of PI
