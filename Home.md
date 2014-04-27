@@ -155,7 +155,8 @@ Unary operators are those operators which can take only one argument. In Sidef w
 \                                        # alias for '&'
 *                                        # dereference
 :                                        # initializes a new hash
-!                                        # the negation of a boolean value
+!                                        # the negation of a Boolean value
+?                                        # tests its argument in Boolean context
 ```
 
 Examples:
@@ -166,6 +167,7 @@ say +x;            #  42
 say -x;            # -42
 say ~x;            # -43
 say !(true);       # false
+say ?1;            # true
 
 # Create a new hash with ':'
 var hash = :(
