@@ -1309,8 +1309,6 @@ my $name = $term->readline("What is your name?\n> ");
 }
 CODE
 
-# The stucture is automatically converted
-# into a strucuture that Sidef understands
 var struct = Sys.eval(perl_code);
 
 print <<"EOT";
