@@ -430,7 +430,7 @@ lines
 
 ### Constants
 
-Sidef implements two kinds of constants (actually, four if we count the `static` variables and the function-based constants).
+Sidef implements three kinds of constants (actually, five if we count the `static` variables and the function-based constants).
 
 * **const**
 
