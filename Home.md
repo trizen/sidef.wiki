@@ -456,7 +456,7 @@ say (PHI**7 - IHP**7 / PHI-IHP);
 
 * **enum**
 
-`enum` can automatically declare and assign a list of constants in ascending order, starting with 0:
+`enum` can automatically declare and assign a list of constants with ascending numeric values (starting with 0):
 
 ```ruby
 enum |Black, White|;
