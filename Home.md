@@ -931,7 +931,7 @@ multi_arr.each { |x,y|
 }
 ```
 
-The output is:
+which outputs:
 ```
 1 2
 3 4
@@ -1067,14 +1067,70 @@ File.new('/tmp/abc.txt').edit { |line|
 };
 ```
 
-### File handles
+### File info
 
-A `FileHandle` object is usually returned by one of the `File.open_*` methods.
+Here is a list with the most important methods which verifies some attributes of the file.
+
+```ruby
+file.exists;       # true if file exists
+file.size;         # size of the file
+file.is_emtpy;     # true if size is zero
+file.is_dir;       # true if file is a directory
+file.is_readable;  # true if file is readable
+file.is_link;      # true if file is a link
+file.is_text;      # true if file is a text-file
+```
+
+Some more information can be achieved by using the `stat` or `lstat` method:
+
+```ruby
+var info = file.stat;    # or 'lstat'
+say info.atime;
+say info.mtime;
+say info.ctime;
+say info.size;
+```
+
+Information related to the self object file:
+
+```ruby
+file.name;        # the original name of the file
+file.base;        # the base name of the file
+file.abs;         # the absolute path the file
+file.dir;         # the parent directory of the file
+```
+
+### Manipulating files
+
+We can also delete and rename files and do other things to files.
+
+```ruby
+file.rename("new-name.ext");       # rename file
+file.move("new-name.ext");         # rename file safer
+file.copy("new-name.ext");         # copy file
+file.unlink;                       # delete file
+file.touch;                        # create file if it doesn't exists
+file.chmod(0666);                  # change the permissions
+file.utime(atime, mtime);          # change the access and modification times
+```
+
+### Open files
+
+A `File` object has a main `open` method which is directly bound to Perl's `open` function.
+
+```ruby
+file.open('<:utf8', &var fh, &var err)
+     || "Can't open file #{file}: #{err}\n".die;
+```
+
+A simpler interface is provided by the `open_*` methods:
 
 ```ruby
 var fh   = file.open_r;             # open the file for reading
 var bool = file.open_r(\var fh);    # same thing but returns a Boolean value
 ```
+
+### File handles
 
 To read the content of a file inside a string, we can use the `.slurp` method on a `FileHandle` object:
 
