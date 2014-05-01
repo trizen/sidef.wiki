@@ -1288,3 +1288,43 @@ var spec = (
 
 say spec.rel2abs(spec.curdir);
 ```
+
+## Inlining Perl code in Sidef
+
+`Sys.eval()` can evaluate arbitrary Perl code and convert the result into a Sidef data structure which can be used later in your program.
+
+```ruby
+var perl_code = <<'CODE';
+use Term::ReadLine;
+
+# Read user input
+my $term = Term::ReadLine->new("Input");
+my $name = $term->readline("What is your name?\n> ");
+
+# Return a HASH structure
+{
+  name => $name,
+  data => {x => [1, 1], y => [9, 9]},
+  lens => [80, 10, 30],
+}
+CODE
+
+# The stucture is automatically converted
+# into a strucuture that Sidef understands
+var struct = Sys.eval(perl_code);
+
+print <<"EOT";
+
+Hello, #{struct['name']}!
+
+Here is some data for you:
+  Lens: #{struct['lens'].dump}
+  x[0]: #{struct['data']['x'][0]}
+  y[1]: #{struct['data']['y'][1]}
+
+#{struct['data'].dump}
+
+[x + y]: #{struct['data']['x'].sum + struct['data']['y'].sum}
+EOT
+
+```
