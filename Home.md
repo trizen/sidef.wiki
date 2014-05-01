@@ -913,7 +913,7 @@ A multi-array is an object which incorporates one or more arrays of the same len
 var multi_arr = [1,3]:[2,4];
 ```
 
-Now, the `multi_arr` contains two arrays. We can iterate over each element, using the `each` method:
+Now, the `multi_arr` contains two arrays. We can iterate over each pair, using the `each` method:
 
 ```ruby
 multi_arr.each { |x,y|
@@ -931,8 +931,8 @@ To combine more than two arrays, we need to use one of the following methods:
 
 ```ruby
 MultiArr.new([1, 2, 3],
-	     [4, 5, 6],
-	     [7, 8, 9])
+             [4, 5, 6],
+             [7, 8, 9])
 ```
 
 or
