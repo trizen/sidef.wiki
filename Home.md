@@ -115,7 +115,8 @@ func                                     # declare a function
 class                                    # declare a class
 const                                    # declare a run-time static constant
 static                                   # declare a run-time static variable
-define                                   # declare a compile-time static constant
+define                                   # declare and assign a compile-time static constant
+enum                                     # declare and assign a list of constants with distinct numbers
 
 print                                    # print a list of arguments to the standard output
 println                                  # same as 'print' but with a newline character at the end
@@ -244,12 +245,12 @@ Space is also important in separating methods from objects:
 
 In the above example, the methods are linear and are executed sequentially.
 
-As said above, Sidef supports run-time defined methods as well, so we can write something like this when is really needed:
+There is also support for run-time defined methods, so we can write something like this when is really needed:
 ```ruby
 say ( 50->( ['+', '-'][2.rand] )(30) );   # prints 20 or 80
 ```
 
-When a method is not found for a given object, Sidef will warn you about this at run-time.
+If method is not found for a given object, Sidef will warn you about this at run-time.
 
 ## Variables
 
@@ -451,6 +452,16 @@ define PHI   (1.25.sqrt + 0.5);
 define IHP (-(1.25.sqrt - 0.5));
 
 say (PHI**7 - IHP**7 / PHI-IHP);
+```
+
+* **enum**
+
+`enum` can automatically declare and assign a list of constants in ascending order, starting with 0:
+
+```ruby
+enum |Black, White|;
+say Black;             # prints: 0
+say White;             # prints: 1
 ```
 
 * **static**
@@ -888,22 +899,22 @@ var newArr = arr.sort;
 var newArr = arr.sort {|a,b| a.lc <=> b.lc};
 ```
 
-### Splices
+### Slices
 
-A splice is a sub-array, just like a sub-string is for a string.<br/>
+A slice is a sub-array, just like a sub-string is for a string, except that any change inside a slice is visible inside the original array.
 
 ```ruby
 var arr = ["foo", "bar", "baz"];
 
-var splice = arr[0,1];
-splice[0,1] = ["sidef", "perl"];
+var slice = arr[0,1];
+slice[0,1] = ["sidef", "perl"];
 
 say arr.dump;   # prints: ['sidef', 'perl', 'baz'];
 ```
 
 ### Internal representation
 
-Each element of an array is, actually, a variable which stores an object. This means that you can do anything with an array element that can be done with a `var`iable.
+Each element of an array is, actually, a variable which stores an object. This means that you can do everything with an array element that can be done with a `var`iable.
 
 ### Multi-arrays
 
