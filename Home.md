@@ -187,6 +187,7 @@ File
 Fcntl
 Dir
 Arr Array
+MultiArray
 Pair
 Hash
 Str String
@@ -903,6 +904,41 @@ say arr.dump;   # prints: ['sidef', 'perl', 'baz'];
 ### Internal representation
 
 Each element of an array is, actually, a variable which stores an object. This means that you can do anything with an array element that can be done with a `var`iable.
+
+### Multi-arrays
+
+A multi-array is an object which incorporates one or more arrays of the same length.
+
+```ruby
+var multi_arr = [1,3]:[2,4];
+```
+
+Now, the `multi_arr` contains two arrays. We can iterate over each element, using the `each` method:
+
+```ruby
+multi_arr.each { |x,y|
+    say "#{x} #{y}";
+}
+```
+
+The output is:
+```
+1 2
+3 4
+```
+
+To combine more than two arrays, we need to use one of the following methods:
+
+```ruby
+MultiArr.new([1, 2, 3],
+	     [4, 5, 6],
+	     [7, 8, 9])
+```
+
+or
+```ruby
+[1,2,3].pair_with([4,5,6],[7,8,9]);
+```
 
 ## Hashes
 
