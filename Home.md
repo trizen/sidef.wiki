@@ -1290,16 +1290,16 @@ while(var match = (string =~ /(\S+)/g)) {
 
 ## Classes
 
-Things start to get a little bit more complex. If you're not familiar with classes, you might say "_What the hell is a class?_".<br/>
+Things start to get a little bit more complex. If you're not familiar with classes, you might say "_What the heck is a class?_".<br/>
 Well, a class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of class variables.
 
 ```ruby
 class Person (name, age, address) {
-    func position (self) {
+    method position {
         # GPS.locate(self.address);
     }
 
-    func increment_age (self, amount) {
+    method increment_age(amount) {
          self.age(self.age + amount);
     }
 }
@@ -1307,6 +1307,7 @@ class Person (name, age, address) {
 var obj = Person.new("Foo", 50, "St. Bar");
 say obj.age;               # prints: 50
 say obj.name;              # prints: "Foo"
+say obj.address;           # prints: "St. Bar"
 
 obj.name("Baz");           # changes name to "Baz"
 say obj.name;              # prints: "Baz"
@@ -1316,6 +1317,101 @@ say obj.age;               # prints: 51
 ```
 
 Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't need to worry about creating separated `get_*` and `set_*` methods.
+
+Another interesting feature is the definition of methods at run-time (this feature needs `Data::Dump`):
+```ruby
+class Formatter(text) {
+    static colors = Hash.new(
+           black   => "000",
+           red     => "f00",
+           green   => "0f0",
+           yellow  => "ff0",
+           blue    => "00f",
+           white   => "fff",
+    );
+
+    colors.each { |name, code|
+        __CLASS__ += ('in_' + name, method {
+            %Q(<span style="color: ##{code}">#{self.text}</span>")
+        });
+    };
+}
+
+var a = Formatter("RO");
+var b = Formatter("MÂN");
+var c = Formatter("IA");
+
+say a.in_blue;
+say b.in_yellow;
+say c.in_red;
+```
+
+Methods can have variable-like names (`a`, `hello`, etc...), or operator-like names (`+`, `**`, etc...).
+
+Two special methods are `AUTOLOAD` and `CHECK` which are called by the following rules:
+
+- AUTOLOAD: 
+  * is called only when the called method is not defined inside the class;
+
+- CHECK:
+  * is called before the called method gets called;
+  * the called method will get called only if the returned value of this method is `true`;
+
+Here is an example which illustrates this features:
+```ruby
+class Store(products) {
+
+    # buy method -- buy a product
+    method buy(product) {
+        say "You bought: #{product}";
+        return self.products[product]['price'];
+    }
+
+    # return method -- return a product
+    method return(product) {
+        say "You returned: #{product}";
+        return self.products[product]['rprice'];
+    }
+
+    # CHECK method -- this method is called before calling the real methods
+    method CHECK(action, product) {
+        self.products.exists(product) || (
+            say "We don't have this product: #{product}";
+            return false;
+        );
+
+        if (action == 'buy') {
+            self.products[product]['stock'] > 0  || (
+                say "Stock of product '#{product}' is empty.";
+                return false;
+            );
+        }
+
+        return true;
+    }
+
+    # AUTOLOAD method -- this method is called when a method is not defined
+    method AUTOLOAD(action, product) {
+        say "You may not '#{action}' product '#{product}'";
+    }
+};
+
+# A list of products
+var products = :(
+    milk => :(price => 1.25, stock => 1, rprice => 1.05),
+    beer => :(price => 2.05, stock => 0, rprice => 1.80),
+    soda => :(price => 1.40, stock => 3, rprice => 1.10),
+);
+
+# Init the store (with products)
+var store = Store(products);
+
+store.buy('milk');              # prints: "You bought: milk"
+store.buy('beer');              # prints: "Stock of product 'beer' is empty."
+store.return('milk');           # prints: "You returned: milk"
+store.buy('wine');              # prints: "We don't have this product: wine"
+store.steal('soda');            # prints: "You may not 'steal' product 'soda'"
+```
 
 ## Interacting with Perl modules
 
