@@ -1318,7 +1318,7 @@ say obj.age;               # prints: 51
 
 Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't need to worry about creating separated `get_*` and `set_*` methods.
 
-Another interesting feature is the definition of methods at run-time (this feature needs `Data::Dump`):
+Another interesting feature is the definition of methods at run-time (this feature requires the `Data::Dump` module):
 ```ruby
 class Formatter(text) {
     static colors = Hash.new(
@@ -1332,7 +1332,7 @@ class Formatter(text) {
 
     colors.each { |name, code|
         __CLASS__ += ('in_' + name, method {
-            %Q(<span style="color: ##{code}">#{self.text}</span>")
+            %Q(<span style="color: ##{code}">#{self.text}</span>)
         });
     };
 }
