@@ -1178,7 +1178,7 @@ for (var i = 0; i <= 10; i++) {
 ```
 
 Also, we have the ternary operator and the <i>case and switch statements</i>:
-```
+```ruby
 bool ? (true) : (false);
 ```
 
