@@ -1153,8 +1153,7 @@ while (fh.readline(\var line)) {
 
 Conditional expression are almost the same in most programming languages and _Sidef_ will not make an exception, so we'll have the classic `if`, `while` and `for` conditional expressions.
 
-
-```
+```ruby
 if (bool) {
 
 }
@@ -1166,13 +1165,13 @@ else {
 }
 ```
 
-```
+```ruby
 while (bool) {
 
 }
 ```
 
-```
+```ruby
 for (var i = 0; i <= 10; i++) {
 
 }
