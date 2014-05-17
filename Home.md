@@ -38,6 +38,9 @@ To execute a Sidef script, run:
 perl sidef ../scripts/sierpinski_carpet.sf
 ```
 
+You can, also, add the following alias to your `~/.bashrc`:
+`alias sidef="/path/to/bin/sidef"`
+
 ## Creating the first Sidef script
 
 A Sidef script can be written in any text editor, and, by convention, it has the **.sf** extension.
