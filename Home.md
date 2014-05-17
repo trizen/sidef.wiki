@@ -54,7 +54,7 @@ say "Hello, 世界";
 ```
 ***
 
-If we save the content in a new file, called **hello.sf**, we can execute the code by running:
+If we save the content in a new file called **hello.sf**, we can execute the code by running:
 > sidef hello.sf
 ***
 
