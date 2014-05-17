@@ -237,7 +237,7 @@ There are two method separators in Sidef: `.` and `->`.
 20 + 5->sqrt;   # means: ((20 + 5).sqrt)
 ```
 
-`->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, but `.` will just apply the method on the object which precedes the dot.
+`->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
 
 Space is also important in separating methods from objects:
 
