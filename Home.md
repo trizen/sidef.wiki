@@ -350,13 +350,10 @@ var x = 'o';
 x.say;                  # o
 ```
 
-By using the `:=` operator on `var`iables, we can create static variables which are assigned to them only if they are not defined.</br>
-
+Declaration of a `var`iable is by using the `var` keyword:
 ```ruby
-var value = "a";
-value := "b";
-value := "c";
-say value;           # prints the first value ("a")
+var name = "Sidef";
+say name;              # prints: 'Sidef'
 ```
 
 <b>RUN-TIME VARIABLES</b>
