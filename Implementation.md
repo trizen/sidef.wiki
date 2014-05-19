@@ -104,7 +104,77 @@ foreach my $statement (@{$structure->{main}}) {
 }
 ```
 
-This is simple. Let's look at some more complicated code which includes more features of the language:
+***
+
+### Parsing of objects:
+
+The **object-phase** parses all the objects of the language.
+
+* Data types:
+```ruby
+'abc';               # string
+false;               # bool
+1234.56;             # number
+[1,2,3,4];           # array
+/^[a-z_]+/;          # regex
+```
+_...and other data types._
+
+This phase also includes some abstract objects, like `if`, `while`, `break`, `return`, etc..., which are not data types, but are objects.
+
+To parse an abstract object, the parser does not consume its input. It looks ahead of a keyword and returns the corresponding Perl object.
+
+After the _object-phase_ comes the _method-phase_, and while we are still at the same position, the method will have same name as that of the self-object.
+
+Let's parse the following `return` statement:
+```ruby
+return('abc');
+```
+
+* Object-phase:
+```ruby
+Input:    return('abc');
+Output:   Sidef::Types::Block::Return->new;
+```
+
+* Structure:
+```perl
+{
+    self => Sidef::Types::Block::Return->new
+}
+```
+
+* Method-phase:
+```ruby
+Input:    return('abc');
+Output:   'return'
+```
+
+* Structure:
+```perl
+{
+    call => [{method => 'return'}],
+    self => Sidef::Types::Block::Return->new
+}
+```
+
+* Method argument-phase:
+```ruby
+Input:    ('abc');
+Output:   Sidef::Types::String::String->new('abc')
+```
+
+* Structure:
+```perl
+{
+    call => [{method => 'return', arg => [Sidef::Types::String::String->new('abc')]}],
+    self => Sidef::Types::Block::Return->new
+}
+```
+
+***
+
+Let's look at some more complicated code which includes more features of the language:
 ```ruby
 func fib(n) {
     if (n < 2) { return n };
