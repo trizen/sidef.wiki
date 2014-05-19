@@ -350,7 +350,7 @@ var x = 'o';
 x.say;                  # o
 ```
 
-Declaration of a `var`iable is by using the `var` keyword:
+To declare a _stack-variable_, use the `var` keyword:
 ```ruby
 var name = "Sidef";
 say name;              # prints: 'Sidef'
