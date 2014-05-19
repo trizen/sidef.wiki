@@ -73,7 +73,7 @@ The method separators are `.` and `->`. In our code, we have `.` which tells us 
 }
 ```
 
-If we encounter `;` we know that this is the end of an expression, so we start over, expecting an object, but we encounter the of code, so we are done with parsing. We make some checks (and some optimizations, optionally), and return the data structure:
+If we encounter `;` we know that this is the end of an expression, so we start over, expecting an object, but we encounter the end of code, so we are done with parsing. We make some checks (and some optimizations, optionally), and return the data structure:
 ```perl
 my $structure = {
     main => [
