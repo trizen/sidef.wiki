@@ -122,35 +122,35 @@ _...and other data types._
 
 This phase also includes some abstract objects, like `if`, `while`, `break`, `return`, etc..., which are not data types, but are objects.
 
-To parse an abstract object, the parser does not consume its input. It looks ahead of a keyword and returns the corresponding Perl object.
+To parse an abstract object, the parser does not consume its input. It looks ahead for a keyword and returns the corresponding Perl object.
 
 After the _object-phase_ comes the _method-phase_, and while we are still at the same position, the method will have same name as that of the self-object.
 
-Let's parse the following `return` statement:
+To understand this process, let's parse the following `return` statement:
 ```ruby
 return('abc');
 ```
 
-* Object-phase:
+1. The parser enters the _object-phase_:
 ```ruby
 Input:    return('abc');
 Output:   Sidef::Types::Block::Return->new;
 ```
 
-* Structure:
+* Structure after the _object-phase_:
 ```perl
 {
     self => Sidef::Types::Block::Return->new
 }
 ```
 
-* Method-phase:
+2. The parser enters the _method-phase_:
 ```ruby
 Input:    return('abc');
 Output:   'return'
 ```
 
-* Structure:
+* Structure after the _method-phase_:
 ```perl
 {
     call => [{method => 'return'}],
@@ -158,13 +158,13 @@ Output:   'return'
 }
 ```
 
-* Method argument-phase:
+3. After the _method-phase_, the parser enters the _argument-phase_:
 ```ruby
 Input:    ('abc');
 Output:   Sidef::Types::String::String->new('abc')
 ```
 
-* Structure:
+* Final structure of the `return` statement:
 ```perl
 {
     call => [{method => 'return', arg => [Sidef::Types::String::String->new('abc')]}],
