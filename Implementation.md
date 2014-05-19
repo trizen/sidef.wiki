@@ -87,7 +87,7 @@ my $structure = {
 
 `main` is the default name for the main namespace which will get executed first.
 
-Next, the data structure is sent to the executor which will traverse the structure and call the methods on the `self` objects. First, it starts in the `main` namespace and iterates over statements. If a `self` object is encountered, it checks if it does have to `call` some methods on it. In our case, it does have to call the `say` method.
+Next, the data structure is sent to the executor which will traverse the structure and call the methods on the `self` objects. First, it starts in the `main` namespace and iterates over statements. If a `self` object is encountered, it checks if it does have to `call` some methods. In our case, it does have to call the `say` method.
 
 A basic implementation of the executor looks like this:
 ```perl
