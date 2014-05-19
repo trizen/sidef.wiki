@@ -91,9 +91,9 @@ Next, the data structure is sent to the executor which will traverse the structu
 
 A basic implementation of the executor looks like this:
 ```perl
-foreach $statement (@{$structure->{main}}) {
+foreach my $statement (@{$structure->{main}}) {
     if (exists $statement->{self}) {
-        $self = $statement->{self};
+        my $self = $statement->{self};
         if (exists $statement->{call}) {
             foreach my $call (@{$statement->{call}}) {
                 my $method = $call->{method};
@@ -108,7 +108,7 @@ This is simple. Let's look at some more complicated code which includes more fea
 ```ruby
 func fib(n) {
     if (n < 2) { return n };
-     fib(n-2) + fib(n-2);
+     fib(n-2) + fib(n-1);
 }
 ```
 
