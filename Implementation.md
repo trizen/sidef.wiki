@@ -164,7 +164,7 @@ Input:    ('abc');
 Output:   Sidef::Types::String::String->new('abc')
 ```
 
-* Final structure of the `return` statement:
+* The final structure of the `return` statement:
 ```perl
 {
     call => [{method => 'return', arg => [Sidef::Types::String::String->new('abc')]}],
