@@ -1,0 +1,119 @@
+This page tries to describe the actual implementation of Sidef language and how the some code is parsed and executed, along with other internal details of the language.
+
+- The most elementary data types of Sidef, are:
+ - bool
+ - nil
+ - string
+ - number
+ - char
+ - byte
+ - regexp
+ - file
+ - directory
+ - pipe
+
+- From this types, more complex types can be created, like:
+ - array
+ - pair
+ - chars
+ - bytes
+ - hash
+ - block
+ - file handle
+ - file stat
+ - directory handle
+ - pipe handle
+
+The elementary types are created at at compile-time, while the complex types brings into existence only at run-time. To understand how the parser works, please assume the following code:
+```ruby
+'this is a string'.say;
+```
+
+The main phase of the parser is the object-phase in which it expects and object which can be an elementary data type or any other expression that returns an object.
+
+The Perl code for the `String` object looks like this:
+```perl
+package Sidef::Types::String::String {
+    sub new {
+        my (undef, $str) = @_;
+        bless \$str;
+    }
+
+   # ... more methods here ...
+
+    sub say {
+        my ($self) = @_;
+        print "$$self\n";
+    }
+}
+```
+
+The parser starts from the beginning of the provided code and looks for an object. When `'` is encountered, it already knows that this must be a string, so it returns a new string object:
+```perl
+Sidef::Types::String::String->new('this is a string');
+```
+
+The position is advanced with the length of the string, and the object is then appended to the data structure, as:
+```perl
+{
+    self => Sidef::Types::String::String->new('this is a string')
+}
+```
+
+Now, the parser enter another phase where it expects one or more methods for the `self` object:
+```ruby
+.say;
+```
+
+The method separators are `.` and `->`. In our code, we have `.` which tells us that we have to call the following method on the object that precedes the dot, so we add the method to the data structure as:
+```perl
+{
+    call => [{method => 'say'}],
+    self => Sidef::Types::String::String->new('this is a string')
+}
+```
+
+If we encounter `;` we know that this is the end of an expression, so we start over, expecting an object, but we encounter the of code, so we are done with parsing. We make some checks (and some optimizations, optionally), and return the data structure:
+```perl
+my $structure = {
+    main => [
+        {
+            call => [{method => 'say'}],
+            self => Sidef::Types::String::String->new('this is a string'),
+        }
+    ]
+};
+```
+
+`main` is the default name for the main namespace which will get executed first.
+
+Next, the data structure is sent to the executor which will traverse the structure and call the methods on the `self` objects. First, it starts in the `main` namespace and iterates over statements. If a `self` object is encountered, it checks if it does have to `call` some methods on it. In our case, it does have to call the `say` method.
+
+A basic implementation of the executor looks like this:
+```perl
+foreach $statement (@{$structure->{main}}) {
+    if (exists $statement->{self}) {
+        $self = $statement->{self};
+        if (exists $statement->{call}) {
+            foreach my $call (@{$statement->{call}}) {
+                my $method = $call->{method};
+                $self = $self->$method;
+            }
+        }
+    }
+}
+```
+
+This is simple. Let's look at some more complicated code which includes more features of the language:
+```ruby
+func fib(n) {
+    if (n < 2) { return n };
+     fib(n-2) + fib(n-2);
+}
+```
+
+Now, the parser encounters a keyword, which is `func`. This tells us that this is a function definition, we expect an optional name for our function, optional parameters the function can take, and a required body of the function, which is enclosed in curly braces.
+
+The block is a sub-program which can include zero or more statements, including other blocks.
+
+## BE CONTINUED...
