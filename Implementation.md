@@ -26,7 +26,7 @@ This page tries to describe the actual implementation of Sidef language and how 
 
 ## Parsing of data-type objects
 
-The elementary types are created at compile-time, while the complex types brings into existence only at run-time. To understand how the parser works, please assume the following code:
+The elementary types are created at compile-time, while the complex types brings into existence only at run-time. In this section we will going to look at how data-types are parsed and stored in the data structure. Let's consider the following statement:
 ```ruby
 'this is a string'.say;
 ```
@@ -35,9 +35,9 @@ The elementary types are created at compile-time, while the complex types brings
  1. object (+indices)?
  2. (method (+arguments)? (+indices)?)(s?)
 
-Which means that in the main phase, the parser expects and object, followed by zero ore more optional array-like indices (`[]`), then it expects zero or more methods for the self object. Each method can have arguments and/or array-like indices for the returned object.
+Which means that in the main phase, the parser expects and object followed by zero or more array-like indices (`[]`), then it expects zero or more methods for the self object. Each method can have arguments and/or array-like indices for the returned object.
 
-The **object-phase** parses all the data types of the language, including other objects about we will talk in a moment.
+The **object-phase** parses all the data types of the language, including other objects about we will talk in the next section.
 
 * Here is an example of some data types:
 ```ruby
@@ -47,7 +47,7 @@ false;               # bool
 [1,2,3,4];           # array
 /^[a-z_]+/;          # regex
 ```
-_...and some others._
+_...and many others._
 
 The Perl code for the `String` object looks like this:
 ```perl
@@ -80,7 +80,7 @@ When `'` is encountered, it already knows that this must be a string, so it take
  ^--------------^
 ```
 
-and returns a new string object:
+and returns a new Perl string object:
 ```perl
 Sidef::Types::String::String->new('this is a string');
 ```
@@ -149,37 +149,36 @@ foreach my $statement (@{$structure->{main}}) {
 
 ## Parsing of abstract objects
 
-This phase also includes some abstract objects, like `if`, `while`, `break`, `return`, etc..., which are not data types, but are objects.
+This **object-phase** includes some other objects, called _abstract objects_. Some examples are `if`, `while`, `break`, `return`, etc..., which are not data types, but are objects.
 
-To parse an abstract object, the parser does not consume its input. It looks ahead for a keyword and returns the corresponding Perl object.
+To parse an abstract object, the parser does not consume its input. It only looks ahead for a special keyword (e.g.: `while`) and returns the corresponding Perl object.
 
-After the _object-phase_ comes the _method-phase_, and while we are still at the same position, the method will have same name as that of the self-object.
-
-To understand this process, let's parse the following `return` statement:
+`return` keyword is encountered:
 ```ruby
 return('abc');
+^
 ```
 
-1. The parser enters the _object-phase_:
-```ruby
-Input:    return('abc');
-Output:   Sidef::Types::Block::Return->new;
+the input is not consumed, but an object is will returned:
+```perl
+Sidef::Types::Block::Return->new;
 ```
 
-* Structure after the _object-phase_:
+Structure after the _object-phase_:
 ```perl
 {
     self => Sidef::Types::Block::Return->new
 }
 ```
 
-2. The parser enters the _method-phase_:
+After the _object-phase_, the parser enters the _method-phase_, and while we are still at the same position, the method will have same name as that of the self-object.
+
 ```ruby
-Input:    return('abc');
-Output:   'return'
+return('abc');
+^----^
 ```
 
-* Structure after the _method-phase_:
+Structure after the _method-phase_:
 ```perl
 {
     call => [{method => 'return'}],
@@ -187,13 +186,20 @@ Output:   'return'
 }
 ```
 
-3. After the _method-phase_, the parser enters the _argument-phase_:
+The _method-phase_ includes an optional sub-phase, called the _argument-phase_:
+
 ```ruby
-Input:    ('abc');
-Output:   Sidef::Types::String::String->new('abc')
+return('abc');
+      ^
 ```
 
-* The final structure of the `return` statement:
+The _argument-phase_ expects one or more objects, so it enters the _object-phase_ which returns a string which is then returned to the _method-phase_:
+
+```perl
+Sidef::Types::String::String->new('abc')
+```
+
+...and added as `arg`ument for the `return` method:
 ```perl
 {
     call => [{method => 'return', arg => [Sidef::Types::String::String->new('abc')]}],
@@ -202,17 +208,3 @@ Output:   Sidef::Types::String::String->new('abc')
 ```
 
 ***
-
-Let's look at some more complicated code which includes more features of the language:
-```ruby
-func fib(n) {
-    if (n < 2) { return n };
-     fib(n-2) + fib(n-1);
-}
-```
-
-Now, the parser encounters a keyword, which is `func`. This tells us that this is a function definition, we expect an optional name for our function, optional parameters the function can take, and a required body of the function, which is enclosed in curly braces.
-
-The block is a sub-program which can include zero or more statements, including other blocks.
-
-## BE CONTINUED...
