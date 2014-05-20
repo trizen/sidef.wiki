@@ -24,6 +24,8 @@ This page tries to describe the actual implementation of Sidef language and how 
  - directory handle
  - pipe handle
 
+## Parsing of data-type objects
+
 The elementary types are created at compile-time, while the complex types brings into existence only at run-time. To understand how the parser works, please assume the following code:
 ```ruby
 'this is a string'.say;
@@ -83,7 +85,7 @@ and returns a new string object:
 Sidef::Types::String::String->new('this is a string');
 ```
 
-The position is advanced with length of the code parsed and the object is then appended to the data structure, as:
+The position is advanced with length of the parsed code and the object is then appended to the data structure, as:
 ```perl
 {
     self => Sidef::Types::String::String->new('this is a string')
@@ -92,7 +94,8 @@ The position is advanced with length of the code parsed and the object is then a
 
 Now, the parser enters the second phase where it expects one or more methods for the `self` object:
 ```ruby
-.say;
+'this is a string'.say;
+                  ^
 ```
 
 * In Sidef we have three method separators: `.`, `->` and whitespace, each with a special meaning:
@@ -100,7 +103,14 @@ Now, the parser enters the second phase where it expects one or more methods for
  - arrow (`->`) appends the method to the object returned by the whole left-side expression
  - whitespace appends the method on the left-side object (almost like `.`)
 
-In our code, we have `.` which tells us that we have to call the following method on the object that precedes the dot, so we add the method to the data structure as:
+In our code, we have `.` which tell the parser to add the method to the object which precedes the dot.
+
+```ruby
+'this is a string'.say;
+                   ^-^
+```
+
+so it adds the method to the data structure as:
 ```perl
 {
     call => [{method => 'say'}],
@@ -108,7 +118,7 @@ In our code, we have `.` which tells us that we have to call the following metho
 }
 ```
 
-If we encounter `;` we know that this is the end of an expression, so we start over, expecting an object, but we encounter the end of code, so we are done with parsing. We make some checks (and some optimizations, optionally), and return the data structure:
+If it encounters `;`, it knows that this is the end of an expression, so it starts over from the _object-phase_, expecting an object, but now it encounters the end of code. Before returning the data structure, it makes some checks (and some optimizations, optionally), then it returns:
 ```perl
 my $structure = {
     main => [
@@ -120,7 +130,7 @@ my $structure = {
 };
 ```
 
-Next, the data structure is sent to the executor which will traverse the structure and call the methods on the `self` objects. First, it starts in the `main` namespace and iterates over statements. If a `self` object is encountered, it checks if it does have to `call` some methods. In our case, it does have to call the `say` method.
+Next, the data structure is sent to the executor which will traverse the data structure step-by-step and execute the code by calling the object-methods. First, it starts in the `main` namespace and iterates over statements. If a `self` object is encountered, it checks whether it has a `call` keyword, then iterates over the methods of this array, calling each method on the object returned by previous method.
 
 A basic implementation of the executor looks like this:
 ```perl
@@ -137,11 +147,7 @@ foreach my $statement (@{$structure->{main}}) {
 }
 ```
 
-***
-
-### Parsing of objects:
-
-
+## Parsing of abstract objects
 
 This phase also includes some abstract objects, like `if`, `while`, `break`, `return`, etc..., which are not data types, but are objects.
 
