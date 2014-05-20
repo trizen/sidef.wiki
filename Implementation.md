@@ -1,4 +1,4 @@
-This page tries to describe the actual implementation of Sidef language and how the some code is parsed and executed, along with other internal details of the language.
+This page tries to describe the actual implementation of Sidef language and how the code is parsed and executed, along with other internal details of the language.
 
 - The most elementary data types of Sidef, are:
  - bool
@@ -24,12 +24,28 @@ This page tries to describe the actual implementation of Sidef language and how 
  - directory handle
  - pipe handle
 
-The elementary types are created at at compile-time, while the complex types brings into existence only at run-time. To understand how the parser works, please assume the following code:
+The elementary types are created at compile-time, while the complex types brings into existence only at run-time. To understand how the parser works, please assume the following code:
 ```ruby
 'this is a string'.say;
 ```
 
-The main phase of the parser is the object-phase in which it expects and object which can be an elementary data type or any other expression that returns an object.
+- The main phases of the parser are:
+ 1. object (+indices)?
+ 2. (method (+arguments)? (+indices)?)(s?)
+
+Which means that in the main phase, the parser expects and object, followed by zero ore more optional array-like indices (`[]`), then it expects zero or more methods for the self object. Each method can have arguments and/or array-like indices for the returned object.
+
+The **object-phase** parses all the data types of the language, including other objects about we will talk in a moment.
+
+* Here is an example of some data types:
+```ruby
+'abc';               # string
+false;               # bool
+1234.56;             # number
+[1,2,3,4];           # array
+/^[a-z_]+/;          # regex
+```
+_...and some others._
 
 The Perl code for the `String` object looks like this:
 ```perl
@@ -48,24 +64,43 @@ package Sidef::Types::String::String {
 }
 ```
 
-The parser starts from the beginning of the provided code and looks for an object. When `'` is encountered, it already knows that this must be a string, so it returns a new string object:
+The parser starts from the beginning of the provided code and looks for an object.
+
+```ruby
+'this is a string'.say;
+^
+```
+
+When `'` is encountered, it already knows that this must be a string, so it takes its content:
+
+```ruby
+'this is a string'.say;
+ ^--------------^
+```
+
+and returns a new string object:
 ```perl
 Sidef::Types::String::String->new('this is a string');
 ```
 
-The position is advanced with the length of the string, and the object is then appended to the data structure, as:
+The position is advanced with length of the code parsed and the object is then appended to the data structure, as:
 ```perl
 {
     self => Sidef::Types::String::String->new('this is a string')
 }
 ```
 
-Now, the parser enter another phase where it expects one or more methods for the `self` object:
+Now, the parser enters the second phase where it expects one or more methods for the `self` object:
 ```ruby
 .say;
 ```
 
-The method separators are `.` and `->`. In our code, we have `.` which tells us that we have to call the following method on the object that precedes the dot, so we add the method to the data structure as:
+* In Sidef we have three method separators: `.`, `->` and whitespace, each with a special meaning:
+ - dot (`.`) appends the method to the object that precedes the dot
+ - arrow (`->`) appends the method to the object returned by the whole left-side expression
+ - whitespace appends the method on the left-side object (almost like `.`)
+
+In our code, we have `.` which tells us that we have to call the following method on the object that precedes the dot, so we add the method to the data structure as:
 ```perl
 {
     call => [{method => 'say'}],
@@ -84,8 +119,6 @@ my $structure = {
     ]
 };
 ```
-
-`main` is the default name for the main namespace which will get executed first.
 
 Next, the data structure is sent to the executor which will traverse the structure and call the methods on the `self` objects. First, it starts in the `main` namespace and iterates over statements. If a `self` object is encountered, it checks if it does have to `call` some methods. In our case, it does have to call the `say` method.
 
@@ -108,17 +141,7 @@ foreach my $statement (@{$structure->{main}}) {
 
 ### Parsing of objects:
 
-The **object-phase** parses all the objects of the language.
 
-* Data types:
-```ruby
-'abc';               # string
-false;               # bool
-1234.56;             # number
-[1,2,3,4];           # array
-/^[a-z_]+/;          # regex
-```
-_...and other data types._
 
 This phase also includes some abstract objects, like `if`, `while`, `break`, `return`, etc..., which are not data types, but are objects.
 
