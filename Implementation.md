@@ -153,13 +153,13 @@ This **object-phase** includes some other objects, called _abstract objects_. So
 
 To parse an abstract object, the parser does not consume its input. It only looks ahead for a special keyword (e.g.: `while`) and returns the corresponding Perl object.
 
-`return` keyword is encountered:
+For example, if the `return` keyword is encountered:
 ```ruby
 return('abc');
 ^
 ```
 
-the input is not consumed, but an object is will returned:
+an object is will returned without consuming the input:
 ```perl
 Sidef::Types::Block::Return->new;
 ```
