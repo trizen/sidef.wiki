@@ -159,12 +159,12 @@ return('abc');
 ^
 ```
 
-an object is will returned without consuming the input:
+an object will be returned:
 ```perl
 Sidef::Types::Block::Return->new;
 ```
 
-Structure after the _object-phase_:
+Structure after the _object-phase_ looks like this:
 ```perl
 {
     self => Sidef::Types::Block::Return->new
