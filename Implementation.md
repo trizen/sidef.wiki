@@ -164,7 +164,7 @@ an object will be returned:
 Sidef::Types::Block::Return->new;
 ```
 
-Structure after the _object-phase_ looks like this:
+The data-structure after the _object-phase_ will look like this:
 ```perl
 {
     self => Sidef::Types::Block::Return->new
