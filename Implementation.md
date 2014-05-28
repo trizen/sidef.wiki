@@ -80,7 +80,7 @@ When `'` is encountered, it already knows that this must be a string, so it take
  ^--------------^
 ```
 
-and returns a new Perl string object:
+and returns a new Perl-string object:
 ```perl
 Sidef::Types::String::String->new('this is a string');
 ```
@@ -149,7 +149,7 @@ foreach my $statement (@{$structure->{main}}) {
 
 ## Parsing of abstract objects
 
-This **object-phase** includes some other objects, called _abstract objects_. Some examples are `if`, `while`, `break`, `return`, etc..., which are not data types, but are objects.
+The **object-phase** includes some other types of objects, called _abstract objects_. Some examples are `if`, `while`, `break`, `return`, etc...
 
 To parse an abstract object, the parser does not consume its input. It only looks ahead for a special keyword (e.g.: `while`) and returns the corresponding Perl object.
 
