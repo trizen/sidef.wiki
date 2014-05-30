@@ -570,6 +570,36 @@ If the block is called with no arguments, or less arguments than expected, we mi
 say { |a,b=1| a + b }.call(9);        # prints the result of: 9 + 1
 ```
 
+## Block-forks
+
+Sidef has a very basic support for threads, but yet pretty powerful. There is the `Block.fork()` method which creates a new system process that executes (in parallel) the content of the block and returns a new `Fork` object which accepts the `get` method that waits the for the process to finish, returning its value after this.
+
+To take advantage of this threading mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
+
+Example:
+```ruby
+var start_time = Time.now;
+
+# Fork process 1
+var p1 = {
+    Sys.sleep(5);
+    "Process 1";
+}.fork;
+
+# Fork process 2
+var p2 = {
+    Sys.sleep(5);
+    "Process 2";
+}.fork;
+
+say "** Waiting...";
+say p1.get;   # wait for the process to finish
+say p2.get;   # ==//==
+
+# Duration == 5 seconds, not 10 seconds!!!
+say "** Duration: #{Time.now - start_time} seconds.";
+```
+
 ## Functions
 
 Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
