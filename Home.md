@@ -572,7 +572,7 @@ say { |a,b=1| a + b }.call(9);        # prints the result of: 9 + 1
 
 ## Block-forks
 
-Sidef has a very basic support for threads, but yet pretty powerful. There is the `Block.fork()` method which creates a new system process that executes (in parallel) the content of the block and returns a new `Fork` object which accepts the `get` method that waits the for the process to finish, returning its value after this.
+Sidef has a very basic support for threads, but yet pretty powerful. There is the `Block.fork()` method which creates a new system process that executes (in parallel) the content of the block and returns a new `Fork` object which accepts the `get` method that waits for the process to finish, returning its value when is ready.
 
 To take advantage of this threading mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
 
