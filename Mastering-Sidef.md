@@ -55,10 +55,14 @@ Quoting a string:
 
 ### Hash
 
-Creating a new hash:
+Creating a new hash with `Hash.new`
 ```ruby
 Hash.new('key', 'value');
 Hash.new(key => 'value');
+```
+
+Creating a new hash with `:`
+```ruby
 :(key => :value);
 :(:key, 'value');
 :(key: 'value');
