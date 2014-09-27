@@ -58,8 +58,6 @@ If we save the content in a new file called **hello.sf**, we can execute the cod
 > sidef hello.sf
 ***
 
-# First things first
-
 ## Method invocations
 
 A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with same name that is defined for array-type objects.
