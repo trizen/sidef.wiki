@@ -5,9 +5,43 @@ There are many <i>secrets</i> and idioms that are not described in the main docu
 
 ### Obfuscation
 
-Can Sidef code be obfuscated? The answer is <b>yes</b>. There are many built-in operators and fancy delimiters which help you do this:
+Can Sidef code be obfuscated? The answer is <b>YES</b>! There are many built-in operators and fancy delimiters which help you do this:
 
 ```ruby
 (:«2 A 4 H 1 J 3 S»...)[1..4]map{static(ß)=+<tsu rehton fedi
 rekca>,.+(ß<<1pop.reverse+(?ß.len ?32.chr :%\,\))}.'join'say
+```
+
+## Shortcuts
+
+Let's look at some shortcuts for writing faster Sidef code.
+
+### Arrays
+
+Literal array of words:
+```ruby
+['hello', 'world'];
+«hello world»;
+<hello world>;
+```
+
+Array with consecutive numbers: 
+```ruby
+[1,2,3,4];
+1..4;
+```
+
+### Strings
+
+Quoting a single word:
+```ruby
+'word';
+:word;
+```
+
+Quoting a string:
+```ruby
+"this is a string";
+%!this is a string!;
+%(this is a string);
 ```
