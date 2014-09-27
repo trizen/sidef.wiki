@@ -61,7 +61,7 @@ Hash.new('key', 'value');
 Hash.new(key => 'value');
 ```
 
-Because hashes are used very often, `:` is an alias for `Hash.new`:
+Because hashes are used so often, `:` is an alias for `Hash.new`:
 ```ruby
 :(key => :value);
 :(:key, 'value');
@@ -73,4 +73,21 @@ New hash from array:
 ```ruby
 <a 1 b 2 c 3>.to_hash;
 :(<a 1 b 2 c 3>...);
+```
+
+### Regex
+
+Captured values from regular expressions:
+```ruby
+var match = ("Sidef <3 Perl" =~ /^(\S+)/);
+if (match.is_successful) {
+   say match.cap[0];
+}
+```
+
+Same thing, using the `$1` variable:
+```ruby
+if ("Sidef <3 Perl" =~ /^(\S+)/) {
+   say $1;
+}
 ```
