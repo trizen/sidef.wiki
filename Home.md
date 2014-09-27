@@ -1442,7 +1442,7 @@ if (str =~ /\ba\h+(\w+)/) {
 }
 ```
 
-Global matching became easier:
+Global matching:
 ```ruby
 var str = "a cat, a dog and a fox";
 while (str =~ /\ba\h+(\w+)/g) {
@@ -1453,13 +1453,7 @@ while (str =~ /\ba\h+(\w+)/g) {
 The `String.gmatch()` method:
 ```ruby
 var string = 'Sidef <3 regular expressions';
-
 while string.gmatch(/(\S+)/) {
-    say $1;
-}
-
-# Same thing:
-while (string =~ /(\S+)/g) {
     say $1;
 }
 ```
