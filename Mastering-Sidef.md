@@ -91,3 +91,15 @@ if ("Sidef <3 Perl" =~ /^(\S+)/) {
    say $1;
 }
 ```
+
+### Functions
+
+Functions, classes and structures support fancy delimiters around the list of parameter names:
+```ruby
+func add „x, y” {
+   x + y;
+}
+```
+
+However, you can't use the curly brackets `{}` to enclose the parameter names because the parser gets confused, therefore this delimiter has been forbidden.
+
