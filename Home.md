@@ -1431,7 +1431,26 @@ if (match.isSuccessful) {
 }
 ```
 
-Global matching:
+### Introducing <b>$<i>n</i></b> variables
+
+If you're familiar with Perl or Ruby, you might have been looking for some special variables that hold the matched captures of a regular expression. Fortunately, this feature became available starting with version 0.2:
+
+```ruby
+var str = "a cat";
+if (str =~ /\ba\h+(\w+)/) {
+    say $1;
+}
+```
+
+Global matching became easier:
+```ruby
+var str = "a cat, a dog and a fox";
+while (str =~ /\ba\h+(\w+)/g) {
+    say $1;
+}
+```
+
+The `String.gmatch()` method:
 ```ruby
 var string = 'Sidef <3 regular expressions';
 
@@ -1441,25 +1460,6 @@ while string.gmatch(/(\S+)/) {
 
 # Same thing:
 while (string =~ /(\S+)/g) {
-    say $1;
-}
-```
-
-### Introducing <b>$<i>n</i></b> variables
-
-If you're familiar with Perl or Ruby, you might have been looking for some special variables that hold the matched captures of a regular expression. Fortunately, this feature became available starting with version 0.2:
-
-```ruby
-var str = "a cat";
-if (str =~ /\ba\h+(\S+)/) {
-    say $1;
-}
-```
-
-Global matching became easier:
-```ruby
-var str = "a cat, a dog and a fox";
-while (str =~ /\ba\h+(\w+)/g) {
     say $1;
 }
 ```
