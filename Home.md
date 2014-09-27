@@ -752,7 +752,7 @@ say icmp("Test", "tEsT");    # true
 ```
 
 On the other hand:
-```
+```ruby
 func concat(a, b) -> Array {
     a + b
 }
