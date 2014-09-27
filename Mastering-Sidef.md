@@ -61,7 +61,7 @@ Hash.new('key', 'value');
 Hash.new(key => 'value');
 ```
 
-Creating a new hash with `:`
+Because hashes are used very often, `:` is an alias for `Hash.new`:
 ```ruby
 :(key => :value);
 :(:key, 'value');
