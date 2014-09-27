@@ -1,6 +1,6 @@
 ### What is Sidef?
 
-Sidef is modern, yet experimental, dynamic programming language with an expressive grammar and a pure object-oriented paradigm with powerful features, embracing a new exciting programming style, taking the best from languages like Ruby, Go, Perl, Rust and JavaScript.
+Sidef is modern, yet experimental, dynamic, freedom-oriented programming language with an expressive grammar and a pure object-oriented paradigm with powerful features, embracing a new exciting programming style, taking the best from languages like Ruby, Go, Perl, Rust and JavaScript.
 
 ## Installation
 
