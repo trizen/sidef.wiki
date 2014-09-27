@@ -62,7 +62,7 @@ If we save the content in a new file called **hello.sf**, we can execute the cod
 
 A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with same name that is defined for array-type objects.
 
-```
+```ruby
 "string".length;         # => 6
 [1,2,3].length;          # => 3
 ```
@@ -73,7 +73,7 @@ In many languages, method invocations require parentheses, but in Sidef is not t
 
 In Sidef, anything is an object, even blocks, which means that they can be stored inside variables, arrays, hashes and so on. But most importantly, they can be executed at any place in time.
 
-```
+```ruby
 { print "Sidef! " } * 3;      # Prints "Sidef! Sidef! Sidef! "
 10.times {|x| print x };      # Prints "123456789"
 ```
@@ -103,10 +103,10 @@ To have a feeling about the syntax of Sidef, bellow you can find some real-world
 
 **Recursive factorial**
 
-* Find the factorial for a given `n`, using the recursive factorial function, which is defined as: `n! = n * (n-1)!`
+* Find the factorial for a given `n`, using the recursive factorial function, which is defined as: `n! = n * (n-1)!` and `0! = 1`
 ```ruby
 func factorial(n=1) {
-    n > 1 ? (factorial(n-1) * n) : 1;
+    n > 0 ? (factorial(n-1) * n) : 1;
 };
 
 say factorial(5);   # prints: 120
@@ -131,13 +131,15 @@ files.map{.toFile}.each { |file|
 
 ### Keywords
 
-Initially, Sidef was intended to have no keywords, but elegance. Anyway, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. Bellow is the devil's list of forbidden variable names:
+Initially, Sidef was intended to have no keywords, but elegance. Anyway, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword.
 
 ```ruby
 my                                       # declare a fully dynamic run-time variable
 var                                      # declare a semi-dynamic variable, with a stack
 func                                     # declare a function
+struct                                   # declare a structure
 class                                    # declare a class
+module                                   # declare a module
 const                                    # declare a run-time static constant
 static                                   # declare a run-time static variable
 define                                   # declare and assign a compile-time static constant
@@ -147,6 +149,8 @@ print                                    # print a list of arguments to the stan
 println                                  # same as 'print' but with a newline character at the end
 printf                                   # formats and prints a string to the standard output
 say                                      # alias for 'println'
+
+eval                                     # eval some arbitrary Sidef code in the current scope
 
 nil                                      # 'not initialized' value
 true                                     # boolean representation for a true value
@@ -171,11 +175,13 @@ import                                   # import a list of functions from a giv
 
 ### Unary operators
 
-Unary operators are those operators which can take only one argument. In Sidef we have the following unary operators:
+Unary operators are those operators which can take only one argument. In Sidef we have the following prefix-unary operators:
 
 ```ruby
 +                                        # same object
 -                                        # the negative value of a number
+++                                       # increment the value
+--                                       # decrement the value
 ~                                        # the 'not' value of a number
 &                                        # takes reference to a variable
 \                                        # alias for '&'
@@ -183,6 +189,7 @@ Unary operators are those operators which can take only one argument. In Sidef w
 :                                        # initializes a new hash
 !                                        # the negation of a Boolean value
 ?                                        # tests its argument in Boolean context
+√                                        # square root of a number
 ```
 
 Examples:
@@ -194,10 +201,19 @@ say -x;            # -42
 say ~x;            # -43
 say !(true);       # false
 say ?1;            # true
+say √49;           # 7
+
+# This DOESN'T change the variable 'x'
+say ++x;           # 43
+say x;             # 42
+
+# This DOES change the variable 'x'
+say ++&x;          # 43
+say x;             # 43
 
 # Create a new hash with ':'
 var hash = :(
-   "key" => "value"
+     key:  'value',
 );
 
 var ref = \hash;         # referencing
@@ -212,9 +228,8 @@ This objects deal with the data types in Sidef and implements the useful methods
 File
 Fcntl
 Dir
-Arr Array
-MultiArray
-Pair
+Arr Array Pair
+MultiArray MultiArr
 Hash
 Str String
 Num Number
@@ -225,9 +240,11 @@ Chr Char
 Chrs Chars
 Bool
 Sys
-Sig
+Sig SIG
 Regex
 Time
+Sidef
+Parser
 ```
 
 Ignoring the performance differences, a string `""` is just the same thing as `String.new()`.
@@ -435,6 +452,16 @@ This constants looks like variables, but are actually file handles.
 STDERR.print("Some error!");
 STDOUT.print("Some output...");
 STDIN.readline();  # reads a line from the standard input
+```
+
+Another interesting file-handle is the `ARGF` which will read lines from argument-files or from standard-input where no argument has been specified.
+
+Here is the implementation of a very basic `cat`-like program:
+
+```ruby
+ARGF.each { |line|
+    print line;
+}
 ```
 
 Like in Perl, there is also the `DATA` file-handle which will point to the data stored after the `__END__` or `__DATA__` tokens.
