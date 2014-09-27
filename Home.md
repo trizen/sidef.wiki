@@ -1042,8 +1042,8 @@ Hashes are used to quickly locate a data record (e.g., a dictionary definition) 
 
 ```ruby
 var hash = :(
-    name => "foo",
-    age  => -1,
+    'name' => "foo",
+    'age'  => -1,
 );
 ```
 
@@ -1401,13 +1401,36 @@ Global matching:
 ```ruby
 var string = 'Sidef <3 regular expressions';
 
-while(var match = string.gmatch(/(\S+)/)) {
-    (match.cap)[0].say;
+while string.gmatch(/(\S+)/) {
+    say $1;
 }
 
 # Same thing:
-while(var match = (string =~ /(\S+)/g)) {
-    (match.cap)[0].say;
+while (string =~ /(\S+)/g) {
+    say $1;
+}
+```
+
+## Modules
+
+A module in Sidef is an independent piece of code with its own namespace and variables.
+
+```ruby
+module Fibonacci {
+    func nth(n) {
+        n > 1 ? (nth(n-2) + nth(n-1)) : n;
+    }
+}
+
+say Fibonacci::nth(12);   # prints: 144
+```
+
+A module is independent in the way that you can't access variables from other namespaces:
+
+```ruby
+var x = 42;
+module Test {
+   say x;       # syntax error: can't find variable 'x'
 }
 ```
 
