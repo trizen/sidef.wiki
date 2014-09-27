@@ -1437,7 +1437,7 @@ module Test {
 ## Classes
 
 Things start to get a little bit more complex. If you're not familiar with classes, you might say "_What the heck is a class?_".<br/>
-Well, a class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of class variables.
+Well, a class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of <i>instance-variables</i>.
 
 ```ruby
 class Person (name, age, address) {
@@ -1463,6 +1463,28 @@ say obj.age;               # prints: 51
 ```
 
 Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't need to worry about creating separated `get_*` and `set_*` methods.
+
+### Class inheritance:
+
+A class can inherit methods from other classes by using the special `<` operator-like, followed by one or more class names separated by commas:
+
+```ruby
+class Animal {
+
+}
+
+class Mammal < Animal {
+
+}
+
+class Reptile < Animal {
+
+}
+
+class Dog < Mammal {
+
+}
+```
 
 Another interesting feature is the definition of methods at run-time (this feature requires the `Data::Dump` module):
 ```ruby
