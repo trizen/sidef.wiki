@@ -134,43 +134,43 @@ files.map{.toFile}.each { |file|
 Initially, Sidef was intended to have no keywords, but elegance. Anyway, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword.
 
 ```ruby
-my                                       # declare a fully dynamic run-time variable
-var                                      # declare a semi-dynamic variable, with a stack
-func                                     # declare a function
-struct                                   # declare a structure
-class                                    # declare a class
-module                                   # declare a module
-const                                    # declare a run-time static constant
-static                                   # declare a run-time static variable
-define                                   # declare and assign a compile-time static constant
-enum                                     # declare and assign a list of constants with distinct numbers
+my              # declare a fully dynamic run-time variable
+var             # declare a semi-dynamic variable, with a stack
+func            # declare a function
+struct          # declare a structure
+class           # declare a class
+module          # declare a module
+const           # declare a run-time static constant
+static          # declare a run-time static variable
+define          # declare and assign a compile-time static constant
+enum            # declare and assign a list of constants with distinct numbers
 
-print                                    # print a list of arguments to the standard output
-println                                  # same as 'print' but with a newline character at the end
-printf                                   # formats and prints a string to the standard output
-say                                      # alias for 'println'
+print           # print a list of arguments to the standard output
+println         # same as 'print' but with a newline character at the end
+printf          # formats and prints a string to the standard output
+say             # alias for 'println'
 
-eval                                     # eval some arbitrary Sidef code in the current scope
+eval            # eval some arbitrary Sidef code in the current scope
 
-nil                                      # 'not initialized' value
-true                                     # boolean representation for a true value
-false                                    # boolean representation for a false value
+nil             # 'not initialized' value
+true            # boolean representation for a true value
+false           # boolean representation for a false value
 
-if                                       # 'if' condition
-while                                    # 'while' condition
-for                                      # 'for' loop
-foreach                                  # alias for 'for'
-try                                      # 'try/catch' statement
-switch                                   # 'switch/case' statement
-given                                    # alias for 'switch'
-continue                                 # fall-through in a 'switch/case' statement
-return                                   # stop anything and return a value from a function
-break                                    # break the current loop
-next                                     # go to the next loop iteration
+if              # 'if' condition
+while           # 'while' condition
+for             # 'for' loop
+foreach         # alias for 'for'
+try             # 'try/catch' statement
+switch          # 'switch/case' statement
+given           # alias for 'switch'
+continue        # fall-through in a 'switch/case' statement
+return          # stop anything and return a value from a function
+break           # break the current loop
+next            # go to the next loop iteration
 
-require                                  # load a Perl module
-include                                  # load a Sidef module
-import                                   # import a list of functions from a given module
+require         # load a Perl module
+include         # load a Sidef module
+import          # import a list of functions from a given module
 ```
 
 ### Unary operators
@@ -178,18 +178,18 @@ import                                   # import a list of functions from a giv
 Unary operators are those operators which can take only one argument. In Sidef we have the following prefix-unary operators:
 
 ```ruby
-+                                        # same object
--                                        # the negative value of a number
-++                                       # increment the value
---                                       # decrement the value
-~                                        # the 'not' value of a number
-&                                        # takes reference to a variable
-\                                        # alias for '&'
-*                                        # dereference
-:                                        # initializes a new hash
-!                                        # the negation of a Boolean value
-?                                        # tests its argument in Boolean context
-√                                        # square root of a number
++               # same object
+-               # the negative value of a number
+++              # increment the value
+--              # decrement the value
+~               # the 'not' value of a number
+&               # takes reference to a variable
+\               # alias for '&'
+*               # dereference
+:               # initializes a new hash
+!               # the negation of a Boolean value
+?               # tests its argument in Boolean context
+√               # square root of a number
 ```
 
 Examples:
@@ -717,13 +717,13 @@ hello();           # prints: "Hello, Sidef!"
 hello("World");    # prints: "Hello, World!"
 ```
 
-The default value of the parameter is evaluated at compile-time, and it can be any expression you like, but make sure to put it inside parentheses.
+The default value of the parameter is evaluated at compile-time, and it can be any expression you like:
 ```ruby
-func add (i=(2.sqrt), j=(1/10)) {
+func add (i = 1.25.sqrt, j = 1/2) {
      i + j
 }
 
-say add();           # prints the result of sqrt(2) + 1/10
+say add();           # prints the result of: sqrt(1.25) + 1/2
 say add(21, 21);     # prints the magic number: 42
 ```
 
@@ -856,7 +856,14 @@ say 'single quoted #{name}';     # prints the string as it is
 say "double quoted #{name}";     # prints: "double quoted string"
 ```
 
-Sidef also borrow from Perl the function-like quotes and implements some new ones:
+A single word can also be quoted by placing `:` in from of it. This feature makes things easier when it's used in hash look-ups.
+
+```ruby
+:word == 'word';
+:another_word == 'another_word';
+```
+
+Sidef also borrow from Ruby some operator-like quotes and implements some new ones:
 
 ```none
 var sstr = %q{single {} quoted string};
@@ -903,7 +910,7 @@ Catalan numbers:
 var c = [1];
 
 func catalan (n) {
-    c[n-1] := (catalan(n-1) * (4 * n - 2) / (n + 1));
+    c[n-1] \\= (catalan(n-1) * (4 * n - 2) / (n + 1));
 }
 
 for (0..45) { |i|
@@ -1035,20 +1042,31 @@ Hashes are used to quickly locate a data record (e.g., a dictionary definition) 
 
 ```ruby
 var hash = :(
-    "name" => "foo",
-    "age"  => -1,
+    name => "foo",
+    age  => -1,
 );
 ```
 
 Working with hashes is just like working with arrays, but instead of number index, a string is required instead.
 
 ```ruby
-say hash['name'];   # fetches the value for 'name'
+say hash[:name];   # fetches the value for 'name'
 ```
 
 Changing a hash value:
 ```ruby
-hash['age'] = 99;
+hash[:age] = 99;
+```
+
+Since version 0.2, hashes can be defined in a much easier way, by using the `:` pairing operator.
+
+```ruby
+var h = :(
+       num: 1,
+     array: [1,2,3],
+    string: "some string",
+      word: :one_word,
+);
 ```
 
 ### Slices
@@ -1056,10 +1074,10 @@ hash['age'] = 99;
 Just like arrays, hashes supports slices too.
 
 ```ruby
-var slice = hash["key1", "key2", "key3"];
+var slice = hash[:key1, :key2, :key3];
 
-# changing the value in the original hash
-slice["key1"] = 123;
+# this changes the value in the original hash
+slice[:key1] = 123;
 ```
 
 ### Trees
@@ -1127,6 +1145,33 @@ var keys_array = hash.keys.sort{|a,b| hash[b] <=> hash[a]};
 ```
 
 For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
+
+## Structs
+
+A structure is very much like a hash, except that the values are accessed through a method call.
+
+```ruby
+struct Person {
+        name = "John Smith",
+        age  = 42,
+};
+
+# Add a new value
+Person.job = "Programmer";
+
+# Add another new value
+Person.hobby("Computers");
+
+# Change a value
+Person.name = "Dr. #{Person.name}";
+
+# Increment a value
+Person.age++;
+
+say Person.name;       # => Dr. John Smith
+say Person.age;        # => 43
+say Person.job;        # => Programmer
+```
 
 ## Files
 
