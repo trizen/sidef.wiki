@@ -1445,6 +1445,25 @@ while (string =~ /(\S+)/g) {
 }
 ```
 
+### Introducing <b>$<i>n</i></b> variables
+
+If you're familiar with Perl or Ruby, you might have been looking for some special variables that hold the matched captures of a regular expression. Fortunately, this feature became available starting with version 0.2:
+
+```ruby
+var str = "a cat";
+if (str =~ /\ba\h+(\S+)/) {
+    say $1;
+}
+```
+
+Global matching became easier:
+```ruby
+var str = "a cat, a dog and a fox";
+while (str =~ /\ba\h+(\w+)/g) {
+    say $1;
+}
+```
+
 ## Modules
 
 A module in Sidef is an independent piece of code with its own namespace and variables.
