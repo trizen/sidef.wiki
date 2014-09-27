@@ -1466,22 +1466,22 @@ Classes in Sidef are a little bit different than traditional classes. Values of 
 
 ### Class inheritance:
 
-A class can inherit methods from other classes by using the special `<` operator-like, followed by one or more class names separated by commas:
+A class can inherit methods from other classes by using the special `<<` operator-like, followed by one or more class names separated by commas:
 
 ```ruby
 class Animal {
 
 }
 
-class Mammal < Animal {
+class Mammal << Animal {
 
 }
 
-class Reptile < Animal {
+class Reptile << Animal {
 
 }
 
-class Dog < Mammal {
+class Dog << Mammal {
 
 }
 ```
