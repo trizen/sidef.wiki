@@ -14,7 +14,7 @@ rekca>,.+(ß<<1pop.reverse+(?ß.len ?32.chr :%\,\))}.'join'say
 
 ## Shortcuts
 
-Let's look at some shortcuts for writing faster Sidef code.
+Let's look at some alternatives for writing faster and easier to read Sidef code:
 
 ### Arrays
 
@@ -31,6 +31,13 @@ Array with consecutive numbers:
 1..4;
 ```
 
+Array contains `obj`:
+```ruby
+[1,2,3].contains(2);
+[1,2,3] ~~ 2;
+1..3 ~~ 2;
+```
+
 ### Strings
 
 Quoting a single word:
@@ -44,4 +51,22 @@ Quoting a string:
 "this is a string";
 %!this is a string!;
 %(this is a string);
+```
+
+### Hash
+
+Creating a new hash:
+```ruby
+Hash.new('key', 'value');
+Hash.new(key => 'value');
+:(key => :value);
+:(:key, 'value');
+:(key: 'value');
+:(key: :value);
+```
+
+New hash from array:
+```ruby
+<a 1 b 2 c 3>.to_hash;
+:(<a 1 b 2 c 3>...);
 ```
