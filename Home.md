@@ -727,6 +727,18 @@ say add();           # prints the result of: sqrt(1.25) + 1/2
 say add(21, 21);     # prints the magic number: 42
 ```
 
+### Named parameters
+
+This is a very nice feature borrowed <b>Perl6</b> which allows a function to be called with named parameters, giving us the flexibility to put the arguments in no specific order:
+
+```ruby
+func div(a, b) {
+   a / b;
+}
+
+say div(b: 5, a: 35);  # prints: 7
+```
+
 ## Loops
 
 Creating loops in Sidef is simple as it can get.
