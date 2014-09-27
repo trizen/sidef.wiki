@@ -729,7 +729,7 @@ say add(21, 21);     # prints the magic number: 42
 
 ### Named parameters
 
-This is a very nice feature borrowed <b>Perl6</b> which allows a function to be called with named parameters, giving us the flexibility to put the arguments in no specific order:
+This is a very nice feature borrowed from <b>Perl6</b> which allows a function to be called with named parameters, giving us the flexibility to put the arguments in no specific order:
 
 ```ruby
 func div(a, b) {
