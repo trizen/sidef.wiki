@@ -739,6 +739,28 @@ func div(a, b) {
 say div(b: 5, a: 35);  # prints: 7
 ```
 
+### Returned type
+
+Since version 0.2, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
+
+```ruby
+func i_cmp(a, b) -> Bool {
+   a.lc == b.lc
+}
+
+say icmp("Test", "tEsT");    # true
+```
+
+On the other hand:
+```
+func concat(a, b) -> Array {
+    a + b
+}
+
+concat([1,2,3], [4,5,6]);   # ok
+concat("123", "456");       # run-time error
+```
+
 ## Loops
 
 Creating loops in Sidef is simple as it can get.
