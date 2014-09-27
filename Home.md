@@ -1,6 +1,6 @@
 ### What is Sidef?
 
-Sidef is a dynamic typed, modern, interpreted programming language, written in Perl and influenced by Ruby, Go, and JavaScript.
+Sidef is modern, yet experimental, dynamic programming language with an expressive grammar and a pure object-oriented paradigm with powerful features, embracing a new exciting programming style, taking the best from languages like Ruby, Go, Perl, Rust and JavaScript.
 
 ## Installation
 
@@ -57,6 +57,30 @@ say "Hello, 世界";
 If we save the content in a new file called **hello.sf**, we can execute the code by running:
 > sidef hello.sf
 ***
+
+# First things first
+
+## Method invocations
+
+A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with same name that is defined for array-type objects.
+
+```
+"string".length;         # => 6
+[1,2,3].length;          # => 3
+```
+
+In many languages, method invocations require parentheses, but in Sidef is not the case when the method takes no arguments.
+
+## Block and iterators
+
+In Sidef, anything is an object, even blocks, which means that they can be stored inside variables, arrays, hashes and so on, but most importantly they have the possibility to call methods on them.
+
+```
+{ print "Sidef! " } * 3;      # Prints "Sidef! Sidef! Sidef! "
+10.times {|x| print x };      # Prints "123456789"
+```
+
+`*` is an operator-like method (actually an alias for a method called `repeat') defined inside the `Block` object and it's job is to execute the block <i>n</i> times, while `times` is a method defined inside the `Number` object, that happens to call the `repeat` method from the `Block` object.
 
 ## Syntax
 
