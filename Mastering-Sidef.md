@@ -101,5 +101,33 @@ func add „x, y” {
 }
 ```
 
-However, you can't use the curly brackets `{}` to enclose the parameter names because the parser gets confused, therefore this delimiter has been forbidden.
+However, you can't use the curly brackets `{}` to enclose the parameter names because the parser gets confused.
 
+Call function with named parameters:
+```ruby
+add(x: 13, y: 29);   # x = 13; y = 29;
+add(y: 29, x: 13);   # x = 13; y = 29; (the order doesn't matter)
+```
+
+Named parameters stored inside an `Hash`:
+```ruby
+var h = :(
+   x: 13,
+   y: 29,
+);
+
+say add(h.pairs...);
+```
+
+### Classes
+
+Accessing instance variables:
+```ruby
+class Person(name, age) {
+
+}
+
+var pers = Person(name: "John Smith", age: 34);
+say pers[:name];    # same as: pers.name;
+say pers[:age];     # same as: pers.age;
+```
