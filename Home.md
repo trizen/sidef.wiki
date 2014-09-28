@@ -446,7 +446,7 @@ say $^PERL;     # prints the path to perl executable
 
 ### File-handle constants
 
-This constants looks like variables, but are actually file handles.
+This constants look like variables, but are actually file-handles.
 
 ```ruby
 STDERR.print("Some error!");
@@ -454,7 +454,7 @@ STDOUT.print("Some output...");
 STDIN.readline();  # reads a line from the standard input
 ```
 
-Another interesting file-handle is the `ARGF` which will read lines from argument-files or from standard-input where no argument has been specified.
+Another interesting file-handle is the `ARGF` which will read lines from argument-files or from standard-input when no argument has been specified.
 
 Here is the implementation of a very basic `cat`-like program:
 
