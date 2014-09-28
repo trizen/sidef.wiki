@@ -744,7 +744,7 @@ say div(b: 5, a: 35);  # prints: 7
 Since version 0.2, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
 
 ```ruby
-func i_cmp(a, b) -> Bool {
+func icmp(a, b) -> Bool {
    a.lc == b.lc
 }
 
