@@ -890,7 +890,7 @@ say 'single quoted #{name}';     # prints the string as it is
 say "double quoted #{name}";     # prints: "double quoted string"
 ```
 
-A single word can also be quoted by placing `:` in from of it. This feature makes things easier when it's used in hash look-ups.
+A single word can also be quoted by placing `:` in front of it. This feature makes things easier when it's used in hash look-ups and hash literal definitions.
 
 ```ruby
 :word == 'word';
