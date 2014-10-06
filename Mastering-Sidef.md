@@ -17,11 +17,8 @@ Or learn some useful shortcuts, and do this:
 ```ruby
 var tree = :Just::another::Sidef::hacker::;
 
-while (true) {
-    say tree.first;
-    tree = tree.second
-        -> is_a(:x::x) || break;
-}
+{ say tree.first }
+    do while (tree = tree.second -> is_a(Pair));
 ```
 
 instead of this:
