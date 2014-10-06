@@ -5,11 +5,46 @@ There are many <i>secrets</i> and idioms that are not described in the main docu
 
 ### Obfuscation
 
-Can Sidef code be obfuscated? The answer is <b>YES</b>! There are many built-in operators and fancy delimiters which help you do this:
+Can Sidef code be obfuscated? The answer is definitely <b>YES</b>! There are many built-in operators and fancy delimiters which help you do this:
 
 ```ruby
 (:«2 A 4 H 1 J 3 S»...)[1..4]map{static(ß)=+<tsu rehton fedi
 rekca>,.+(ß<<1pop.reverse+(?ß.len ?32.chr :%\,\))}.'join'say
+```
+
+Or learn some useful shortcuts, and do this:
+
+```ruby
+var tree = :Just::another::Sidef::hacker::;
+
+while (true) {
+    say tree.first;
+    tree = tree.second
+        -> is_a(:x::x) || break;
+}
+```
+
+instead of this:
+
+```ruby
+var tree = Pair.new(
+    'Just', Pair.new(
+      'another', Pair.new(
+        'Sidef', Pair.new(
+          'hacker', {}
+          )
+        )
+      )
+    );
+
+while (true) {
+    say tree.first;
+    if (tree.second.is_a(Pair)) {
+        tree = tree.second;
+    } else {
+        break;
+    }
+}
 ```
 
 ## Shortcuts
