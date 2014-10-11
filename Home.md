@@ -78,7 +78,7 @@ In Sidef, anything is an object, even blocks, which means that they can be store
 10.times {|x| print x };      # Prints "123456789"
 ```
 
-`*` is an operator-like method (actually an alias for a method called `repeat`) defined inside the `Block` object and it's job is to execute the block <i>n</i> times, while `times` is a method defined inside the `Number` object, that happens to call the `repeat` method from the `Block` object.
+`*` is an operator-like method (actually an alias for a method called `repeat`) defined inside the `Block` object and its job is to execute the block <i>n</i> times, while `times` is a method defined inside the `Number` object, that happens to call the `repeat` method from the `Block` object.
 
 ## Syntax
 
