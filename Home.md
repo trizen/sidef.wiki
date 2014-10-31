@@ -1497,7 +1497,7 @@ class Person (name, age, address) {
     }
 }
 
-var obj = Person.new("Foo", 50, "St. Bar");
+var obj = Person.new(name: "Foo", age: 50, address: "St. Bar");
 say obj.age;               # prints: 50
 say obj.name;              # prints: "Foo"
 say obj.address;           # prints: "St. Bar"
