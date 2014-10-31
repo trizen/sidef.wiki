@@ -1667,7 +1667,7 @@ use Term::ReadLine;
 my $term = Term::ReadLine->new("Input");
 my $name = $term->readline("What is your name?\n> ");
 
-# Return a HASH structure
+# Return a HASH hashure
 {
   name => $name,
   data => {x => [1, 1], y => [9, 9]},
@@ -1675,20 +1675,19 @@ my $name = $term->readline("What is your name?\n> ");
 }
 CODE
 
-var struct = Sys.eval(perl_code);
+var hash = Sys.eval(perl_code);
 
 print <<"EOT";
 
-Hello, #{struct['name']}!
+Hello, #{hash['name']}!
 
 Here is some data for you:
-  Lens: #{struct['lens'].dump}
-  x[0]: #{struct['data']['x'][0]}
-  y[1]: #{struct['data']['y'][1]}
+  Lens: #{hash['lens'].dump}
+  x[0]: #{hash['data']['x'][0]}
+  y[1]: #{hash['data']['y'][1]}
 
-#{struct['data'].dump}
+#{hash['data'].dump}
 
-[x + y]: #{struct['data']['x'].sum + struct['data']['y'].sum}
+[x + y]: #{hash['data']['x'].sum + hash['data']['y'].sum}
 EOT
-
 ```
