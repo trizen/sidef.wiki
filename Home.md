@@ -1493,7 +1493,7 @@ class Person (name, age, address) {
     }
 
     method increment_age(amount) {
-         self.age(self.age + amount);
+         self.age += amount;
     }
 }
 
