@@ -739,6 +739,28 @@ func div(a, b) {
 say div(b: 5, a: 35);  # prints: 7
 ```
 
+### More arguments
+
+If you pass more arguments to a function than it can actually takes, the rest of the arguments are stored in the `_` special variable.
+
+```ruby
+func f() {
+   _.dump.say;    # => [1, 2, 3]
+}
+
+f(1, 2, 3);
+```
+
+But you can also use a named variable which can collect all arguments inside an array:
+
+```ruby
+func f(*args) {
+   args.dump.say;  # => [1, 2, 3]
+}
+
+f(1, 2, 3);
+```
+
 ### Returned type
 
 Since version 0.2, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
