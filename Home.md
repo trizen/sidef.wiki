@@ -151,6 +151,10 @@ printf          # formats and prints a string to the standard output
 say             # alias for 'println'
 
 eval            # eval some arbitrary Sidef code in the current scope
+warn            # print an warning to STDERR followed by the current file name and the line number
+die             # raise an error followed by the current file name and the line number
+exit            # exit the program (optionally, with a given code)
+read            # read from standard input a type of data (e.g.: read(Number))
 
 nil             # 'not initialized' value
 true            # boolean representation for a true value
