@@ -777,7 +777,7 @@ concat("x", "y");  # ok
 concat(1, 2);      # run-time error
 ```
 
-Internally, the `is` keyword is just an alias for the equal (`=`) which assign a compile-time value to a variable. This means that the following function is actually the same as the one from above:
+Internally, the `is` keyword is just an alias for the equal sign (`=`) which assigns a compile-time value to a variable. This means that the following function is actually the same as the one from above:
 
 ```ruby
 func concat(a="", b="") {
