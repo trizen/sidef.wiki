@@ -250,6 +250,9 @@ Regex
 Time
 Sidef
 Parser
+Block
+BlackHole
+LazyMethod
 ```
 
 Ignoring the performance differences, a string `""` is just the same thing as `String.new()`.
