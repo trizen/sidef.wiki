@@ -777,16 +777,24 @@ concat("x", "y");  # ok
 concat(1, 2);      # run-time error
 ```
 
+Internally, the `is` keyword is just an alias for the equal (`=`) which assign a compile-time value to a variable. This means that the following function is actually the same as the one from above:
+
+```ruby
+func concat(a="", b="") {
+   a + b;
+}
+```
+
 ### Returned type
 
 Since version 0.2, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
 
 ```ruby
-func icmp(a, b) -> Bool {
+func ieq(a, b) -> Bool {
    a.lc == b.lc
 }
 
-say icmp("Test", "tEsT");    # true
+say ieq("Test", "tEsT");    # true
 ```
 
 On the other hand:
