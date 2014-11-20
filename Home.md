@@ -158,6 +158,7 @@ false           # boolean representation for a false value
 
 if              # 'if' condition
 while           # 'while' condition
+loop            # infinite loop
 for             # 'for' loop
 foreach         # alias for 'for'
 try             # 'try/catch' statement
@@ -811,10 +812,20 @@ concat("123", "456");       # run-time error
 
 Creating loops in Sidef is simple as it can get.
 
+`loop` keyword:
+```ruby
+loop {
+  println( "Sidef is looping!" );
+}
+```
+
 `while` loop:
 ```ruby
-while (true) {
-  println( "Sidef is looping!" );
+var x = 123456789;
+while (x > 0) {
+   var (div, mod) = x.divmod(10)...;
+   say mod;
+   x = div;
 }
 ```
 
