@@ -761,6 +761,22 @@ func f(*args) {
 f(1, 2, 3);
 ```
 
+### Typed arguments
+
+A function can be declared with default/typed arguments.
+
+```ruby
+func concat(a is String, b is String) {
+    a + b;
+}
+```
+
+Now, the function can only be called with string as arguments:
+```ruby
+concat("x", "y");  # ok
+concat(1, 2);      # run-time error
+```
+
 ### Returned type
 
 Since version 0.2, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
