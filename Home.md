@@ -1134,6 +1134,30 @@ or
 [1,2,3].pair_with([4,5,6],[7,8,9]);
 ```
 
+## Ranges
+
+A range is a definition of some consecutive values, either in increasing or decreasing order. The main advantages of ranges over arrays are that a range can be infinite, while an array can't, and this is because ranges are lazy.
+
+A range can be created with one of the following operators: `...`, `^..`, `..^`;
+
+Mnemonics:
+* `..^`  begin from down and go up
+* `^..`  begin from up and go down
+* `...`  almost like `..`, but wider
+
+```ruby
+# Count from 1 to n
+var n = 10;
+1 ... Math.inf -> each { |i|
+   i <= n ? say i : break;
+};
+
+# Count from n to 1
+n ^.. 1 -> each { |i|
+   say i;
+};
+```
+
 ## Hashes
 
 Hashes are used to quickly locate a data record (e.g., a dictionary definition) given its search key.
