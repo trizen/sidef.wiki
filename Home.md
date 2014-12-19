@@ -67,7 +67,7 @@ A method is a function defined for a specific type of object. For strings, we ha
 [1,2,3].length;          # => 3
 ```
 
-In many languages, method invocations require parentheses, but in Sidef is not the case when the method takes no arguments.
+In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any argument.
 
 ## Block and iterators
 
