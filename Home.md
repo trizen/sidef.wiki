@@ -1621,8 +1621,7 @@ module Test {
 
 ## Classes
 
-Things start to get a little bit more complex. If you're not familiar with classes, you might say "_What the heck is a class?_".<br/>
-Well, a class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of <i>instance-variables</i>.
+A class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of <i>instance-variables</i>.
 
 ```ruby
 class Person (name, age, address) {
@@ -1795,7 +1794,7 @@ say spec.rel2abs(spec.curdir);
 
 ## Inlining Perl code in Sidef
 
-`Sys.eval()` can evaluate arbitrary Perl code and convert the result into a Sidef data structure which can be used later in your program.
+`Perl.eval()` can evaluate arbitrary Perl code and convert the result into a Sidef data structure which can be used later in your program.
 
 ```ruby
 var perl_code = <<'CODE';
@@ -1813,7 +1812,7 @@ my $name = $term->readline("What is your name?\n> ");
 }
 CODE
 
-var hash = Sys.eval(perl_code);
+var hash = Perl.eval(perl_code);
 
 print <<"EOT";
 
