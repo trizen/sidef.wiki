@@ -812,6 +812,23 @@ concat([1,2,3], [4,5,6]);   # ok
 concat("123", "456");       # run-time error
 ```
 
+### Alternative function declaration
+
+A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, based on context.
+
+```ruby
+-> my_add(a,b) {
+  a+b
+}
+```
+
+If you enclose that function inside a class, it will be declared as a method belonging to that class. However, if you enclose the code inside another method, the function will still be declared as a private function to that method.
+
+The name of the function is optional. If the name is omitted, an anonymous function will be created.
+```ruby
+[1,2,3].sort(->(a,b) { b <=> a });
+```
+
 ## Loops
 
 Creating loops in Sidef is simple as it can get.
