@@ -291,7 +291,7 @@ If a method is not found for a given object, Sidef will warn you about this at r
 
 ## Variables
 
-Variables can be declared like so:
+Variables are commonly declared using the `var` keyword:
 ```ruby
 var num = 42;
 var str = "42";
@@ -345,8 +345,7 @@ say x.len?;          # true
 Appending the `=` sign at the end of arithmetic operators, the variable will be changed in place:
 ```ruby
 var x = 5;
-x += 10;
-say x;       # prints: 15
+x += 10;     # x is now 15
 ```
 
 ### Variable types
