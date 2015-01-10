@@ -1105,7 +1105,7 @@ It's a nice feature from Perl 6 which unrolls two arrays and applies the operato
 %w(a b c) >cmp< %w(c b a);   # [-1, 0, 1]
 ```
 
-This feature is implemented internally in a method, called `unroll_operator`, and can be implemented in user-defined objects as well.
+This feature is implemented internally as a method, called `unroll_operator`, which can be implemented in user-defined objects as well.
 
 ### Array reducing
 
