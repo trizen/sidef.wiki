@@ -833,7 +833,7 @@ The name of the function is optional. If the name is omitted, an anonymous funct
 
 Creating loops in Sidef is simple as it can get.
 
-`loop` keyword:
+Infinite loop with `loop` keyword:
 ```ruby
 loop {
   println( "Sidef is looping!" );
