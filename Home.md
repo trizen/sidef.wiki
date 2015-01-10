@@ -69,17 +69,6 @@ A method is a function defined for a specific type of object. For strings, we ha
 
 In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any argument.
 
-## Block and iterators
-
-In Sidef, anything is an object, even blocks, which means that they can be stored inside variables, arrays, hashes and so on. But most importantly, they can be executed at any place in time.
-
-```ruby
-{ print "Sidef! " } * 3;      # Prints "Sidef! Sidef! Sidef! "
-10.times {|x| print x };      # Prints "123456789"
-```
-
-`*` is an operator-like method (actually an alias for a method called `repeat`) defined inside the `Block` object and its job is to execute the block <i>n</i> times, while `times` is a method defined inside the `Number` object, that happens to call the `repeat` method from the `Block` object.
-
 ## Syntax
 
 The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences.
@@ -95,6 +84,8 @@ In Sidef, the whitespace is relevant, especially in separating operators from ob
 var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
 var x = (1 + 2);   # Correct.
 var x = 1+2;       # Also correct.
+var x = 1.add(2);  # Method call; correct
+var x = 1^add^2;   # Fancy method call, but correct.
 ```
 
 ### Real-world programs
@@ -207,16 +198,12 @@ say ~x;            # -43
 say !(true);       # false
 say ?1;            # true
 say √49;           # 7
+say x++;           # 42
+say ++x;           # 44
+say --x;           # 43
+say x--;           # 43
 
-# This DOESN'T change the variable 'x'
-say ++x;           # 43
-say x;             # 42
-
-# This DOES change the variable 'x'
-say ++&x;          # 43
-say x;             # 43
-
-# Create a new hash with ':'
+# Creating a new hash with ':'
 var hash = :(
      key:  'value',
 );
@@ -585,6 +572,16 @@ Being an object, we have the possibility to call methods on it:
 ```ruby 
 block.run;          # this runs the block (with no arguments)
 block.call(1, 2);   # this calls the block (with optional arguments)
+```
+
+### Block iterators
+
+Blocks are also used as arguments to many built-in methods to create iterators or to compute values.
+
+```ruby
+{ print "Sidef! " } * 3;        # Prints "Sidef! Sidef! Sidef! "
+5.times {|x| print x };         # Prints "12345"
+[1,2,3].sort {|a,b| b <=> a};   # Returns a new array: [3,2,1]
 ```
 
 ### Block named arguments
@@ -1081,6 +1078,28 @@ var newArr = arr.sort;
 # case insensitive sort
 var newArr = arr.sort {|a,b| a.lc <=> b.lc};
 ```
+
+### Array unrolling
+
+It's a nice feature from Perl 6 which unrolls two arrays and applies the operator to each argument[i], creating a new array with the results. The operator can be a method or any other valid operator and must be enclosed either between `»«` or `><`.
+
+```ruby
+[1,2,3] »+« [4,5,6];         # [1+4, 2+5, 3+6]
+%w(a b c) >cmp< %w(c b a);   # [-1, 0, 1]
+```
+
+This feature is implemented internally in a method, called `unroll_operator`, and can be implemented in user-defined objects as well.
+
+### Array reducing
+
+Almost the same as _Array unrolling_, this feature supports any method and any operator and reduces an array to a single element. The operator needs to be enclosed inside `«»` or `<>`.
+
+```ruby
+[1,2,3]«+»;     # 6 (same as: [1,2,3].sum)
+[1,2,3]«/»;     # 1 / 2 / 3
+```
+
+Internally, this feature calls the `reduce_operator` method.
 
 ### Slices
 
