@@ -58,17 +58,6 @@ If we save the content in a new file called **hello.sf**, we can execute the cod
 > sidef hello.sf
 ***
 
-## Method invocations
-
-A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with the same name that is defined for array-type objects.
-
-```ruby
-"string".length;         # => 6
-[1,2,3].length;          # => 3
-```
-
-In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any argument.
-
 ## Syntax
 
 The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences.
@@ -256,9 +245,20 @@ say "hello";               # same as: Sys.say("hello");
 :("key" => "value");       # same as: Hash.new("key", "value");
 ```
 
+## Method invocations
+
+A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with the same name that is defined for array-type objects.
+
+```ruby
+"string".length;         # => 6
+[1,2,3].length;          # => 3
+```
+
+In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any argument.
+
 ### Methods
 
-Methods are not statically defined inside the compiler, so they can be anything you like, even expressions which evaluates to a string.
+Fortunately, the methods are not statically defined inside the compiler, so they can be anything you like, even expressions which evaluates to a string.
 
 ```ruby
 obj.method(arg);
@@ -282,12 +282,12 @@ Space is also important in separating methods from objects:
 
 In the above example, the methods are linear and are executed sequentially.
 
-There is also support for run-time defined methods, so we can write something like this when is really needed:
+There is also support for run-time defined methods, so you can write something like this when it's really needed:
 ```ruby
 say ( 50->( ['+', '-'][2.rand] )(30) );   # prints 20 or 80
 ```
 
-If method is not found for a given object, Sidef will warn you about this at run-time.
+If a method is not found for a given object, Sidef will warn you about this at run-time.
 
 ## Variables
 
