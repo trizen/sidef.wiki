@@ -284,7 +284,7 @@ In the above example, the methods are linear and are executed sequentially.
 
 There is also support for run-time defined methods, so you can write something like this when it's really needed:
 ```ruby
-say ( 50->( ['+', '-'][2.rand] )(30) );   # prints 20 or 80
+say ( 50->(["+", "-"].rand)(30) );   # prints 20 or 80
 ```
 
 If a method is not found for a given object, Sidef will warn you about this at run-time.
