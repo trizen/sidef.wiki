@@ -1582,6 +1582,24 @@ while string.gmatch(/(\S+)/) {
 }
 ```
 
+## Smart-matching
+
+The smart-match operator (`~~`) take two operands and compare them based on their type and their order.
+
+```ruby
+"hello" ~~ /^h/;        # true: string matches regex
+"a" ~~ %w(a b c);       # true: item exists in array
+/^b/ ~~ %w(foo bar);    # true: regex matches an element from array
+```
+
+This operator is borrowed from Perl 6, but unlike in Perl 6, it behaves a little bit differently in some special cases. For example, `[1,2,3] ~~ [1,2]` returns `true` only when all elements from the second array exists inside the primary array.
+
+There is also `!~` which simply flips the Boolean value returned by `~~`.
+
+```ruby
+/abc/ !~ "abcdef";     # false
+```
+
 ## Modules
 
 A module in Sidef is an independent piece of code with its own namespace and variables.
