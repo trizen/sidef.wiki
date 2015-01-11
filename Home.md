@@ -813,7 +813,7 @@ concat("123", "456");       # run-time error
 
 ### Alternative function declaration
 
-A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, based on context.
+A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, based on the context where it is used.
 
 ```ruby
 -> my_add(a,b) {
