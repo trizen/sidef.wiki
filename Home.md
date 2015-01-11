@@ -821,7 +821,7 @@ A function can also be declared by using the fancy unary operator `->`, which is
 }
 ```
 
-If you enclose that function inside a class, it will be declared as a method belonging to that class. However, if you enclose the code inside another method, the function will still be declared as a private function to that method.
+If you enclose that function inside a class, it will be declared as a method belonging to that class. However, if you enclose it inside another method, it will still be declared as a private function to that method.
 
 The name of the function is optional. If the name is omitted, an anonymous function will be created.
 ```ruby
