@@ -695,7 +695,7 @@ var varFunc = func (name) {
 varFunc.call('Sidef');
 ```
 
-Replacing a function:
+Function redeclaration:
 ```ruby
 func someFunc (name) {
    say "Hello, #{name}";
