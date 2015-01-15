@@ -813,7 +813,7 @@ concat("123", "456");       # run-time error
 
 ### Alternative function declaration
 
-A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, based on the context where it is used.
+A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, depending on the context where it is used.
 
 ```ruby
 -> my_add(a,b) {
@@ -889,11 +889,12 @@ Recursive block:
 
 Things to remember:
  1. `run` is used for running blocks of code.
- 2. `for` loop is used for iteration.
- 3. `while` is used to run the block as long as the condition is `true`.
- 4. `|x,y,z|` is used to capture the block arguments in variables.
- 5. The keyword `break` will break a loop.
- 6. Any block is an object and can be stored in variables and executed at any time.
+ 2. `call` is used for calling a block with arguments.
+ 3. `for` loop is used for iteration.
+ 4. `while` is used to run the block as long as the condition is `true`.
+ 5. `|x,y,z|` is used to capture the block arguments in variables.
+ 6. The keyword `break` will break a loop.
+ 7. Any block is an object and can be stored in variables and executed at any time.
 
 ## Strings
 
@@ -1074,16 +1075,16 @@ If you're familiar with Perl, you already know about autovivification. It's the 
 
 ### Array filtering
 
-As said, an array is an object, so it has methods which can take arguments and can return values or change the array in-place.<br/>
+The `Array` object has many interesting methods for making it safer and easier to work with arrays in a pure OO style.<br/>
 
 `grep`ing some elements from an array:
 ```ruby
-var newArr = arr.grep { _ > 10 };
+var newArr = arr.grep { _ > 10 };      # returns a new array containing numbers greater than 10
 ```
 
 `map`ing an array:
 ```ruby
-var newArr = arr.map {|n| 2*n + n**2};
+var newArr = arr.map {|n| 2*n + n**2};   # returns a new array with the result returned from the "map" block
 ```
 
 `sort`ing an array:
@@ -1091,7 +1092,7 @@ var newArr = arr.map {|n| 2*n + n**2};
 # generic sort
 var newArr = arr.sort;
 
-# case insensitive sort
+# string case insensitive sort
 var newArr = arr.sort {|a,b| a.lc <=> b.lc};
 ```
 
