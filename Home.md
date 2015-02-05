@@ -1310,8 +1310,8 @@ A structure is very much like a hash, except that the values are accessed throug
 
 ```ruby
 struct Person {
-        name = "John Smith",
-        age  = 42,
+    name = "John Smith",
+    age  = 42,
 };
 
 # Add a new value
