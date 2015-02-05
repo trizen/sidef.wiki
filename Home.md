@@ -160,7 +160,7 @@ import          # import a list of functions from a given module
 
 ### Unary operators
 
-Unary operators are those operators which can take only one argument. In Sidef we have the following prefix-unary operators:
+Unary operators are those operators which can take only one argument. In Sidef we have the following unary operators:
 
 ```ruby
 +               # same object
@@ -258,7 +258,7 @@ In many languages, method invocations require parentheses, but in Sidef the pare
 
 ### Methods
 
-Fortunately, the methods are not statically defined inside the compiler, so they can be anything you like, even expressions which evaluates to a string.
+Fortunately, the methods are not statically defined inside the compiler, so they can be anything you like, even expressions which evaluate to a string.
 
 ```ruby
 obj.method(arg);
