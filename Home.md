@@ -5,45 +5,54 @@ Sidef is a modern, yet experimental, fully-dynamic, freedom-oriented programming
 ## Installation
 
 To install Sidef, download the [latest version](https://github.com/trizen/sidef/archive/master.zip), unzip it and follow the installation steps:
-> `perl Build.PL`<br/>
-> `./Build test`<br/>
-> `sudo ./Build install --install_path script=/usr/bin`
-***
 
-For packaging Sidef, run:<br/>
-> `perl Build.PL --destdir "/my/package/path" --installdirs vendor`<br/>
-> `./Build test`<br/>
-> `./Build install --install_path script=/usr/bin`
-***
+```console
+$ perl Build.PL
+$ ./Build test
+$ sudo ./Build install --install_path script=/usr/bin
+```
 
-If the installation succeeded, you should be able to run the <i>sidef</i> command:
-> `sidef -h`
-***
+For packaging Sidef, run:
+
+```console
+$ perl Build.PL --destdir "/my/package/path" --installdirs vendor
+$ ./Build test
+$ ./Build install --install_path script=/usr/bin
+```
+
+If the installation succeeded, you should be able to run the `sidef` command:
+
+```console
+$ sidef -h
+```
 
 ## Run Sidef without installing it
 
 It is possible to run Sidef without having to install it. If you're using a Unix-like OS, all you need to do is to execute the following commands:
 
-```bash
-wget 'https://github.com/trizen/sidef/archive/master.zip' -O 'master.zip'
-unzip 'master.zip'
-cd 'sidef-master/bin/'
-perl sidef -v
+```console
+$ wget 'https://github.com/trizen/sidef/archive/master.zip' -O 'master.zip'
+$ unzip 'master.zip'
+$ cd 'sidef-master/bin/'
+$ perl sidef -v
 ```
 
 The above lines will download and unpack the latest version of Sidef and will execute the `bin/sidef` script which will print out the current version of the language.
 
 To execute a Sidef script, run:
-```bash
-perl sidef ../scripts/sierpinski_carpet.sf
+```console
+$ perl sidef ../scripts/sierpinski_carpet.sf
 ```
 
 You can, also, add the following alias to your `~/.bashrc`:
-`alias sidef="/path/to/bin/sidef"`
+
+```bash
+alias sidef="/path/to/bin/sidef"
+```
 
 ## Creating the first Sidef script
 
-A Sidef script can be written in any text editor and, by convention, it has the **.sf** extension.
+A Sidef script can be written in any text editor and, by convention, it has the **`.sf`** extension.
 
 The content of a simple _Hello World_ program looks like this:
 
@@ -52,22 +61,24 @@ The content of a simple _Hello World_ program looks like this:
 
 say "Hello, 世界";
 ```
-***
 
-If we save the content in a new file called **hello.sf**, we can execute the code by running:
-> sidef hello.sf
-***
+If we save the content in a new file called **`hello.sf`**, we can execute the code by running:
+
+```console
+$ sidef hello.sf
+```
 
 ## Syntax
 
 The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences.
 
 In Sidef, the whitespace is relevant, especially in separating operators from objects:
+
 ```ruby
 1+2 * 3+4;    # means: (1+2) * (3+4)
 ```
 
-<br/>Be very careful at the `=` operator. It's <b>NOT</b> an operator, nor a special token. It's a method. In fact, Sidef is made only from <i>objects</i> and <i>methods</i>. I may write <i>operator</i>, but I really mean <i>method</i>. Keep in mind that there is no such thing as <i>operator precedence</i> in Sidef.
+Be very careful at the `=` operator. It's **NOT** an operator, nor a special token. It's a method. In fact, Sidef is made only from _objects_ and _methods_. I may write _operator_, but I really mean _method_. Keep in mind that there is no such thing as _operator precedence_ in Sidef.
 
 ```ruby
 var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
@@ -81,9 +92,10 @@ var x = 1^add^2;   # Fancy method call, but correct.
 
 To have a feeling about the syntax of Sidef, bellow you can find some real-world programs written in Sidef:
 
-**Recursive factorial**
+#### Recursive factorial
 
 * Find the factorial for a given `n`, using the recursive factorial function, which is defined as: `n! = n * (n-1)!` and `0! = 1`
+
 ```ruby
 func factorial(n=1) {
     n > 0 ? (factorial(n-1) * n) : 1;
@@ -92,9 +104,10 @@ func factorial(n=1) {
 say factorial(5);   # prints: 120
 ```
 
-**Multi-file edit**
+#### Multi-file edit
 
-* Edit a list of files in place, by replacing the string `"Goodbye London!"` with `"Hello New York!"`.
+Edit a list of files in place, by replacing the string `"Goodbye London!"` with `"Hello New York!"`.
+
 ```ruby
 var files = %w(
                 /tmp/a.txt
@@ -178,6 +191,7 @@ Unary operators are those operators which can take only one argument. In Sidef w
 ```
 
 Examples:
+
 ```ruby
 var x = 42;
 
@@ -292,6 +306,7 @@ If a method is not found for a given object, Sidef will warn you about this at r
 ## Variables
 
 Variables are commonly declared using the `var` keyword:
+
 ```ruby
 var num = 42;
 var str = "42";
@@ -305,6 +320,7 @@ var (x, y, z) = (3.14, false, "foo");
 ```
 
 You can, also, declare variables to have some default values, which are assigned at compile-time.
+
 ```ruby 
 var (x, y=755, z=777) = (666, 655);
 
@@ -315,7 +331,7 @@ say z;        # prints: 777
 
 ### Manipulating variables
 
-Any method applied to a variable is applied to the object stored inside the variable.<br/>
+Any method applied to a variable is applied to the object stored inside the variable.
 
 ```ruby
 var x = "sidef";
@@ -323,6 +339,7 @@ say x.toUpperCase;   # prints "SIDEF"
 ```
 
 Special `!` at the end of a method changes the variable in-place (just like in Ruby):
+
 ```ruby
 var x = "sidef";
 x.toUpperCase!;   # notice the '!'
@@ -330,6 +347,7 @@ say x;            # prints "SIDEF"
 ```
 
 Special `:` at the end of a method returns the original variable.
+
 ```ruby
 var x = "sidef";
 x.say:.split!('').sort!.join!('');   # prints "sidef" and returns the original variable for 'split'
@@ -337,12 +355,14 @@ say x;                               # prints "defis"
 ```
 
 Special `?` at the end of a method will test the object in boolean context and returns `true` or `false`.
+
 ```ruby
 var x = "something";
 say x.len?;          # true
 ```
 
 Appending the `=` sign at the end of arithmetic operators, the variable will be changed in place:
+
 ```ruby
 var x = 5;
 x += 10;     # x is now 15
@@ -350,18 +370,18 @@ x += 10;     # x is now 15
 
 ### Variable types
 
-In Sidef exists three kinds of variables: <b>static variables</b>, <b>stack variables</b> and <b>run-time</b> variables.<br/>
+In Sidef exists three kinds of variables: **static variables**, **stack variables** and **run-time** variables.
 
 
-<b>STATIC VARIABLES</b>
+#### STATIC VARIABLES
 
-This way of declaring variables is the fastest and the most efficient way, but are very rarely used. A variable of this kind is static, declared at compile-time and block-scoped.<br/>
+This way of declaring variables is the fastest and the most efficient way, but are very rarely used. A variable of this kind is static, declared at compile-time and block-scoped.
 
 ```ruby
 static someName = "Sidef";
 ```
 
-<b>STACK VARIABLES</b>
+#### STACK VARIABLES
 
 This variables are also declared at compile-time, but are more dynamically. They have a stack hidden inside them, which helps with recursive blocks and recursive functions.
 
@@ -384,22 +404,23 @@ x.say;                  # o
 ```
 
 To declare a _stack-variable_, use the `var` keyword:
+
 ```ruby
 var name = "Sidef";
 say name;              # prints: 'Sidef'
 ```
 
-<b>RUN-TIME VARIABLES</b>
+#### RUN-TIME VARIABLES
 
 They are semi-declared at compile-time, but brings into existence only at run-time. Their scope is determined based on the place on which they are declared. They are best used inside recursive functions.<br/>
 
 Run-time variable declaration:
+
 ```ruby
 x = 23;    # x is 23
 (y = 10);  # y is undefined outside the parentheses!
 my z;      # run-time declaration, but not defined!
 ```
-***
 
 ### Special variables
 
@@ -475,9 +496,10 @@ lines
 
 Sidef implements three kinds of constants (actually, five if we count the `static` variables and the function-based constants).
 
-* **const**
+#### **const**
 
 The traditional way of creating constants in Sidef, is by using the `const` keyword:
+
 ```ruby
 const pi = 3.14;
 pi += 10;              # does nothing
@@ -486,7 +508,7 @@ pi = 13;               # pi is still 3.14
 pi.set_value('val');   # this changes the constant
 ```
 
-* **define**
+#### **define**
 
 This keyword will define a compile-time evaluated constant and will not behave like a variable, but will point directly to the object at which it evaluated to.
 
@@ -497,7 +519,7 @@ define IHP (-(1.25.sqrt - 0.5));
 say (PHI**7 - IHP**7 / PHI-IHP);
 ```
 
-* **enum**
+#### **enum**
 
 `enum` can automatically declare and assign a list of constants with ascending numeric values (starting with 0):
 
@@ -507,7 +529,7 @@ say Black;             # prints: 0
 say White;             # prints: 1
 ```
 
-* **static**
+#### **static**
 
 To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
 
@@ -521,7 +543,7 @@ say myConst();        # prints 42
 say myConst(7);       # prints 42, regardless of arguments
 ```
 
-* **func**
+#### **func**
 
 Another way of creating constants is to use a function with no parameters:
 ```ruby
@@ -630,6 +652,7 @@ Sidef has a very basic support for threads, but yet pretty powerful. There is th
 To take advantage of this threading mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
 
 Example:
+
 ```ruby
 var start_time = Time.now;
 
@@ -666,6 +689,7 @@ hello("Sidef");
 ```
 
 Recursive functions:
+
 ```ruby
 func factorial (n) {
    if (n > 1) {
@@ -678,6 +702,7 @@ say factorial(5);     # prints: 120
 ```
 
 Anonymous functions:
+
 ```ruby
 { |i|
     func (n) {
@@ -688,6 +713,7 @@ Anonymous functions:
 ```
 
 Storing functions in variables:
+
 ```ruby
 var varFunc = func (name) {
      say "#{name} says 'Hello!'"
@@ -696,6 +722,7 @@ varFunc.call('Sidef');
 ```
 
 Function redeclaration:
+
 ```ruby
 func someFunc (name) {
    say "Hello, #{name}";
@@ -722,6 +749,7 @@ hello("World");    # prints: "Hello, World!"
 ```
 
 The default value of the parameter is evaluated at compile-time, and it can be any expression you like:
+
 ```ruby
 func add (i = 1.25.sqrt, j = 1/2) {
      i + j
@@ -776,6 +804,7 @@ func concat(a is String, b is String) {
 ```
 
 Now, the function can only be called with string as arguments:
+
 ```ruby
 concat("x", "y");  # ok
 concat(1, 2);      # run-time error
@@ -802,6 +831,7 @@ say ieq("Test", "tEsT");    # true
 ```
 
 On the other hand:
+
 ```ruby
 func concat(a, b) -> Array {
     a + b
@@ -824,6 +854,7 @@ A function can also be declared by using the fancy unary operator `->`, which is
 If you enclose that function inside a class, it will be declared as a method belonging to that class. However, if you enclose it inside another method, it will still be declared as a private function to that method.
 
 The name of the function is optional. If the name is omitted, an anonymous function will be created.
+
 ```ruby
 [1,2,3].sort(->(a,b) { b <=> a });
 ```
@@ -833,6 +864,7 @@ The name of the function is optional. If the name is omitted, an anonymous funct
 Creating loops in Sidef is as simple as it can get. Any loop can be stopped with the `break` keyword.
 
 Infinite looping with the `loop` keyword:
+
 ```ruby
 loop {
   println( "Sidef is looping!" );
@@ -840,6 +872,7 @@ loop {
 ```
 
 `while` loop:
+
 ```ruby
 var x = 123456789;
 while (x > 0) {
@@ -850,6 +883,7 @@ while (x > 0) {
 ```
 
 `for` loop:
+
 ```ruby
 for (var i = 0; i <= 10; i++) {
    say i;
@@ -857,6 +891,7 @@ for (var i = 0; i <= 10; i++) {
 ```
 
 `for`each loop:
+
 ```ruby
 var arr = 1..5;
 for arr { |item|
@@ -865,6 +900,7 @@ for arr { |item|
 ```
 
 Array `each` method:
+
 ```ruby
 var arr = 1..5;
 arr.each { |i|
@@ -873,6 +909,7 @@ arr.each { |i|
 ```
 
 Repetition block:
+
 ```ruby
 { |n|
   say "Hello there! (#{n})";
@@ -880,6 +917,7 @@ Repetition block:
 ```
 
 Recursive block:
+
 ```ruby
 {
   say "Hello, World!";
@@ -912,6 +950,7 @@ say newStr;  # prints: "ab"
 A Sidef-string have many methods which will really help working with strings in a new exciting way.<br/>
 
 Most used methods are:
+
 ```ruby
 .toUpperCase            # uppercase the string
 .toLowerCase            # lowercase the string
@@ -990,6 +1029,7 @@ var dir  = %d‘/my/dir’;
 ```
 
 Simple HERE-doc support:
+
 ```perl
 var str = <<'EOF';
 some
@@ -998,6 +1038,7 @@ EOF
 ```
 
 Multiple HERE-docs can be combined:
+
 ```perl
 print(<<'EOF', "- - -\n", <<'EOT' + <<"EOD");
 1 2 3
@@ -1018,6 +1059,7 @@ say 2**999;         # 535754303593133660474212524530...0214915826312193418602834
 ```
 
 Catalan numbers:
+
 ```ruby
 var c = [1];
 
@@ -1065,6 +1107,7 @@ say array.dump;
 Arrays are simple objects which can store other objects. In Sidef, an array can grow as long as the system memory permits it.<br/>
 
 Array autovivification:
+
 ```ruby
 var array = [];
 array[3][4] = "hei";
@@ -1078,16 +1121,19 @@ If you're familiar with Perl, you already know about autovivification. It's the 
 The `Array` object has many interesting methods for making it safer and easier to work with arrays in a pure OO style.<br/>
 
 `grep`ing some elements from an array:
+
 ```ruby
 var newArr = arr.grep { _ > 10 };      # returns a new array containing numbers greater than 10
 ```
 
 `map`ing an array:
+
 ```ruby
 var newArr = arr.map {|n| 2*n + n**2};   # returns a new array with the result returned from the "map" block
 ```
 
 `sort`ing an array:
+
 ```ruby
 # generic sort
 var newArr = arr.sort;
@@ -1152,6 +1198,7 @@ multi_arr.each { |x,y|
 ```
 
 which outputs:
+
 ```
 1 2
 3 4
@@ -1166,6 +1213,7 @@ MultiArr.new([1, 2, 3],
 ```
 
 or
+
 ```ruby
 [1,2,3].pair_with([4,5,6],[7,8,9]);
 ```
@@ -1212,6 +1260,7 @@ say hash[:name];   # fetches the value for 'name'
 ```
 
 Changing a hash value:
+
 ```ruby
 hash[:age] = 99;
 ```
@@ -1245,7 +1294,9 @@ Creating a long tree in Sidef is as simple as it can get:
 ```ruby
 var tree = 'root':'child':'grandchild':'end';
 ```
+
 creates a new `Pair` of `Pairs` which looks like this:
+
 ```ruby
 Pair.new('root',
     Pair.new('child',
@@ -1255,6 +1306,7 @@ Pair.new('root',
 ```
 
 For traversing the tree, you can use:
+
 ```ruby
 while (true) {
     say tree.first;
@@ -1264,6 +1316,7 @@ while (true) {
 ```
 
 This is also useful for creating an array of pairs:
+
 ```ruby
 var array_of_pairs = [
     red:   9,
@@ -1282,9 +1335,10 @@ array_of_pairs.each { |pair|
 
 ### Working with hashes
 
-Hashes, like everything else, are objects which have many methods built-in, helping in dealing with hash tables.<br/>
+Hashes, like everything else, are objects which have many methods built-in, helping in dealing with hash tables.
 
 Sorting by value:
+
 ```ruby
 # Sorting in ascending order
 var asc_array = hash.sort_by{|_,b| b};
@@ -1294,6 +1348,7 @@ var des_array = hash.sort_by{|_,b| b}.reverse;
 ```
 
 For sorting the keys based on values, you can use traditional key-sorting:
+
 ```ruby
 # Sorting in ascending order
 var keys_array = hash.keys.sort{|a,b| hash[a] <=> hash[b]};
@@ -1336,6 +1391,7 @@ say Person.job;        # => Programmer
 A `File` is a built-in type in Sidef, in the same way as a `String` or an `Array` is.
 
 Declaring a `File` object:
+
 ```ruby
 var file1 = File.new('/tmp/abc.txt');
 var file2 = %f(/tmp/abc.txt);           # the same thing
@@ -1456,12 +1512,14 @@ for (var i = 0; i <= 10; i++) {
 }
 ```
 
-Also, we have the ternary operator and the <i>case and switch statements</i>:
+Also, we have the ternary operator and the _case and switch statements_:
+
 ```ruby
 bool ? (true) : (false);
 ```
 
 Given/when is recommended for `when`ing real objects:
+
 ```ruby
 given (someChar)
   when ('a') { say "a" }
@@ -1470,6 +1528,7 @@ given (someChar)
 ```
 
 Switch/case is recommended for `case`ing boolean expressions:
+
 ```ruby
 switch (var value = someFunction())
   case (value == 0) {
@@ -1484,6 +1543,7 @@ switch (var value = someFunction())
 ```
 
 `case` and `when` methods can be used together:
+
 ```ruby
 switch (var value = someFunction())
   case (value < 0) {
@@ -1514,10 +1574,10 @@ switch (1)
 ```
 
 **NOTE**
->    `case` will execute the block if its argument is `true`.<br/>
->    `when` will execute the block it its argument is the same as the given/switch argument.<br/>
+
+>    `case` will execute the block if its argument is `true`.  
+>    `when` will execute the block it its argument is the same as the given/switch argument.  
 >    `given` and `switch` are synonyms.
-***
 
 ## Regular expressions
 
@@ -1537,8 +1597,8 @@ if (string =~ regex) {
 }
 ```
 
-
 Storing the captured matches:
+
 ```ruby
 var string = "Sidef and Perl";
 var match = (string =~ /(\w+)\h+and\h+(\w+)/);
@@ -1550,7 +1610,7 @@ if (match.isSuccessful) {
 }
 ```
 
-### Introducing <b>$<i>n</i></b> variables
+### Introducing **$_n_** variables
 
 If you're familiar with Perl or Ruby, you might have been looking for some special variables that hold the matched captures of a regular expression. Fortunately, this feature became available starting with version 0.2:
 
@@ -1562,6 +1622,7 @@ if (str =~ /\ba\h+(\w+)/) {
 ```
 
 Global matching:
+
 ```ruby
 var str = "a cat, a dog and a fox";
 while (str =~ /\ba\h+(\w+)/g) {
@@ -1570,6 +1631,7 @@ while (str =~ /\ba\h+(\w+)/g) {
 ```
 
 The `String.gmatch()` method:
+
 ```ruby
 var string = 'Sidef <3 regular expressions';
 while string.gmatch(/(\S+)/) {
@@ -1622,7 +1684,7 @@ module Test {
 
 ## Classes
 
-A class is just a distinct group of functions which we now call them <i>methods</i>, and a bunch of <i>instance-variables</i>.
+A class is just a distinct group of functions which we now call them _methods_, and a bunch of _instance-variables_.
 
 ```ruby
 class Person (name, age, address) {
@@ -1672,6 +1734,7 @@ class Dog << Mammal {
 ```
 
 Another interesting feature is the definition of methods at run-time (this feature requires the `Data::Dump` module):
+
 ```ruby
 class Formatter(text) {
     static colors = Hash.new(
@@ -1711,6 +1774,7 @@ Two special methods are `AUTOLOAD` and `CHECK` which are called by the following
   * the called method will get called only if the returned value of this method is `true`;
 
 Here is an example which illustrates this features:
+
 ```ruby
 class Store(products) {
 
@@ -1772,6 +1836,7 @@ Sidef can interact with Perl modules in a very easy way. There is the `require` 
 
 
 It is highly recommended to require Perl modules using a `try/catch` block.
+
 ```ruby
 var lwp = (
      try   { require 'LWP::UserAgent'->new('show_progress' => 1) }
