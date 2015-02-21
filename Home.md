@@ -97,7 +97,7 @@ To have a feeling about the syntax of Sidef, bellow you can find some real-world
 * Find the factorial for a given `n`, using the recursive factorial function, which is defined as: `n! = n * (n-1)!` and `0! = 1`
 
 ```ruby
-func factorial(n=1) {
+func factorial(n is Num) {
     n > 0 ? (factorial(n-1) * n) : 1;
 };
 
@@ -115,7 +115,7 @@ var files = %w(
                 /tmp/c.txt
               );
 
-files.map{.toFile}.each { |file|
+files.map{.to_file}.each { |file|
     say file.edit { |line|
         line.gsub("Goodbye London!", "Hello New York!");
     };
@@ -124,7 +124,7 @@ files.map{.toFile}.each { |file|
 
 ### Keywords
 
-Initially, Sidef was intended to have no keywords, but elegance. Anyway, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword.
+Initially, Sidef was designed without any keywords (just elegance). However, it turned out that keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
 
 ```ruby
 my              # declare a fully dynamic run-time variable
@@ -272,7 +272,7 @@ In many languages, method invocations require parentheses, but in Sidef the pare
 
 ### Methods
 
-Fortunately, the methods are not statically defined inside the compiler, so they can be anything you like, even expressions which evaluate to a string.
+Fortunately, the methods are not statically defined inside the compiler, so they can be anything you like.
 
 ```ruby
 obj.method(arg);
@@ -296,7 +296,7 @@ Space is also important in separating methods from objects:
 
 In the above example, the methods are linear and are executed sequentially.
 
-There is also support for run-time defined methods, so you can write something like this when it's really needed:
+There is also support for run-time defined methods, so you can write methods as expressions which evaluate to a string:
 ```ruby
 say ( 50->(["+", "-"].rand)(30) );   # prints 20 or 80
 ```
