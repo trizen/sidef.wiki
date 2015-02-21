@@ -1220,7 +1220,7 @@ or
 
 ## Ranges
 
-A range is a definition of some consecutive values, either in increasing or decreasing order. The main advantages of ranges over arrays are that a range can be infinite, while an array can't, and this is because ranges are lazy.
+A range is a definition of some consecutive values, either in increasing or decreasing order. The main advantage of a range over an array is that a range can be infinite, while an array can't, and this is because ranges are lazy.
 
 A range can be created with one of the following operators: `...`, `^..`, `..^`;
 
