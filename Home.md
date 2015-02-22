@@ -1038,7 +1038,7 @@ text
 EOF
 ```
 
-Indented HERE-document:
+Indented HERE-document (with interpolation):
 ```ruby
 func hello(arg) {
     return <<"-EOT";
@@ -1049,7 +1049,7 @@ func hello(arg) {
 print hello('Sidef');    # prints: 'Hello, Sidef!'
 ```
 
-You can also single-quote indented HERE-document:
+You can also single-quote an indented HERE-document by using the `-` character:
 ```ruby
 {
     print <<'-EOT';
