@@ -256,7 +256,8 @@ false;                     # same as: Bool.new();
 
 say "hello";               # same as: Sys.say("hello");
 /^some[regex]?/i;          # same as: Regex.new('^some[regex]?', 'i');
-:("key" => "value");       # same as: Hash.new("key", "value");
+:(key => "value");         # same as: Hash.new("key", "value");
+"first":"second";          # same as: Pair.new("first", "second");
 ```
 
 ## Method invocations
