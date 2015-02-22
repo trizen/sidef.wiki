@@ -1038,7 +1038,27 @@ text
 EOF
 ```
 
-Multiple HERE-docs can be combined:
+Indented HERE-document:
+```ruby
+func hello(arg) {
+    return <<"-EOT";
+    Hello, #{arg}!
+    EOT
+};
+
+print hello('Sidef');    # prints: 'Hello, Sidef!'
+```
+
+You can also single-quote indented HERE-document:
+```ruby
+{
+    print <<'-EOT';
+    Not interpolated: #{1+2}
+    EOT
+}.run;     # prints: 'Not interpolated: #{1+2}'
+```
+
+Multiple HERE-docs can, also, be combined:
 
 ```perl
 print(<<'EOF', "- - -\n", <<'EOT' + <<"EOD");
