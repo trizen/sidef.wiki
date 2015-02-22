@@ -447,7 +447,7 @@ The special underscore (`_`) variable is block-scoped and it is initialized at c
 ```
 
 The `.sqrt` really means `_.sqrt`, and `.to_s.say` means `_.to_s.say`.
-The code works like this: the `map` method will iterate over the anonymous array and will assign each number to the special block-variable `_`, then it will evaluate the block and will store the returned value inside a new array. When it done, the `map` method will return the new array on which we call the `each` method with a block-argument. The `each` method, as the `map` method, will iterate over the self-array and will assign each item to the special underscore variable, then will execute the block argument which will print out the numbers (5, 6, 7) to the standard output.
+The code works like this: the `map` method will iterate over the anonymous array and will assign each number to the special block-variable `_`, then it will evaluate the block and will store the returned value inside a new array. When the iteration is complete, the `map` method will return the new array, on which we call the `each` method with a block-argument. The `each` method, as the `map` method, will iterate over the array and will assign each item to the special underscore variable, then will execute the block argument which will print out the numbers (5, 6, 7) to the standard output.
 
 ### Magic variables
 
