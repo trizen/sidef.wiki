@@ -804,7 +804,7 @@ func concat(a is String, b is String) {
 }
 ```
 
-Now, the function can only be called with string as arguments:
+Now, the function can only be called with strings as arguments:
 
 ```ruby
 concat("x", "y");  # ok
@@ -847,9 +847,7 @@ concat("123", "456");       # run-time error
 A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, depending on the context where it is used.
 
 ```ruby
--> my_add(a,b) {
-  a+b
-}
+-> my_add(a,b) { a + b };
 ```
 
 If you enclose that function inside a class, it will be declared as a method belonging to that class. However, if you enclose it inside another method, it will still be declared as a private function to that method.
