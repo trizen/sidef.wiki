@@ -1786,7 +1786,7 @@ class Dog << Mammal {
 }
 ```
 
-Another interesting feature is the definition of methods at run-time (this feature requires the `Data::Dump` module):
+Another interesting feature is the definition of methods at run-time:
 
 ```ruby
 class Formatter(text) {
@@ -1800,9 +1800,9 @@ class Formatter(text) {
     );
 
     colors.each { |name, code|
-        __CLASS__ += ('in_' + name, method {
+        def_method "in_#{name}" {
             %Q(<span style="color: ##{code}">#{self.text}</span>)
-        });
+        };
     };
 }
 
