@@ -1885,29 +1885,18 @@ store.steal('soda');            # prints: "You may not 'steal' product 'soda'"
 
 ## Interacting with Perl modules
 
-Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load a Perl module. If a Perl module can't be found, it will warn you about this.
-
-
-It is highly recommended to require Perl modules using a `try/catch` block.
+Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load an object-oriented Perl module.
 
 ```ruby
-var lwp = (
-     try   { require 'LWP::UserAgent'->new('show_progress' => 1) }
-     catch { STDERR.print("Can't load the 'LWP::UserAgent' module!\n"); Sys.exit(2) }
-);
-
-var content = Str.new(lwp.get("http://www.google.com").decoded_content);
+var lwp = require 'LWP::UserAgent'->new('show_progress' => 1);
+var content = lwp.get("http://www.google.com").decoded_content;
 say content.length;
 ```
 
-For functional Perl modules, the undefined `->()` method should be used to denote that the module is function-oriented.
+For functional Perl modules, the `frequire` keyword should be used instead to denote that the module is function-oriented.
 
 ```ruby
-var spec = (
-     try   { require 'File::Spec::Functions'->() }
-     catch { STDERR.print("Can't load the 'File::Spec::Functions' module!\n"); Sys.exit(2) }
-);
-
+var spec = frequire 'File::Spec::Functions';
 say spec.rel2abs(spec.curdir);
 ```
 
