@@ -1888,7 +1888,7 @@ store.steal('soda');            # prints: "You may not 'steal' product 'soda'"
 Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load an object-oriented Perl module.
 
 ```ruby
-var lwp = require 'LWP::UserAgent'->new('show_progress' => 1);
+var lwp = require('LWP::UserAgent').new('show_progress' => 1);
 var content = lwp.get("http://www.google.com").decoded_content;
 say content.length;
 ```
