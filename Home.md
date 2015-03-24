@@ -1730,6 +1730,40 @@ say obj.age;               # prints: 51
 
 Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't need to worry about creating separated `get_*` and `set_*` methods.
 
+### Class variables
+
+Class variables (or class instance variables) refers to a type of variables that are available only for a given object. If two or more objects are created by the same class, they will store different variables.
+
+```ruby
+class MyClass {
+    def data = Hash.new;
+
+    method new(*pairs) {
+        self[:data] += pairs.to_h;
+    }
+
+    method name {
+        self[:data][:name];
+    }
+}
+
+var pers = MyClass(name => 'John', age => 42);
+say pers.name;      # prints: "John"
+```
+
+Sidef has the `def` keyword which defines a class variable when a new object is created. Also, the special method `new` will any arbitrary number of arguments that can be stored for later use.
+
+A simpler way of creating instance variables, is by specifying them as class parameters:
+
+```ruby
+class MyClass(name, age) {
+
+}
+
+var pers = MyClass('John', 42);
+say pers[:name];      # prints: "John"
+```
+
 ### Class inheritance:
 
 A class can inherit methods from other classes by using the special `<<` operator-like, followed by one or more class names separated by commas:
