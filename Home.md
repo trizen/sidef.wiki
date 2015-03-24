@@ -1732,7 +1732,7 @@ Classes in Sidef are a little bit different than traditional classes. Values of 
 
 ### Class variables
 
-Class variables (or class instance variables) refers to a type of variables that are available only for a given object. If two or more objects are created by the same class, they will store different variables.
+Class variables (or class instance variables) refers to a type of variables that are available only for a given object. If two or more objects are created by the same class, they will refer to different instance variables.
 
 ```ruby
 class MyClass {
