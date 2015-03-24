@@ -1751,7 +1751,7 @@ var pers = MyClass(name => 'John', age => 42);
 say pers.name;      # prints: "John"
 ```
 
-Sidef has the `def` keyword which defines a class variable when a new object is created. Also, the special method `new` will any arbitrary number of arguments that can be stored for later use.
+Sidef has the `def` keyword which defines a class variable when a new object is created. Also, the special method `new` is executed with the class arguments right before a new object is returned.
 
 A simpler way of creating instance variables, is by specifying them as class parameters:
 
