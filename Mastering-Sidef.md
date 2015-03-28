@@ -17,8 +17,9 @@ Or learn some useful shortcuts, and do this:
 ```ruby
 var tree = :Just::another::Sidef::hacker::;
 
-{ say tree.first }
-    do while (tree = tree.second -> is_a(Pair));
+{{ say tree.first }
+    do while {tree = tree.second -> is_a(Pair)}
+}.capture.split.join(' ').say;
 ```
 
 instead of this:
@@ -28,20 +29,22 @@ var tree = Pair.new(
     'Just', Pair.new(
       'another', Pair.new(
         'Sidef', Pair.new(
-          'hacker', {}
+          'hacker', "END"
           )
         )
       )
     );
 
+var strings = [];
 while (true) {
-    say tree.first;
+    strings.append(tree.first);
     if (tree.second.is_a(Pair)) {
         tree = tree.second;
     } else {
         break;
     }
-}
+};
+say strings.join(' ');
 ```
 
 ## Shortcuts
