@@ -784,7 +784,7 @@ func f() {
 f(1, 2, 3);
 ```
 
-But you can also use a named variable which can collect all arguments inside an array:
+But a named variable can also be used which collects all the arguments inside an array:
 
 ```ruby
 func f(*args) {
