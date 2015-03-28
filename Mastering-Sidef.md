@@ -25,15 +25,15 @@ var tree = :Just::another::Sidef::hacker::;
 instead of this:
 
 ```ruby
-var tree = Pair.new(
-    'Just', Pair.new(
-      'another', Pair.new(
-        'Sidef', Pair.new(
-          'hacker', "END"
-          )
+Pair.new(
+    "Just" => Pair.new(
+        "another" => Pair.new(
+            "Sidef" => Pair.new(
+                "hacker" => "END"
+            )
         )
-      )
-    );
+    )
+);
 
 var strings = [];
 while (true) {
