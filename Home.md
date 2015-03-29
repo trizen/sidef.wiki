@@ -596,6 +596,19 @@ block.run;          # this runs the block (with no arguments)
 block.call(1, 2);   # this calls the block (with optional arguments)
 ```
 
+The difference is very subtle, but important. Consider the following example:
+
+```ruby
+func foo {
+    { return "call" }.call;     # returns back to function
+    { return "run" }.run;       # returns out from function
+}
+
+say foo();  # prints: "run"
+```
+
+The `.run` method runs the block as an expression, instead `.call` treats the block as a function.
+
 ### Block iterators
 
 Blocks are also used as arguments to many built-in methods to create iterators or to compute values.
