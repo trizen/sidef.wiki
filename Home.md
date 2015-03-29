@@ -869,7 +869,7 @@ Got a number: 42
 
 ### Returned type
 
-Since version 0.2, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
+Since version 0.02, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
 
 ```ruby
 func ieq(a, b) -> Bool {
@@ -1332,7 +1332,7 @@ Changing a hash value:
 hash[:age] = 99;
 ```
 
-Since version 0.2, hashes can be defined in a much easier way, by using the `:` pairing operator.
+Since version 0.02, hashes can be defined in a much easier way, by using the `:` pairing operator.
 
 ```ruby
 var h = :(
@@ -1679,7 +1679,7 @@ if (match.isSuccessful) {
 
 ### Introducing **$_n_** variables
 
-If you're familiar with Perl or Ruby, you might have been looking for some special variables that hold the matched captures of a regular expression. Fortunately, this feature became available starting with version 0.2:
+If you're familiar with Perl or Ruby, you might have been looking for some special variables that hold the matched captures of a regular expression. Fortunately, this feature became available starting with version 0.02:
 
 ```ruby
 var str = "a cat";
