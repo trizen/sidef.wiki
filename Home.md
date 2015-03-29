@@ -832,6 +832,41 @@ func concat(a="", b="") {
 }
 ```
 
+### Multiple dispatch
+
+Starting with version 0.04, Sidef supports multiple dispatch for functions and methods, based on the number of arguments and their types.
+
+```ruby
+func test(a is String){
+    say "Got a string: #{a}";
+};
+
+func test(n is Number) {
+    say "Got a number: #{n}";
+};
+
+func test(n is Number, m is Array) {
+    say "Got a number: #{n} and an array: #{m.dump}";
+};
+
+func test(s is String, p is Number) {
+    say "Got a string: #{s} and a number: #{p}";
+};
+
+test("hello", 21);
+test("sidef");
+test(12, [1,1]);
+test(42);
+```
+
+Output:
+```text
+Got a string: hello and a number: 21
+Got a string: sidef
+Got a number: 12 and an array: [1, 1]
+Got a number: 42
+```
+
 ### Returned type
 
 Since version 0.2, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
