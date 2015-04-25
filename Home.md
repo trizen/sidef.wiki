@@ -1,3 +1,8 @@
+# BOOK
+
+The Sidef Programming Language: http://trizen.gitbooks.io/sidef-lang/content/
+
+
 ### Introduction
 
 Sidef is a modern, yet experimental, dynamic, freedom-oriented programming language with an expressive grammar and a pure object-oriented paradigm with powerful features, embracing a new exciting programming style, taking the best from languages like Ruby, Go, Perl 6 and JavaScript.
