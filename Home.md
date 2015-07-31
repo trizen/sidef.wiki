@@ -607,6 +607,7 @@ The difference is very subtle, but important. Consider the following example:
 func foo {
     { return "call" }.call;     # returns back to function
     { return "run" }.run;       # returns out from function
+    return "func";
 }
 
 say foo();  # prints: "run"
@@ -1717,13 +1718,14 @@ The smart-match operator (`~~`) take two operands and compare them based on thei
 
 ```ruby
 "hello" ~~ /^h/;        # true: string matches regex
+"oo" ~~ "foobar";       # true: first string is contained in the second string
 "a" ~~ %w(a b c);       # true: item exists in array
 /^b/ ~~ %w(foo bar);    # true: regex matches an element from array
 ```
 
 This operator is borrowed from Perl 6, but unlike in Perl 6, it behaves a little bit differently in some special cases.
 
-For example, `[1,2,3] ~~ [1,2]` returns `true` only when all elements from the second array exists inside the primary array.
+For example, `[1,2] ~~ [1,2,3]` returns `true` only when all elements from the first array exists inside the second array.
 
 There is also `!~` which simply flips the Boolean value returned by `~~`.
 
