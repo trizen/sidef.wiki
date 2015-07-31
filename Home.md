@@ -75,15 +75,15 @@ $ sidef hello.sf
 
 ## Syntax
 
-The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences.
+The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences regarding the semantics.
 
-In Sidef, the whitespace is relevant, especially in separating operators from objects:
+In Sidef, the whitespace is relevant in some places, such as in separating operators from objects:
 
 ```ruby
 1+2 * 3+4;    # means: (1+2) * (3+4)
 ```
 
-Be very careful at the `=` operator. It's **NOT** an operator, nor a special token. It's a method. In fact, Sidef is made only from _objects_ and _methods_. I may write _operator_, but I really mean _method_. Keep in mind that there is no such thing as _operator precedence_ in Sidef.
+Be very careful at the `=` operator. It's **NOT** an operator, nor a special token. It's a method. In fact, Sidef is made only from _objects_ and _methods_. When I write _operator_, I really mean _method_. Keep in mind that there is no such thing as _operator precedence_ in Sidef, other than that implied by the whitespace.
 
 ```ruby
 var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
@@ -102,7 +102,7 @@ To have a feeling about the syntax of Sidef, bellow you can find some real-world
 
 ```ruby
 func factorial(n is Num) {
-    n > 0 ? (factorial(n-1) * n) : 1;
+    n == 0 ? 1 : (n * factorial(n-1));
 };
 
 say factorial(5);   # prints: 120
@@ -390,24 +390,6 @@ static someName = "Sidef";
 
 This variables are also declared at compile-time, but are more dynamically. They have a stack hidden inside them, which helps with recursive blocks and recursive functions.
 
-```ruby
-var x = 'o';
-
-{
-    x.say;              # o
-    var x = 'm';
-    x.say;              # m
-    {
-        x.say;          # m
-        var x = 'b';
-        x.say;          # b
-    }.run;
-    x.say;              # m
-}.run;
-
-x.say;                  # o
-```
-
 To declare a _stack-variable_, use the `var` keyword:
 
 ```ruby
@@ -425,6 +407,28 @@ Run-time variable declaration:
 x = 23;    # x is 23
 (y = 10);  # y is undefined outside the parentheses!
 my z;      # run-time declaration, but not defined!
+```
+
+### Variable scoping
+
+All variables, including functions and classes, are block scoped in the following way:
+
+```ruby
+var x = 'o';
+
+{
+    x.say;              # o
+    var x = 'm';
+    x.say;              # m
+    {
+        x.say;          # m
+        var x = 'b';
+        x.say;          # b
+    }.run;
+    x.say;              # m
+}.run;
+
+x.say;                  # o
 ```
 
 ### Special variables
@@ -661,7 +665,7 @@ If the block is called with more arguments than it can accept, the rest of the a
 If the block is called with no arguments, or less arguments than expected, we might want to assume that the programmer wants to compute something by using the implicit default value. This can be assigned at compile-time, by using the special `arg=value` syntax.
 
 ```ruby
-say { | a,b=1 | a + b }(9);        # prints the result of: 9 + 1
+say { | a, b=1 | a + b }(9);        # prints the result of: 9 + 1
 ```
 
 ## Block-forks
@@ -932,6 +936,15 @@ while (x > 0) {
    say mod;
    x = div;
 }
+```
+
+`do-while` loop:
+
+```ruby
+var n = 1;
+do {
+   say n;
+} while {++n <= 10};
 ```
 
 `for` loop:
@@ -1675,7 +1688,7 @@ Storing the captured matches:
 var string = "Sidef and Perl";
 var match = (string =~ /(\w+)\h+and\h+(\w+)/);
 
-if (match.isSuccessful) {
+if (match) {
    var captures = match.captures;
    say captures[0];                # prints: Sidef
    say captures[1];                # prints: Perl
@@ -1765,7 +1778,7 @@ class Person (name, age, address) {
         # GPS.locate(self.address);
     }
 
-    method increment_age(amount) {
+    method increment_age(amount=1) {
          self.age += amount;
     }
 }
@@ -1778,7 +1791,7 @@ say obj.address;           # prints: "St. Bar"
 obj.name("Baz");           # changes name to "Baz"
 say obj.name;              # prints: "Baz"
 
-obj.increment_age(1);      # increments age by 1
+obj.increment_age;         # increments age by 1
 say obj.age;               # prints: 51
 ```
 
