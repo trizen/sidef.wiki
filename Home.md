@@ -90,7 +90,6 @@ var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
 var x = (1 + 2);   # Correct.
 var x = 1+2;       # Also correct.
 var x = 1.add(2);  # Method call; correct
-var x = 1^add^2;   # Fancy method call, but correct.
 ```
 
 ### Real-world programs
