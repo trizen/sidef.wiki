@@ -90,6 +90,7 @@ var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
 var x = (1 + 2);   # Correct.
 var x = 1+2;       # Also correct.
 var x = 1.add(2);  # Method call; correct
+var x = add(1,2);  # Prefix method call; corect
 ```
 
 ### Real-world programs
@@ -128,7 +129,7 @@ files.map{.to_file}.each { |file|
 
 ### Keywords
 
-Initially, Sidef was designed without any keywords (just elegance). However, it turned out that keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
+Initially, Sidef was designed without any keywords. However, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
 
 ```ruby
 my              # declare a fully dynamic run-time variable
@@ -142,16 +143,14 @@ static          # declare a run-time static variable
 define          # declare and assign a compile-time static constant
 enum            # declare and assign a list of constants with distinct numbers
 
-print           # print a list of arguments to the standard output
-println         # same as 'print' but with a newline character at the end
-printf          # formats and prints a string to the standard output
-say             # alias for 'println'
-
 eval            # eval some arbitrary Sidef code in the current scope
 warn            # print an warning to STDERR followed by the current file name and the line number
 die             # raise an error followed by the current file name and the line number
-exit            # exit the program (optionally, with a given code)
 read            # read from standard input a type of data (e.g.: read(Number))
+
+assert          # terminate the program if the argument is false
+assert_eq       # terminate the program if two arguments are not equal to each other
+assert_ne       # terminate the program if two arguments are equal to each other
 
 nil             # 'not initialized' value
 true            # boolean representation for a true value
@@ -162,7 +161,6 @@ while           # 'while' condition
 loop            # infinite loop
 for             # 'for' loop
 foreach         # alias for 'for'
-try             # 'try/catch' statement
 switch          # 'switch/case' statement
 given           # alias for 'switch'
 continue        # fall-through in a 'switch/case' statement
@@ -170,7 +168,6 @@ return          # stop anything and return a value from a function
 break           # break the current loop
 next            # go to the next loop iteration
 
-require         # load a Perl module
 include         # load a Sidef module
 import          # import a list of functions from a given module
 ```
@@ -225,15 +222,20 @@ This objects deal with the data types in Sidef and implements the useful methods
 
 ```ruby
 File
-Fcntl
+FileHandle
 Dir
-Arr Array Pair
+DirHandle
+Arr Array
+Pair
 MultiArray MultiArr
 Hash
 Str String
 Num Number
+Complex
 Math
 Pipe
+Ref
+Socket
 Byte Bytes
 Chr Char
 Chrs Chars
@@ -246,6 +248,7 @@ Sidef
 Parser
 Block
 BlackHole
+Backtick
 LazyMethod
 ```
 
@@ -256,7 +259,7 @@ Ignoring the performance differences, a string `""` is just the same thing as `S
                            # same as: 1..3;
 
 true;                      # same as: Bool.new(1);
-false;                     # same as: Bool.new();
+false;                     # same as: Bool.new(0);
 
 say "hello";               # same as: Sys.say("hello");
 /^some[regex]?/i;          # same as: Regex.new('^some[regex]?', 'i');
@@ -303,7 +306,7 @@ In the above example, the methods are linear and are executed sequentially.
 
 There is also support for run-time defined methods, so you can write methods as expressions which evaluate to a string:
 ```ruby
-say ( 50->(["+", "-"].rand)(30) );   # prints 20 or 80
+say ( 50.(["+", "-"].pick)(30) );   # prints 20 or 80
 ```
 
 If a method is not found for a given object, Sidef will warn you about this at run-time.
