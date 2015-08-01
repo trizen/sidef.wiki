@@ -244,6 +244,7 @@ Sys
 Sig SIG
 Regex
 Time
+Perl
 Sidef
 Parser
 Block
