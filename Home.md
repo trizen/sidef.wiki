@@ -604,11 +604,11 @@ var block = {
 Being an object, we have the possibility to call methods on it:
 
 ```ruby 
-block.run;          # this runs the block (with no arguments)
-block.call(1, 2);   # this calls the block (with optional arguments)
+block.run(1,2);     # this runs the block as an expression
+block.call(1, 2);   # this calls the block as a function
 ```
 
-The difference is very subtle, but important. Consider the following example:
+The difference is very subtle, but very important. Consider the following example:
 
 ```ruby
 func foo {
@@ -620,7 +620,7 @@ func foo {
 say foo();  # prints: "run"
 ```
 
-The `.run` method runs the block as an expression, instead `.call` treats the block as a function.
+The `.call` method treats the block as a function, while the `.run` method runs the block as an expression and returns out from the most inner function.
 
 ### Block iterators
 
