@@ -1483,7 +1483,7 @@ Declaring a `File` object:
 
 ```ruby
 var file1 = File.new('/tmp/abc.txt');
-var file2 = %f(/tmp/abc.txt);           # the same thing
+var file2 = %f(/tmp/abc.txt);           # same thing
 ```
 
 Being an object, it can have some interesting methods, and it does. The following code will simply edit a file in place:
@@ -1546,7 +1546,7 @@ file.utime(atime, mtime);          # change the access and modification times
 A `File` object has a main `open` method which is directly bound to Perl's `open` function.
 
 ```ruby
-file.open('<:utf8', &var fh, &var err)
+file.open('<:utf8', \var fh, \var err)
      || "Can't open file #{file}: #{err}\n".die;
 ```
 
@@ -1554,7 +1554,7 @@ A simpler interface is provided by the `open_*` methods:
 
 ```ruby
 var fh   = file.open_r;             # open the file for reading
-var bool = file.open_r(\var fh);    # same thing but returns a Boolean value
+var bool = file.open_r(\var fh);    # same thing, but returns a Boolean value
 ```
 
 ### File handles
