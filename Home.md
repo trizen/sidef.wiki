@@ -495,7 +495,7 @@ ARGF.each { |line|
 Like in Perl, there is also the `DATA` file-handle which will point to the data stored after the `__END__` or `__DATA__` tokens.
 
 ```ruby
-while (DATA.readline(\var line)) {
+DATA.each { |line|
     say "=>> #{line.chomp}";
 }
 
@@ -1565,10 +1565,10 @@ To read the content of a file inside a string, we can use the `.slurp` method on
 var content = fh.slurp;             # reads the content of the file and returns the result
 ```
 
-To read one line at a time, we can use a `while`-condition loop:
+To read one line at a time, we can use the `FileHandle.each {}` method:
 
 ```ruby
-while (fh.readline(\var line)) {
+fh.each { |line|
      say "[#{$.}] #{line.chomp}";
 }
 ```
