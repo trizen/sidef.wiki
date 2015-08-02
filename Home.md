@@ -614,7 +614,7 @@ The difference is very subtle, but important. Consider the following example:
 func foo {
     { return "call" }.call;     # returns back to function
     { return "run" }.run;       # returns out from function
-    return "func";
+    return "func";              # never reached
 }
 
 say foo();  # prints: "run"
