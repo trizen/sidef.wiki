@@ -741,24 +741,24 @@ Anonymous functions:
 Storing functions in variables:
 
 ```ruby
-var varFunc = func (name) {
+var f = func (name) {
      say "#{name} says 'Hello!'"
 };
-varFunc.call('Sidef');
+f('Sidef');
 ```
 
 Function redeclaration:
 
 ```ruby
-func someFunc (name) {
+func f(name) {
    say "Hello, #{name}";
 };
-someFunc("Sidef");
+f("Sidef");
 
-someFunc = func (name, age) {
+f = func (name, age) {
    say "Hello, #{name}! You claim to be #{age} years old.";
 };
-someFunc("Sidef", 100);
+f("Sidef", 100);
 ```
 
 ### Function parameters
