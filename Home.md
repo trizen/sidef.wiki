@@ -604,7 +604,7 @@ Being an object, we have the possibility to call methods on it:
 
 ```ruby 
 block.run(1,2);     # this runs the block as an expression
-block.call(1, 2);   # this calls the block as a function
+block.call(1,2);    # this calls the block as a function
 ```
 
 The difference is very subtle, but very important. Consider the following example:
