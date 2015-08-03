@@ -799,7 +799,7 @@ say div(b: 5, a: 35);  # prints: 7
 
 ### More arguments
 
-If you pass more arguments to a function than it can actually takes, the rest of the arguments are stored in the `_` special variable.
+If you pass more arguments to a function than it actually takes, the rest of the arguments are stored in the `_` special variable.
 
 ```ruby
 func f() {
@@ -809,7 +809,7 @@ func f() {
 f(1, 2, 3);
 ```
 
-But a named variable can also be used which collects all the arguments inside an array:
+A named variable can also be used, which collects all the arguments inside an array:
 
 ```ruby
 func f(*args) {
