@@ -262,7 +262,6 @@ Ignoring the performance differences, a string `""` is just the same thing as `S
 true;                      # same as: Bool.new(1);
 false;                     # same as: Bool.new(0);
 
-say "hello";               # same as: Sys.say("hello");
 /^some[regex]?/i;          # same as: Regex.new('^some[regex]?', 'i');
 :(key => "value");         # same as: Hash.new("key", "value");
 "first":"second";          # same as: Pair.new("first", "second");
