@@ -1253,7 +1253,7 @@ Internally, the `map_operator` method is called.
 
 ### Array reverse mapping
 
-The reverse array mapping it's the reverse of the above mapping. Instead of calling the operator on each element of the array with the specified argument, it calls the operator on the specified argument and each element of the array becomes an argument for the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
+Instead of calling the operator on each element of the array with the specified argument, this calls the operator on the specified argument and each element of the array becomes an argument for the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
 
 ```ruby
 [1,2,3] «/« 10;    # [10/1, 10/2, 10/3]
