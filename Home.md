@@ -1232,18 +1232,38 @@ var newArr = arr.sort {|a,b| a.lc <=> b.lc};
 
 ### Array unrolling
 
-It's a nice feature from Perl 6 which unrolls two arrays and applies the operator to each argument[i], creating a new array with the results. The operator can be a method or any other valid operator and must be enclosed between `»«` or `><`.
+It's a nice feature from Perl 6 which unrolls two arrays and applies the operator to each argument[i], creating a new array with the results. The operator can be a method or any other valid operator and must be enclosed between `» «` or `>> <<`.
 
 ```ruby
-[1,2,3] »+« [4,5,6];         # [1+4, 2+5, 3+6]
-%w(a b c) >cmp< %w(c b a);   # [-1, 0, 1]
+[1,2,3] »+« [4,5,6];           # [1+4, 2+5, 3+6]
+%w(a b c) >>cmp<< %w(c b a);   # [-1, 0, 1]
 ```
 
 This feature calls the `unroll_operator` method, which can be implemented in user-defined objects as well.
 
+### Array mapping
+
+The array mapping works exactly like the `Array.map` function, but it's much faster and easier to write. The mapping operator must be enclosed between `» »` or `>> >>`.
+
+```ruby
+[1,2,3] »*» 4;     # [1*4, 2*4, 3*4]
+```
+
+Internally, the `map_operator` method is called.
+
+### Array reverse mapping
+
+The reverse array mapping it's the reverse of the above mapping. Instead of calling the operator on each element of the array with the specified argument, it calls the operator on the specified argument and each element of the array becomes and argument for the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
+
+```ruby
+[1,2,3] «/« 10;    #[10/1, 10/2, 10/3]
+```
+
+Internally, the `pam_operator` method is called.
+
 ### Array reducing
 
-Almost the same as _Array unrolling_, this feature supports any method and any operator and reduces an array to a single element. The operator needs to be enclosed inside `«»` or `<>`.
+This feature supports any method and any operator and reduces an array to a single element. The operator needs to be enclosed inside `« »` or `<< >>`.
 
 ```ruby
 [1,2,3]«+»;     # 6 (same as: [1,2,3].sum)
@@ -1966,7 +1986,7 @@ say content.length;
 For functional Perl modules, the `frequire` keyword should be used instead to denote that the module is function-oriented.
 
 ```ruby
-var spec = frequire 'File::Spec::Functions';
+var spec = frequire('File::Spec::Functions');
 say spec.rel2abs(spec.curdir);
 ```
 
