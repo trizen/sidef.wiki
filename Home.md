@@ -1243,7 +1243,7 @@ This feature calls the `unroll_operator` method, which can be implemented in use
 
 ### Array mapping
 
-The array mapping works exactly like the `Array.map` function, but it's much faster and easier to write. The mapping operator must be enclosed between `» »` or `>> >>`.
+The array mapping operator works exactly like the `Array.map{}` method, but it's much efficient and easier to write. The mapping operator must be enclosed between `» »` or `>> >>`.
 
 ```ruby
 [1,2,3] »*» 4;     # [1*4, 2*4, 3*4]
@@ -1253,7 +1253,7 @@ Internally, the `map_operator` method is called.
 
 ### Array reverse mapping
 
-The reverse array mapping it's the reverse of the above mapping. Instead of calling the operator on each element of the array with the specified argument, it calls the operator on the specified argument and each element of the array becomes and argument for the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
+The reverse array mapping it's the reverse of the above mapping. Instead of calling the operator on each element of the array with the specified argument, it calls the operator on the specified argument and each element of the array becomes an argument for the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
 
 ```ruby
 [1,2,3] «/« 10;    #[10/1, 10/2, 10/3]
