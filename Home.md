@@ -2000,9 +2000,9 @@ var nt = %S'ntheory';
 say nt.is_prime(43);
 ```
 
-## Gtk2 example
+## Graphical interface
 
-Because we have the possibility to interact with Perl modules, we can also create graphical interfaces from Sidef using the `Gtk2` module.
+Because we have the possibility to interact with Perl modules, we can also create graphical interfaces from Sidef, by using the `Gtk2`.
 
 ```ruby
 Perl.eval('use Gtk2 qw(-init)');   # special import
