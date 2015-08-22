@@ -69,8 +69,8 @@ Array with consecutive numbers:
 Array contains `obj`:
 ```ruby
 [1,2,3].contains(2);
-[1,2,3] ~~ 2;
-1..3 ~~ 2;
+2 ~~ 1..3;            # exists in array
+2 ~~ 1...Math.inf;    # exists in range
 ```
 
 ### Strings
