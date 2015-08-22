@@ -272,8 +272,8 @@ false;                     # same as: Bool.new(0);
 A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with the same name that is defined for array-type objects.
 
 ```ruby
-"string".length;         # => 6
-[1,2,3].length;          # => 3
+"string".length;         #=> 6
+[1,2,3].length;          #=> 3
 ```
 
 In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any argument.
@@ -636,7 +636,7 @@ By default, the arguments are stored inside the underscore (`_`) special variabl
 
 ```ruby
 {
-   say _.dump;        # prints: [1, 2]
+   say _;        # prints: [1, 2]
 }.call(1,2);
 ```
 
@@ -656,8 +656,8 @@ If the block is called with more arguments than it can accept, the rest of the a
 ```ruby
 {  |lang|
 
-   say lang;                          # prints: "Sidef"
-   say _.dump;                        # prints: ["Perl", "Ruby"]
+   say lang;                     # prints: "Sidef"
+   say _;                        # prints: ["Perl", "Ruby"]
 
 }.call("Sidef", "Perl", "Ruby");
 ```
@@ -765,26 +765,36 @@ func div(a, b) {
 say div(b: 5, a: 35);  # prints: 7
 ```
 
-### More arguments
+### Variadic functions
 
 If you pass more arguments to a function than it actually takes, the rest of the arguments are stored in the `_` special variable.
 
 ```ruby
 func f() {
-   _.dump.say;    # => [1, 2, 3]
+   say _;    #=> [1, 2, 3]
 }
 
 f(1, 2, 3);
 ```
 
-A named variable can also be used, which collects all the arguments inside an array:
+A named variable in the form of `*name` can be used to collect all the arguments inside an array:
 
 ```ruby
 func f(*args) {
-   args.dump.say;  # => [1, 2, 3]
+   say args;  #=> [1, 2, 3]
 }
 
 f(1, 2, 3);
+```
+
+Alternatively, by using a named variable in the form of `:name`, the arguments are collected inside an `Hash`:
+
+```ruby
+func f(:pairs) {
+   say pairs;  #=> Hash.new(a => 1, b => 2)
+}
+
+f(a => 1, b => 2);
 ```
 
 ### Typed arguments
@@ -1457,9 +1467,9 @@ Person.name = "Dr. #{Person.name}";
 # Increment a value
 Person.age++;
 
-say Person.name;       # => Dr. John Smith
-say Person.age;        # => 43
-say Person.job;        # => Programmer
+say Person.name;       #=> Dr. John Smith
+say Person.age;        #=> 43
+say Person.job;        #=> Programmer
 ```
 
 ## Files
@@ -1796,12 +1806,12 @@ Class variables (or class instance variables) refers to a type of variables that
 class MyClass {
     def data = Hash.new;
 
-    method new(*pairs) {
-        self[:data] += pairs.to_h;
+    method new(:pairs) {
+        data += pairs;
     }
 
     method name {
-        self[:data][:name];
+        data[:name];
     }
 }
 
