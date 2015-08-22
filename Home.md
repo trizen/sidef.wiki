@@ -1950,8 +1950,8 @@ To take advantage of this threading mechanism, fork two or more processes and st
 Example:
 
 ```ruby
-var p1 = fork { Sys.sleep(1.5); say "a"; 1 };
-var p2 = fork { Sys.sleep(1.0); say "b"; 2 };
+var p1 = fork { Sys.sleep(1.0); say "a"; 1 };
+var p2 = fork { Sys.sleep(0.5); say "b"; 2 };
 
 say p1.get;    # prints: 1
 say p2.get;    # prints: 2
