@@ -670,37 +670,6 @@ If the block is called with no arguments, or less arguments than expected, we mi
 say { | a, b=1 | a + b }(9);        # prints the result of: 9 + 1
 ```
 
-## Block-forks
-
-Sidef has a very basic support for threads, but pretty powerful. It has the `Block.fork()` method which creates a new system process that executes (in parallel) the content of the block and returns a new `Fork` object which accepts the `get` (or `wait`) method that waits for the process to finish, returning its value when it's ready.
-
-To take advantage of this threading mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
-
-Example:
-
-```ruby
-var start_time = Time.now;
-
-# Fork process 1
-var p1 = {
-    Sys.sleep(5);
-    "Process 1";
-}.fork;
-
-# Fork process 2
-var p2 = {
-    Sys.sleep(5);
-    "Process 2";
-}.fork;
-
-say "** Waiting...";
-say p1.get;   # wait for the process to finish
-say p2.get;   # ==//==
-
-# Duration == 5 seconds, not 10 seconds!!!
-say "** Duration: #{Time.now - start_time} seconds.";
-```
-
 ## Functions
 
 Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
@@ -1972,6 +1941,30 @@ store.buy('wine');              # prints: "We don't have this product: wine"
 store.steal('soda');            # prints: "You may not 'steal' product 'soda'"
 ```
 
+## Parallelization support
+
+Sidef has a very basic support for parallelization, but pretty powerful. It has the `Block.fork()` method which creates a new system process that executes (in parallel) the content of the block and returns a new `Fork` object which accepts the `get` (or `wait`) method that waits for the process to finish and returns the computed value.
+
+To take advantage of this threading mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
+
+Example:
+
+```ruby
+var p1 = fork { Sys.sleep(1.5); say "a"; 1 };
+var p2 = fork { Sys.sleep(1.0); say "b"; 2 };
+
+say p1.get;    # prints: 1
+say p2.get;    # prints: 2
+```
+
+The output is:
+```
+b
+a
+1
+2
+```
+
 ## Interacting with Perl modules
 
 Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load an object-oriented Perl module.
@@ -1989,39 +1982,65 @@ var spec = frequire('File::Spec::Functions');
 say spec.rel2abs(spec.curdir);
 ```
 
+### Literal Perl modules
+
+There is a special syntax for literal Perl modules, which creates a special module-caller object, without `require`-ing the module in the first place.
+
+```ruby
+%s'LWP::UserAgent';         # object-oriented module
+%S'File::Spec::Functions';  # function oriented module
+```
+
+This allows us to ignore the return value of `require` or `frequire` and declare the module-caller afterwards.
+
+```ruby
+require 'ntheory';
+
+var nt = %S'ntheory';
+say nt.is_prime(43);
+```
+
+## Gtk2 example
+
+Because we have the possibility to interact with Perl modules, we can also create graphical interfaces from Sidef using the `Gtk2` module.
+
+```ruby
+Perl.eval('use Gtk2 qw(-init)');   # special import
+
+var gtk2   = %s'Gtk2';
+var window = %s'Gtk2::Window'.new;
+var label  = %s'Gtk2::Label'.new('Goodbye, World!');
+
+window.set_title('Goodbye, World!');
+window.signal_connect(destroy => { gtk2.main_quit });
+
+window.add(label);
+window.show_all;
+
+gtk2.main;
+```
+
 ## Inlining Perl code in Sidef
 
 `Perl.eval()` can evaluate arbitrary Perl code and convert the result into a Sidef data structure which can be used later in your program.
 
 ```ruby
 var perl_code = <<'CODE';
-use Term::ReadLine;
 
-# Read user input
-my $term = Term::ReadLine->new("Input");
-my $name = $term->readline("What is your name?\n> ");
-
-# Return a HASH hashure
-{
-  name => $name,
-  data => {x => [1, 1], y => [9, 9]},
-  lens => [80, 10, 30],
+sub fact {
+    my $p = 1;
+    $p *= $_ for 2..$_[0];
+    $p;
 }
+
+my %data = (
+    result => fact(10)
+);
+
+\%data;
 CODE
 
-var hash = Perl.eval(perl_code);
-
-print <<"EOT";
-
-Hello, #{hash['name']}!
-
-Here is some data for you:
-  Lens: #{hash['lens'].dump}
-  x[0]: #{hash['data']['x'][0]}
-  y[1]: #{hash['data']['y'][1]}
-
-#{hash['data'].dump}
-
-[x + y]: #{hash['data']['x'].sum + hash['data']['y'].sum}
-EOT
+var data = Perl.eval(perl_code);
+say data[:result];                 #=> 3628800
+say Sys.ref(data[:result]);        #=> Sidef::Types::Number::Number
 ```
