@@ -386,7 +386,7 @@ In Sidef exists three kinds of variables: **static variables**, **stack variable
 This way of declaring variables is the fastest and the most efficient way, but are very rarely used. A variable of this kind is static, declared at compile-time and block-scoped.
 
 ```ruby
-static someName = "Sidef";
+static name = "Sidef";
 ```
 
 #### STACK VARIABLES
@@ -397,7 +397,6 @@ To declare a _stack-variable_, use the `var` keyword:
 
 ```ruby
 var name = "Sidef";
-say name;              # prints: 'Sidef'
 ```
 
 #### RUN-TIME VARIABLES
