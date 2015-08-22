@@ -1991,7 +1991,7 @@ There is a special syntax for literal Perl modules, which creates a special modu
 %S'File::Spec::Functions';  # function oriented module
 ```
 
-This allows us to ignore the return value of `require` or `frequire` and declare the module-caller afterwards.
+This allows us to ignore the return value of `require` and declare the module-caller afterwards.
 
 ```ruby
 require 'ntheory';
