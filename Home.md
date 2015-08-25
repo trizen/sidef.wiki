@@ -132,8 +132,8 @@ files.map{.to_file}.each { |file|
 Initially, Sidef was designed without any keywords. However, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
 
 ```ruby
-my              # declare a fully dynamic run-time variable
 var             # declare a semi-dynamic variable, with a stack
+local           # declare a local dynamic variable (not recommended)
 func            # declare a function
 struct          # declare a structure
 class           # declare a class
@@ -378,7 +378,7 @@ x += 10;     # x is now 15
 
 ### Variable types
 
-In Sidef exists three kinds of variables: **static variables**, **stack variables** and **run-time** variables.
+In Sidef exists three kinds of variables: **static variables**, **stack variables** and **local** variables.
 
 
 #### STATIC VARIABLES
@@ -391,7 +391,7 @@ static name = "Sidef";
 
 #### STACK VARIABLES
 
-This variables are also declared at compile-time, but are more dynamically. They have a stack hidden inside them, which helps with recursive blocks and recursive functions.
+This variables are also declared at compile-time, but are more dynamically. They have a stack hidden inside them, which helps with recursive blocks and recursive functions. This is the usual way of declaring variables in Sidef.
 
 To declare a _stack-variable_, use the `var` keyword:
 
@@ -399,16 +399,16 @@ To declare a _stack-variable_, use the `var` keyword:
 var name = "Sidef";
 ```
 
-#### RUN-TIME VARIABLES
+#### LOCAL VARIABLES
 
-They are semi-declared at compile-time, but brings into existence only at run-time. Their scope is determined based on the place on which they are declared. They are best used inside recursive functions.<br/>
+This kind of variables are semi-declared at compile-time, but brings into existence only at run-time. Their scope is determined based on the place on which they are declared. They are not recommended to be used, and they may go away in the future.
 
-Run-time variable declaration:
+Declaring local variable is usually done without using any keyword in front of a name of a variable:
 
 ```ruby
 x = 23;    # x is 23
 (y = 10);  # y is undefined outside the parentheses!
-my z;      # run-time declaration, but not defined!
+local z;   # declaration only
 ```
 
 ### Variable scoping
@@ -545,7 +545,7 @@ say White;             # prints: 1
 To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
 
 ```ruby
-func myConst (x) {
+func myConst(x) {
     static a = x;   # assigned only once
     return a;       # returns the value of 'a'
 }(42);
