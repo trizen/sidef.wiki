@@ -1951,11 +1951,11 @@ store.buy('wine');              # prints: "We don't have this product: wine"
 store.steal('soda');            # prints: "You may not 'steal' product 'soda'"
 ```
 
-## Parallelization support
+## Parallel computation
 
-Sidef has a very basic support for parallelization, but pretty powerful. It has the `Block.fork()` method which creates a new system process that executes (in parallel) the content of the block and returns a new `Fork` object which accepts the `get` (or `wait`) method that waits for the process to finish and returns the computed value.
+Sidef has a very basic support for parallel computation, but pretty powerful. There is the `Block.fork()` method which creates a new system process that executes (in parallel) the content of a given block and returns a new `Fork` object which accepts the `get` (or `wait`) method that waits for the process to finish and returns the computed value.
 
-To take advantage of this threading mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
+To take advantage of this mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
 
 Example:
 
