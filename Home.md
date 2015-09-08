@@ -791,7 +791,7 @@ Alternatively, by using a named variable in the form of `:name`, the arguments a
 
 ```ruby
 func f(:pairs) {
-   say pairs;  #=> Hash.new(a => 1, b => 2)
+   say pairs;         # prints: Hash.new(a => 1, b => 2)
 }
 
 f(a => 1, b => 2);
