@@ -1367,10 +1367,20 @@ var h = :(
 Just like arrays, hashes supports slices too.
 
 ```ruby
-var slice = hash[:key1, :key2, :key3];
+var hash = Hash.new(
+    a => 1,
+    b => 2,
+    c => 3,
+);
 
-# this changes the value in the original hash
-slice[:key1] = 123;
+# Returns an array with values
+var slice = hash[:a, :b, :c];
+
+# This changes the value in the original hash
+slice[0] = 42;
+
+# Fetch key from hash
+say hash[:a];       # prints: 42
 ```
 
 ### Trees
