@@ -2025,7 +2025,7 @@ say nt.is_prime(43);
 Because we have the possibility to interact with Perl modules, we can also create graphical interfaces from Sidef, by using the `Gtk2`.
 
 ```ruby
-Perl.eval('use Gtk2 qw(-init)');   # special import
+require('Gtk2') -> init;
 
 var gtk2   = %s'Gtk2';
 var window = %s'Gtk2::Window'.new;
