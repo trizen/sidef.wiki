@@ -150,6 +150,8 @@ sorted_languages.each_with_index { |i, lang|
   9.                    D - 740
  10.                 Perl - 712
 ...
+ 35.                Sidef - 411
+...
 ```
 
 Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating classes and inheritance.
