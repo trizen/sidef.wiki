@@ -149,7 +149,7 @@ sorted_languages.each_with_index { |i, lang|
   8.                   Go - 747
   9.                    D - 740
  10.                 Perl - 712
- ⋮
+  ⋮
  35.                Sidef - 411
 ```
 
