@@ -137,6 +137,21 @@ sorted_languages.each_with_index { |i, lang|
 }
 ```
 
+**Output:**
+```
+  1.                  Tcl - 889
+  2.               Racket - 877
+  3.               Python - 856
+  4.                    J - 806
+  5.                 Ruby - 775
+  6.               Perl 6 - 767
+  7.                    C - 759
+  8.                   Go - 747
+  9.                    D - 740
+ 10.                 Perl - 712
+...
+```
+
 Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating classes and inheritance.
 
 ```ruby
