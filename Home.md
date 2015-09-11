@@ -411,7 +411,7 @@ say z;        # prints: 777
 Any method applied to a variable is applied to the object stored inside the variable.
 
 ```ruby
-var x = "sidef";
+var x = 'sidef';
 say x.uc;        # prints: `SIDEF`
 say x;           # prints: `sidef`
 ```
@@ -419,7 +419,7 @@ say x;           # prints: `sidef`
 Special `!` at the end of a method changes the variable in-place (almost like in Ruby):
 
 ```ruby
-var x = "sidef";
+var x = 'sidef';
 x.uc!;            # notice the `!`
 say x;            # prints: `SIDEF`
 ```
@@ -427,7 +427,7 @@ say x;            # prints: `SIDEF`
 Special `:` at the end of a method returns the original variable.
 
 ```ruby
-var x = "sidef";
+var x = 'sidef';
 x.say: = 'perl';    # prints `sidef` and assigns `perl` to "x"
 say x;              # prints `perl`
 ```
@@ -435,7 +435,7 @@ say x;              # prints `perl`
 Special `?` at the end of a method will test the object in boolean context and returns `true` or `false`.
 
 ```ruby
-var x = "something";
+var x = 'something';
 say x.len?;          # true
 ```
 
@@ -457,7 +457,7 @@ In Sidef exists three kinds of variables: **static variables**, **stack variable
 This way of declaring variables is the fastest and the most efficient way, but are very rarely used. A variable of this kind is static, declared at compile-time and block-scoped.
 
 ```ruby
-static name = "Sidef";
+static name = 'Sidef';
 ```
 
 #### STACK VARIABLES
@@ -467,7 +467,7 @@ This variables are also declared at compile-time, but are more dynamically. They
 To declare a _stack-variable_, use the `var` keyword:
 
 ```ruby
-var name = "Sidef";
+var name = 'Sidef';
 ```
 
 #### LOCAL VARIABLES
