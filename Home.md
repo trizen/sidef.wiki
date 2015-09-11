@@ -137,7 +137,7 @@ sorted_languages.each_with_index { |i, lang|
 }
 ```
 
-Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), which illustrates classes and inheritance.
+Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating classes and inheritance.
 
 ```ruby
 module LCG {
