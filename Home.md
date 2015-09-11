@@ -428,7 +428,7 @@ Special `:` at the end of a method returns the original variable.
 
 ```ruby
 var x = 'sidef';
-x.say: = 'perl';    # prints `sidef` and assigns `perl` to "x"
+x.say: = 'perl';    # prints `sidef` and assigns "perl" to 'x'
 say x;              # prints `perl`
 ```
 
