@@ -83,48 +83,101 @@ In Sidef, the whitespace is relevant in some places, such as in separating opera
 1+2 * 3+4;    # means: (1+2) * (3+4)
 ```
 
-Be very careful at the `=` operator. It's **NOT** an operator, nor a special token. It's a method. In fact, Sidef is made only from _objects_ and _methods_. When I write _operator_, I really mean _method_. Keep in mind that there is no such thing as _operator precedence_ in Sidef, other than that implied by the whitespace.
+Be very careful at the `=` operator. It's **NOT** an operator, nor a special token. It's a method. In fact, Sidef is made only from _objects_ and _methods_. When I write _operator_, I really mean _method_. Keep in mind that there is no such thing as _operator precedence_ in Sidef, other than that implied by the whitespace between the operands.
 
 ```ruby
-var x = 1 + 2;     # WRONG!!! It means: ((var x = 1) + 2);
-var x = (1 + 2);   # Correct.
-var x = 1+2;       # Also correct.
-var x = 1.add(2);  # Method call; correct
-var x = add(1,2);  # Prefix method call; corect
+var x = 1 + 2;     # wrong -- it means: (var n = 1) + 2
+var x = 1+2;       # ok
+var x = (1 + 2);   # better
+var x = 1.add(2);  # ok
+var x = add(1,2);  # better
 ```
 
-### Real-world programs
+### Real-world code
 
-To have a feeling about the syntax of Sidef, bellow you can find some real-world programs written in Sidef:
-
-#### Recursive factorial
-
-* Find the factorial for a given `n`, using the recursive factorial function, which is defined as: `n! = n * (n-1)!` and `0! = 1`
+In practice, the syntax of Sidef is quite beautiful. Let's illustrate this by displaying all the programming languages from [Rosetta Code](http://rosettacode.org/) ranked by popularity.
 
 ```ruby
-func factorial(n is Num) {
-    n == 0 ? 1 : (n * factorial(n-1));
-};
-
-say factorial(5);   # prints: 120
-```
-
-#### Multi-file edit
-
-Edit a list of files in place, by replacing the string `"Goodbye London!"` with `"Hello New York!"`.
-
-```ruby
-var files = %w(
-                /tmp/a.txt
-                /tmp/b.txt
-                /tmp/c.txt
-              );
-
-files.map{.to_file}.each { |file|
-    say file.edit { |line|
-        line.gsub("Goodbye London!", "Hello New York!");
-    };
+require 'MediaWiki::API';
+ 
+var api = %s'MediaWiki::API'.new(
+    Hash.new(api_url => 'http://rosettacode.org/mw/api.php')
+);
+ 
+var languages = [];
+var gcmcontinue;
+loop {
+    var apih = api.api(
+        Hash.new(
+            action      => 'query',
+            generator   => 'categorymembers',
+            gcmtitle    => 'Category:Programming Languages',
+            gcmlimit    => 250,
+            prop        => 'categoryinfo',
+            gcmcontinue => gcmcontinue,
+        )
+    );
+ 
+    languages.append(apih[:query][:pages].values...);
+    gcmcontinue = apih['query-continue'][:categorymembers][:gcmcontinue];
+    gcmcontinue || break;
 }
+ 
+languages.each { |lang|
+    lang[:title] -= /^Category:/;
+    lang[:categoryinfo][:size] \\= 0;
+}
+ 
+var sorted_languages = languages.sort { |a, b|
+    a[:categoryinfo][:size] <=> b[:categoryinfo][:size]
+}.reverse;
+ 
+sorted_languages.each_with_index { |i, lang|
+    printf("%3d. %20s - %3d\n", i+1, lang[:title], lang[:categoryinfo][:size]);
+}
+```
+
+Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), which illustrates classes and inheritance.
+
+```ruby
+module LCG {
+ 
+  # Creates a linear congruential generator with the given _seed_.
+  class Common {
+    method new(seed) {
+      self[:seed] = (self[:r] = seed);
+    }
+  }
+ 
+  # LCG::Berkeley generates 31-bit integers using the same formula
+  # as BSD rand().
+  class Berkeley < Common {
+    method rand {
+      self.r = ((1103515245 * self.r + 12345) & 0x7fff_ffff);
+    }
+  }
+ 
+  # LCG::Microsoft generates 15-bit integers using the same formula
+  # as rand() from the Microsoft C Runtime.
+  class Microsoft < Common {
+    method rand {
+      self.r = ((214013 * self.r + 2531011) & 0x7fff_ffff);
+      self.r >> 16;
+    }
+  }
+}
+ 
+var lcg1 = LCG::Berkeley.new(1);
+say 5.of { lcg1.rand };
+ 
+var lcg2 = LCG::Microsoft.new(1);
+say 5.of { lcg2.rand };
+```
+
+**Output:**
+```ruby
+[1103527590, 377401575, 662824084, 1147902781, 2035015474]
+[41, 18467, 6334, 26500, 19169]
 ```
 
 ### Keywords
@@ -242,7 +295,7 @@ Chrs Chars
 Bool
 Sys
 Sig SIG
-Regex
+Regex Regexp
 Time
 Perl
 Sidef
@@ -343,23 +396,24 @@ Any method applied to a variable is applied to the object stored inside the vari
 
 ```ruby
 var x = "sidef";
-say x.toUpperCase;   # prints "SIDEF"
+say x.uc;        # prints: `SIDEF`
+say x;           # prints: `sidef`
 ```
 
-Special `!` at the end of a method changes the variable in-place (just like in Ruby):
+Special `!` at the end of a method changes the variable in-place (almost like in Ruby):
 
 ```ruby
 var x = "sidef";
-x.toUpperCase!;   # notice the '!'
-say x;            # prints "SIDEF"
+x.uc!;            # notice the `!`
+say x;            # prints: `SIDEF`
 ```
 
 Special `:` at the end of a method returns the original variable.
 
 ```ruby
 var x = "sidef";
-x.say:.split!('').sort!.join!('');   # prints "sidef" and returns the original variable for 'split'
-say x;                               # prints "defis"
+x.say: = 'perl';    # prints `sidef` and assigns `perl` to "x"
+say x;              # prints `perl`
 ```
 
 Special `?` at the end of a method will test the object in boolean context and returns `true` or `false`.
@@ -373,7 +427,8 @@ Appending the `=` sign at the end of arithmetic operators, the variable will be 
 
 ```ruby
 var x = 5;
-x += 10;     # x is now 15
+x += 10;            # adds 10 to "x"
+say x;              # prints: 15
 ```
 
 ### Variable types
