@@ -128,7 +128,7 @@ languages.each { |lang|
     lang[:categoryinfo][:size] \\= 0;
 }
  
-var sorted_languages = languages.sort { |a, b|
+var sorted_languages = languages.sort { |a,b|
     a[:categoryinfo][:size] <=> b[:categoryinfo][:size]
 }.reverse;
  
