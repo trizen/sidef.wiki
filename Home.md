@@ -1288,7 +1288,7 @@ It's a nice feature from Perl 6 which unrolls two arrays and applies the operato
 %w(a b c) >>cmp<< %w(c b a);   # [-1, 0, 1]
 ```
 
-This feature calls the `unroll_operator` method, which can be implemented in user-defined objects as well.
+Internally, the `unroll_operator` method is called, which can, also, be implemented in user-defined classes.
 
 ### Array mapping
 
