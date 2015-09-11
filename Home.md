@@ -153,7 +153,7 @@ sorted_languages.each_with_index { |i, lang|
  35.                Sidef - 411
 ```
 
-Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating classes and inheritance.
+Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating modules, classes and inheritance.
 
 ```ruby
 module LCG {
