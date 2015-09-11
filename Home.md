@@ -1302,7 +1302,7 @@ Internally, the `map_operator` method is called.
 
 ### Array reverse mapping
 
-Instead of calling the operator on each element of the array with the specified argument, this calls the operator on the specified argument and each element of the array becomes an argument for the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
+The reverse mapping calls the operator on the specified argument and each element of the array becomes an argument to the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
 
 ```ruby
 [1,2,3] «/« 10;    # [10/1, 10/2, 10/3]
@@ -1312,14 +1312,14 @@ Internally, the `pam_operator` method is called.
 
 ### Array reducing
 
-This feature supports any method and any operator and reduces an array to a single element. The operator needs to be enclosed inside `« »` or `<< >>`.
+This hyper-operator reduces an array to a single element. The operator needs to be enclosed inside `« »` or `<< >>`.
 
 ```ruby
-[1,2,3]«+»;     # 6 (same as: [1,2,3].sum)
+[1,2,3]«+»;     # 1 + 2 + 3
 [1,2,3]«/»;     # 1 / 2 / 3
 ```
 
-Internally, this feature calls the `reduce_operator` method.
+Internally, the `reduce_operator` method is called.
 
 ### Slices
 
