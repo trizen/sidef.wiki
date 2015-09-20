@@ -1011,7 +1011,7 @@ for (var i = 0; i <= 10; i++) {
 
 ```ruby
 var arr = 1..5;
-for arr { |item|
+for (arr) { |item|
     say item;
 }
 ```
@@ -1688,19 +1688,27 @@ Also, we have the ternary operator and the _case and switch statements_:
 bool ? (true) : (false);
 ```
 
-Given/when is recommended for `when`ing real objects:
+Given/when is used to compare two values using the rules of the smartmatch operator (`~~`):
 
 ```ruby
-given (someChar)
-  when ('a') { say "a" }
-  when ('b') { say "b" }
+given (4)
+    when (1..10)  { say "Between 1 and 10" }
+    when (/\d\d/) { say "At least two digits" };
+```
+
+Given/exact is recommended for strictly comparing the objects (uses `==` internally):
+
+```ruby
+given ('b')
+  exact ('a') { say "a" }
+  exact ('b') { say "b" }
   default { say "Unknown!" };
 ```
 
 Switch/case is recommended for `case`ing boolean expressions:
 
 ```ruby
-switch (var value = someFunction())
+switch (var value = -1)
   case (value == 0) {
        say "Null value!";
   }
@@ -1712,7 +1720,7 @@ switch (var value = someFunction())
   };
 ```
 
-`case` and `when` methods can be used together:
+`case`, `when` and `exact` methods can, also, be used together in the same construct:
 
 ```ruby
 switch (var value = someFunction())
@@ -1722,7 +1730,7 @@ switch (var value = someFunction())
   when (0) {
        say "Null value!";
   }
-  when (1) {
+  exact (1) {
        say "Value is: 1";
   }
   default {
@@ -1730,7 +1738,7 @@ switch (var value = someFunction())
   };
 ```
 
-When a value is found, the statement breaks automatically, but we have the `continue` keyword which will make the statement not to brake.
+When a value is found, the construct breaks automatically, but we have the `continue` keyword which will prevent this.
 
 ```ruby
 switch (1)
@@ -1746,7 +1754,8 @@ switch (1)
 **NOTE**
 
 >    `case` will execute the block if its argument is `true`.  
->    `when` will execute the block it its argument is the same as the given/switch argument.  
+>    `exact` will execute the block if its argument equals the argument for `given`
+>    `when` will execute the block if its argument smartmatches the of argument for `given`
 >    `given` and `switch` are synonyms.
 
 ## Regular expressions
