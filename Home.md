@@ -95,15 +95,15 @@ var x = add(1,2);  # better
 
 ### Real-world code
 
-In practice, the syntax of Sidef is quite beautiful. Let's illustrate this by displaying all the programming languages from [Rosetta Code](http://rosettacode.org/) ranked by popularity.
+Before taking a closer look at the syntax of the language, let's take brief look at how a real-word program, written in Sidef, might look light. Let's take a look at a program which displays all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
 
 ```ruby
 require 'MediaWiki::API';
- 
+
 var api = %s'MediaWiki::API'.new(
     Hash.new(api_url => 'http://rosettacode.org/mw/api.php')
 );
- 
+
 var languages = [];
 var gcmcontinue;
 loop {
@@ -117,23 +117,23 @@ loop {
             gcmcontinue => gcmcontinue,
         )
     );
- 
-    languages.append(apih[:query][:pages].values...);
-    gcmcontinue = apih['query-continue'][:categorymembers][:gcmcontinue];
+
+    languages.append(apih{:query}{:pages}.values...);
+    gcmcontinue = apih{'query-continue'}{:categorymembers}{:gcmcontinue};
     gcmcontinue || break;
 }
- 
+
 languages.each { |lang|
-    lang[:title] -= /^Category:/;
-    lang[:categoryinfo][:size] \\= 0;
+    lang{:title} -= /^Category:/;
+    lang{:categoryinfo}{:size} \\= 0;
 }
- 
-var sorted_languages = languages.sort { |a,b|
-    a[:categoryinfo][:size] <=> b[:categoryinfo][:size]
+
+var sorted_languages = languages.sort { |a, b|
+    a{:categoryinfo}{:size} <=> b{:categoryinfo}{:size}
 }.reverse;
- 
+
 sorted_languages.each_with_index { |i, lang|
-    printf("%3d. %20s - %3d\n", i+1, lang[:title], lang[:categoryinfo][:size]);
+    printf("%3d. %20s - %3d\n", i+1, lang{:title}, lang{:categoryinfo}{:size});
 }
 ```
 
@@ -157,35 +157,35 @@ Another example is the implementation of the [LCG algorithm](https://en.wikipedi
 
 ```ruby
 module LCG {
- 
+
   # Creates a linear congruential generator with the given _seed_.
   class Common {
-    method new(seed) {
-      self[:seed] = (self[:r] = seed);
+    -> init(seed) {
+      self{:seed} = (self{:r} = seed);
     }
   }
- 
+
   # LCG::Berkeley generates 31-bit integers using the same formula
   # as BSD rand().
   class Berkeley < Common {
-    method rand {
-      self.r = ((1103515245 * self.r + 12345) & 0x7fff_ffff);
+    -> rand {
+      self{:r} = ((1103515245 * self{:r} + 12345) & 0x7fff_ffff);
     }
   }
- 
+
   # LCG::Microsoft generates 15-bit integers using the same formula
   # as rand() from the Microsoft C Runtime.
   class Microsoft < Common {
-    method rand {
-      self.r = ((214013 * self.r + 2531011) & 0x7fff_ffff);
-      self.r >> 16;
+    -> rand {
+      self{:r} = ((214013 * self{:r} + 2531011) & 0x7fff_ffff);
+      self{:r} >> 16;
     }
   }
 }
- 
+
 var lcg1 = LCG::Berkeley.new(1);
 say 5.of { lcg1.rand };
- 
+
 var lcg2 = LCG::Microsoft.new(1);
 say 5.of { lcg2.rand };
 ```
@@ -202,9 +202,8 @@ Initially, Sidef was designed without any keywords. However, as it turned out, k
 
 ```ruby
 var             # declare a semi-dynamic variable, with a stack
-local           # declare a local dynamic variable (not recommended)
+local           # declare a local dynamic variable
 func            # declare a function
-struct          # declare a structure
 class           # declare a class
 module          # declare a module
 const           # declare a run-time static constant
@@ -230,9 +229,8 @@ while           # 'while' condition
 loop            # infinite loop
 for             # 'for' loop
 foreach         # alias for 'for'
-switch          # 'switch/case' statement
-given           # alias for 'switch'
-continue        # fall-through in a 'switch/case' statement
+given           # 'given/when' construct
+continue        # fall-through in a 'given/when' statement
 return          # stop anything and return a value from a function
 break           # break the current loop
 next            # go to the next loop iteration
@@ -256,7 +254,6 @@ Unary operators are those operators which can take only one argument. In Sidef w
 *               # dereference
 :               # initializes a new hash
 !               # the negation of a Boolean value
-?               # tests its argument in Boolean context
 √               # square root of a number
 ```
 
@@ -268,8 +265,7 @@ var x = 42;
 say +x;            #  42
 say -x;            # -42
 say ~x;            # -43
-say !(true);       # false
-say ?1;            # true
+say !true;         # false
 say √49;           # 7
 say x++;           # 42
 say ++x;           # 44
@@ -278,7 +274,7 @@ say x--;           # 43
 
 # Creating a new hash with ':'
 var hash = :(
-     key:  'value',
+     key => 'value',
 );
 
 var ref = \hash;         # referencing
@@ -306,8 +302,8 @@ Pipe
 Ref
 Socket
 Byte Bytes
-Chr Char
-Chrs Chars
+Char Chars
+Grapheme Graphemes
 Bool
 Sys
 Sig SIG
@@ -364,21 +360,12 @@ There are two method separators in Sidef: `.` and `->`.
 
 `->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
 
-Space is also important in separating methods from objects:
-
+There is also support for run-time defined methods, so one can write methods as expressions which evaluate to a string:
 ```ruby
-20 + 5 . sqrt;  # means: ((20 + 5).sqrt)
-20 + 5 sqrt;    # same as above
+say ( 50.(["+", "-"].rand)(30) );   # prints 20 or 80
 ```
 
-In the above example, the methods are linear and are executed sequentially.
-
-There is also support for run-time defined methods, so you can write methods as expressions which evaluate to a string:
-```ruby
-say ( 50.(["+", "-"].pick)(30) );   # prints 20 or 80
-```
-
-If a method is not found for a given object, Sidef will warn you about this at run-time.
+If a method is not found for a given object, Sidef will thrown an error at run-time.
 
 ## Variables
 
