@@ -383,16 +383,6 @@ Declaring multiple variables on the same line works exactly like expected:
 var (x, y, z) = (3.14, false, "foo");
 ```
 
-You can, also, declare variables to have some default values, which are assigned at compile-time.
-
-```ruby 
-var (x, y=755, z=777) = (666, 655);
-
-say x;        # prints: 666
-say y;        # prints: 655
-say z;        # prints: 777
-```
-
 ### Manipulating variables
 
 Any method applied to a variable is applied to the object stored inside the variable.
@@ -411,21 +401,6 @@ x.uc!;            # notice the `!`
 say x;            # prints: `SIDEF`
 ```
 
-Special `:` at the end of a method returns the original variable.
-
-```ruby
-var x = 'sidef';
-x.say: = 'perl';    # prints `sidef` and assigns "perl" to 'x'
-say x;              # prints `perl`
-```
-
-Special `?` at the end of a method will test the object in boolean context and returns `true` or `false`.
-
-```ruby
-var x = 'something';
-say x.len?;          # true
-```
-
 Appending the `=` sign at the end of arithmetic operators, the variable will be changed in place:
 
 ```ruby
@@ -436,37 +411,43 @@ say x;              # prints: 15
 
 ### Variable types
 
-In Sidef exists three kinds of variables: **static variables**, **stack variables** and **local** variables.
+In Sidef exists four types of variables: **static variables**, **lexical variables**, **global varialbes**, **local variables**.
 
 
 #### STATIC VARIABLES
 
-This way of declaring variables is the fastest and the most efficient way, but are very rarely used. A variable of this kind is static, declared at compile-time and block-scoped.
+This type of variables are static, block-scoped and initialized only once.
 
 ```ruby
-static name = 'Sidef';
+static x = 42;  # sets the static x to 42
+say x;          # prints the static value of x
 ```
 
-#### STACK VARIABLES
+#### LEXICAL VARIABLES
 
-This variables are also declared at compile-time, but are more dynamically. They have a stack hidden inside them, which helps with recursive blocks and recursive functions. This is the usual way of declaring variables in Sidef.
-
-To declare a _stack-variable_, use the `var` keyword:
+This kind of variables are very dynamical. They are initialized each time a declaration is encountered, and their values are stored inside an internal stack, allowing to be used in recursive functions. This is the usual way of declaring variables in Sidef.
 
 ```ruby
-var name = 'Sidef';
+var x = 42;   # sets the lexical x to 42
+say x;        # prints the lexical value of x
+```
+
+#### GLOBAL VARIABLES
+
+Global variables are declared at the top-level of the current namespace. They can be accessed from everywhere, anytime. However, try to avoid using them, unless they are really needed.
+
+```ruby
+global x = 42;    # sets global x to 42
+say global x;     # prints the global value of x
 ```
 
 #### LOCAL VARIABLES
 
-This kind of variables are semi-declared at compile-time, but brings into existence only at run-time. Their scope is determined based on the place on which they are declared. They are not recommended to be used, and they may go away in the future.
-
-Declaring local variable is usually done without using any keyword in front of a name of a variable:
+Local variables are almost like lexical variables, but are not so dynamical. They are usually used to localize global variables only to a specific context.
 
 ```ruby
-x = 23;    # x is 23
-(y = 10);  # y is undefined outside the parentheses!
-local z;   # declaration only
+local x = 42;    # sets the local x to 42
+say x;           # prints the local value of x
 ```
 
 ### Variable scoping
@@ -500,7 +481,7 @@ foreach ARGV { |arg|
    say arg;
 }
 
-say ENV['HOME'];
+say ENV{:HOME};
 ```
 
 This variables are defined only if they are used anywhere inside the program.
@@ -522,10 +503,11 @@ The code works like this: the `map` method will iterate over the anonymous array
 Sidef's magic variables are directly bound to Perl's magic variables.
 
 ```perl
-$/ = '';        # changes the input record separator
-$\ = "\n";      # change the output record separator
-$, = "\n";      # changes the field record separator
-say $^PERL;     # prints the path to perl executable
+local $/ = '';        # changes the input record separator
+local $\ = "\n";      # change the output record separator
+local $, = "\n";      # changes the field record separator
+say $^PERL;           # prints the path to perl executable
+say $^SIDEF;          # prints the path to sidef executable
 ```
 
 ### File-handle constants
@@ -571,31 +553,41 @@ The traditional way of creating constants in Sidef, is by using the `const` keyw
 
 ```ruby
 const pi = 3.14;
-pi += 10;              # does nothing
 say pi;                # prints: 3.14
-pi = 13;               # pi is still 3.14
-pi.set_value('val');   # this changes the constant
+pi = 3;                # run-time error: can't modify non-lvalue constant
 ```
+
+The constants are created lexically at run-time, but are initialized only once.
 
 #### **define**
 
-This keyword will define a compile-time evaluated constant and will not behave like a variable, but will point directly to the object at which it evaluated to.
+This keyword will define a compile-time evaluated constant and will point directly to the object at which it evaluated to.
 
 ```ruby
-define PHI   (1.25.sqrt + 0.5);
-define IHP (-(1.25.sqrt - 0.5));
+define PHI =   (1.25.sqrt + 0.5);
+define IHP = (-(1.25.sqrt - 0.5));
 
 say (PHI**7 - IHP**7 / PHI-IHP);
 ```
 
+This type of constants are the most efficient ones.
+
 #### **enum**
 
-`enum` can automatically declare and assign a list of constants with ascending numeric values (starting with 0):
+`enum` will automatically declare and assign a list of constants with ascending numeric values (starting with 0):
 
 ```ruby
 enum |Black, White|;
 say Black;             # prints: 0
 say White;             # prints: 1
+```
+
+Alternatively, we have the possibility to specify an initial value, which will get incremented after each declaration, by calling the method `inc`.
+
+```ruby
+enum |α="a", β|;
+say α;             # prints: 'a'
+say β;             # prints: 'b'
 ```
 
 #### **static**
@@ -769,7 +761,7 @@ Storing functions in variables:
 ```ruby
 var f = func (name) {
      say "#{name} says 'Hello!'"
-};
+}
 f('Sidef');
 ```
 
@@ -778,12 +770,12 @@ Function redeclaration:
 ```ruby
 func f(name) {
    say "Hello, #{name}";
-};
+}
 f("Sidef");
 
 f = func (name, age) {
    say "Hello, #{name}! You claim to be #{age} years old.";
-};
+}
 f("Sidef", 100);
 ```
 
