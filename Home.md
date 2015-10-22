@@ -380,7 +380,7 @@ var bool = true;
 
 ### Variable types
 
-In Sidef exists four types of variables: **static variables**, **lexical variables**, **global varialbes**, **local variables**.
+In Sidef exists four types of variables: **static variables**, **lexical variables**, **global varialbes** and **local variables**.
 
 
 #### STATIC VARIABLES
