@@ -394,7 +394,7 @@ say x;          # prints the static value of x
 
 #### LEXICAL VARIABLES
 
-This kind of variables are very dynamical. They are initialized each time a declaration is encountered, and their values are stored inside an internal stack, allowing to be used in recursive functions. This is the usual way of declaring variables in Sidef.
+This kind of variables are very dynamical. They are initialized each time a declaration is encountered, and their values are stored inside an internal stack, allowing them to be used in recursive functions. This is the usual way of declaring variables in Sidef.
 
 ```ruby
 var x = 42;   # sets the lexical x to 42
