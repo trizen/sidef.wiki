@@ -95,7 +95,7 @@ var x = add(1,2);  # better
 
 ### Real-world code
 
-Before taking a closer look at the syntax of the language, let's take brief look at how a real-word program, written in Sidef, might look light. Let's take a look at a program which displays all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
+Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program, written in Sidef, might look light. The following program will display all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
 
 ```ruby
 require 'MediaWiki::API';
@@ -230,6 +230,7 @@ loop            # infinite loop
 for             # 'for' loop
 foreach         # alias for 'for'
 given           # 'given/when' construct
+gather          # the 'gather/take' construct
 continue        # fall-through in a 'given/when' statement
 return          # stop anything and return a value from a function
 break           # break the current loop
@@ -377,60 +378,6 @@ var str = "42";
 var bool = true;
 ```
 
-Declaring multiple variables on the same line works exactly like expected:
-
-```ruby
-var (x, y, z) = (3.14, false, "foo");
-```
-
-We can, also, declare variables with some default values:
-
-```ruby
-var (x, y=755, z=777) = (666, 655);
-
-say x;        # prints: 666
-say y;        # prints: 655
-say z;        # prints: 777
-```
-
-### Slurpy variables:
-
-Slurpy (or greedy) variables are a special type of variables which can be initialized with a list of values, creating automatically a container to hold the data.
-
-```ruby
-var *arr = (1,2,3);    # creates an Array
-say arr;               # prints: [1,2,3]
-
-var :hash = (a => 1, b => 2);   # creates an Hash
-say hash;                       # prints: Hash.new(a => 1, b => 2)
-```
-
-### Manipulating variables
-
-Any method applied to a variable is applied to the object stored inside the variable.
-
-```ruby
-var x = 'sidef';
-say x.uc;        # prints: `SIDEF`
-say x;           # prinSlurpySlurpyts: `sidef`
-```
-
-Special `!` at the end of a method changes the variable in-place (almost like in Ruby):
-
-```ruby
-var x = 'sidef';
-x.uc!;            # notice the `!`
-say x;            # prints: `SIDEF`
-```
-
-Appending the `=` sign at the end of arithmetic operators, the variable will be changed in place:
-
-```ruby
-var x = 5;
-x += 10;            # adds 10 to "x"
-say x;              # prints: 15
-```
-
 ### Variable types
 
 In Sidef exists four types of variables: **static variables**, **lexical variables**, **global varialbes**, **local variables**.
@@ -492,6 +439,60 @@ var x = 'o';
 }.run;
 
 x.say;                  # o
+```
+
+Declaring multiple variables on the same line works exactly like expected:
+
+```ruby
+var (x, y, z) = (3.14, false, "foo");
+```
+
+We can, also, declare variables with some default values:
+
+```ruby
+var (x, y=755, z=777) = (666, 655);
+
+say x;        # prints: 666
+say y;        # prints: 655
+say z;        # prints: 777
+```
+
+### Slurpy variables:
+
+Slurpy (or greedy) variables are a special type of variables which can be initialized with a list of values, creating automatically a container to hold the data.
+
+```ruby
+var *arr = (1,2,3);    # creates an Array
+say arr;               # prints: [1,2,3]
+
+var :hash = (a => 1, b => 2);   # creates an Hash
+say hash;                       # prints: Hash.new(a => 1, b => 2)
+```
+
+### Manipulating variables
+
+Any method applied to a variable is applied to the object stored inside the variable.
+
+```ruby
+var x = 'sidef';
+say x.uc;        # prints: `SIDEF`
+say x;           # prinSlurpySlurpyts: `sidef`
+```
+
+Special `!` at the end of a method changes the variable in-place (almost like in Ruby):
+
+```ruby
+var x = 'sidef';
+x.uc!;            # notice the `!`
+say x;            # prints: `SIDEF`
+```
+
+Appending the `=` sign at the end of arithmetic operators, the variable will be changed in place:
+
+```ruby
+var x = 5;
+x += 10;            # adds 10 to "x"
+say x;              # prints: 15
 ```
 
 ### Special variables
@@ -712,7 +713,7 @@ By default, the arguments are stored inside the underscore (`_`) special variabl
 }.call(1,2);
 ```
 
-To name the arguments of a block, Sidef borrows the Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
+For naming the arguments of a block, Sidef borrows the Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
 
 ```ruby
 {  |a, b|
@@ -760,7 +761,7 @@ Recursive functions:
 func factorial (n) {
    if (n > 1) {
        return (n * factorial(n - 1));
-   };
+   }
    return 1;
 }
 
@@ -997,7 +998,7 @@ while (x > 0) {
 var n = 1;
 do {
    say n;
-} while {++n <= 10};
+} while (++n <= 10);
 ```
 
 `for` loop:
@@ -1034,6 +1035,12 @@ Repetition block:
 } * 10;
 ```
 
+or:
+
+```ruby
+n.times { ... }
+```
+
 Recursive block:
 
 ```ruby
@@ -1044,9 +1051,9 @@ Recursive block:
 ```
 
 Things to remember:
- 1. `run` is used for running blocks of code.
- 2. `call` is used for calling a block with arguments.
- 3. `for` loop is used for iteration.
+ 1. `run` is used for running a block.
+ 2. `call` is used for calling a block.
+ 3. `.each{}` method is used for iteration over arrays.
  4. `while` is used to run the block as long as the condition is `true`.
  5. `|x,y,z|` is used to capture the block arguments in variables.
  6. The keyword `break` will break a loop.
