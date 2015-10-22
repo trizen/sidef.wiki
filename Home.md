@@ -383,6 +383,28 @@ Declaring multiple variables on the same line works exactly like expected:
 var (x, y, z) = (3.14, false, "foo");
 ```
 
+We can, also, declare variables with some default values:
+
+```ruby
+var (x, y=755, z=777) = (666, 655);
+
+say x;        # prints: 666
+say y;        # prints: 655
+say z;        # prints: 777
+```
+
+### Slurpy variables:
+
+Slurpy (or greedy) variables are a special type of variables which can be initialized with a list of values, creating automatically a container to hold the data.
+
+```ruby
+var *arr = (1,2,3);    # creates an Array
+say arr;               # prints: [1,2,3]
+
+var :hash = (a => 1, b => 2);   # creates an Hash
+say hash;                       # prints: Hash.new(a => 1, b => 2)
+```
+
 ### Manipulating variables
 
 Any method applied to a variable is applied to the object stored inside the variable.
@@ -390,7 +412,7 @@ Any method applied to a variable is applied to the object stored inside the vari
 ```ruby
 var x = 'sidef';
 say x.uc;        # prints: `SIDEF`
-say x;           # prints: `sidef`
+say x;           # prinSlurpySlurpyts: `sidef`
 ```
 
 Special `!` at the end of a method changes the variable in-place (almost like in Ruby):
