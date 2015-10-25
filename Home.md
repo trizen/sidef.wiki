@@ -870,12 +870,12 @@ func f(:pairs) {
 f(a => 1, b => 2);
 ```
 
-### Typed arguments
+### Typed parameters
 
-A function can be declared with default/typed arguments.
+A function can be declared with typed parameters, which are checked at run-time.
 
 ```ruby
-func concat(a is String, b is String) {
+func concat(String a, String b) {
     a + b;
 }
 ```
@@ -887,12 +887,16 @@ concat("x", "y");  # ok
 concat(1, 2);      # run-time error
 ```
 
-Internally, the `is` keyword is just an alias for the equal sign (`=`) which assigns a compile-time value to a variable. This means that the following function is actually the same as the one from above:
+The typed parameters require a specific type of object, but they do not default to anything when no value is provided. This means, all the typed-parameter are mandatory, unless a default value is provided:
 
 ```ruby
-func concat(a="", b="") {
+func concat(String a="foo", String b="bar") {
    a + b;
 }
+
+say concat();          # prints: "foobar"
+say concat("mini");    # prints: "minibar"
+say concat(1, 2);      # this is still a run-time error
 ```
 
 ### Multiple dispatch
@@ -900,19 +904,19 @@ func concat(a="", b="") {
 Starting with version 0.04, Sidef supports multiple dispatch for functions and methods, based on the number of arguments and their types.
 
 ```ruby
-func test(a is String){
+func test(String a){
     say "Got a string: #{a}";
 };
 
-func test(n is Number) {
+func test(Number n) {
     say "Got a number: #{n}";
 };
 
-func test(n is Number, m is Array) {
+func test(Number n, Array m) {
     say "Got a number: #{n} and an array: #{m.dump}";
 };
 
-func test(s is String, p is Number) {
+func test(String s, Number p) {
     say "Got a string: #{s} and a number: #{p}";
 };
 
