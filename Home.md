@@ -476,7 +476,7 @@ Any method applied to a variable is applied to the object stored inside the vari
 ```ruby
 var x = 'sidef';
 say x.uc;        # prints: `SIDEF`
-say x;           # prinSlurpySlurpyts: `sidef`
+say x;           # prints: `sidef`
 ```
 
 Special `!` at the end of a method changes the variable in-place (almost like in Ruby):
