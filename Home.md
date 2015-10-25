@@ -1421,7 +1421,7 @@ n ^.. 1 -> each { |i|
 Hashes are used to quickly locate a data record (e.g., a dictionary definition) given its search key.
 
 ```ruby
-var hash = :(
+var hash = Hash.new(
     'name' => "foo",
     'age'  => -1,
 );
@@ -1430,29 +1430,18 @@ var hash = :(
 Working with hashes is just like working with arrays, but instead of number index, a string is required instead.
 
 ```ruby
-say hash[:name];   # fetches the value for 'name'
+say hash{:name};   # fetches the value for 'name'
 ```
 
 Changing a hash value:
 
 ```ruby
-hash[:age] = 99;
+hash{:age} = 99;
 ```
 
-Since version 0.02, hashes can be defined in a much easier way, by using the `:` pairing operator.
+### Multiple values
 
-```ruby
-var h = :(
-       num: 1,
-     array: [1,2,3],
-    string: "some string",
-      word: :one_word,
-);
-```
-
-### Slices
-
-Just like arrays, hashes supports slices too.
+Just like arrays, hashes also support the retrieving of multiple values at once.
 
 ```ruby
 var hash = Hash.new(
@@ -1461,14 +1450,14 @@ var hash = Hash.new(
     c => 3,
 );
 
-# Returns an array with values
-var slice = hash[:a, :b, :c];
+# Returns a list of values
+var *vals = hash{:a, :b, :c};    # (1,2,3)
 
-# This changes the value in the original hash
-slice[0] = 42;
+# Using the keys defined inside an array
+var keys = %w(a b c);
+var *vals = hash.@[keys];
 
-# Fetch key from hash
-say hash[:a];       # prints: 42
+say vals;    # prints: [1,2,3]
 ```
 
 ### Trees
