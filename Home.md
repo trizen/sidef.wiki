@@ -2158,6 +2158,6 @@ my %data = (
 CODE
 
 var data = Perl.eval(perl_code);
-say data[:result];                 #=> 3628800
-say Sys.ref(data[:result]);        #=> Sidef::Types::Number::Number
+say data{:result};                 #=> 3628800
+say Sys.ref(data{:result});        #=> Sidef::Types::Number::Number
 ```
