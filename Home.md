@@ -1457,7 +1457,8 @@ var *vals = hash{:a, :b, :c};    # (1,2,3)
 var keys = %w(a b c);
 var *vals = hash.@{keys};
 
-say vals;    # prints: [1,2,3]
+# Print the values
+say vals;                        # [1,2,3]
 ```
 
 ### Trees
