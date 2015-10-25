@@ -1455,7 +1455,7 @@ var *vals = hash{:a, :b, :c};    # (1,2,3)
 
 # Using the keys defined inside an array
 var keys = %w(a b c);
-var *vals = hash.@[keys];
+var *vals = hash.@{keys};
 
 say vals;    # prints: [1,2,3]
 ```
