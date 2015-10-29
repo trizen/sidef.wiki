@@ -159,9 +159,9 @@ Another example is the implementation of the [LCG algorithm](https://en.wikipedi
 module LCG {
 
   # Creates a linear congruential generator with the self _seed_.
-  class Common {
+  class Common(r) {
     -> init {
-      self{:r} = self.seed;
+      r = self.seed;
     }
   }
 
@@ -169,7 +169,7 @@ module LCG {
   # as BSD rand().
   class Berkeley(seed) < Common {
     -> rand {
-      self{:r} = ((1103515245 * self{:r} + 12345) & 0x7fff_ffff);
+      self.r = ((1103515245 * self.r + 12345) & 0x7fff_ffff);
     }
   }
 
@@ -177,8 +177,8 @@ module LCG {
   # as rand() from the Microsoft C Runtime.
   class Microsoft(seed) < Common {
     -> rand {
-      self{:r} = ((214013 * self{:r} + 2531011) & 0x7fff_ffff);
-      self{:r} >> 16;
+      self.r = ((214013 * self.r + 2531011) & 0x7fff_ffff);
+      self.r >> 16;
     }
   }
 }
