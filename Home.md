@@ -1535,29 +1535,25 @@ For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/li
 
 ## Structs
 
-A structure is very much like a hash, except that the values are accessed through a method call.
+A structure is very similar with a class without methods.
 
 ```ruby
 struct Person {
-    name = "John Smith",
-    age  = 42,
-};
+    String name,
+    Number age,
+}
 
-# Add a new value
-Person.job = "Programmer";
-
-# Add another new value
-Person.hobby("Computers");
+# Create a new person
+var john = Person(name: "John Smith", age: 42);
 
 # Change a value
-Person.name = "Dr. #{Person.name}";
+john.name = "Dr. #{john.name}";
 
 # Increment a value
-Person.age++;
+john.age++;
 
-say Person.name;       #=> Dr. John Smith
-say Person.age;        #=> 43
-say Person.job;        #=> Programmer
+say john.name;       #=> Dr. John Smith
+say john.age;        #=> 43
 ```
 
 ## Files
