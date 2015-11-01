@@ -407,16 +407,20 @@ Global variables are declared at the top-level of the current namespace. They ca
 
 ```ruby
 global x = 42;    # sets global x to 42
-say global x;     # prints the global value of x
+say x;            # prints the global value of x
 ```
 
 #### LOCAL VARIABLES
 
-Local variables are almost like lexical variables, but are not so dynamical. They are usually used to localize global variables only to a specific context.
+Local variables are almost like lexical variables, but are not so dynamical. They are usually used to localize global variables to a limited context.
 
 ```ruby
-local x = 42;    # sets the local x to 42
-say x;           # prints the local value of x
+global x = 42;   # sets the global x to 42
+do {
+   local x = 100;    # localizes x inside this block to 100
+   say x;            # prints the local value of x
+}
+say x;           # prints the initial value of x: 42
 ```
 
 ### Variable scoping
