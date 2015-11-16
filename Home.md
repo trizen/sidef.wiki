@@ -470,7 +470,7 @@ var *arr = (1,2,3);    # creates an Array
 say arr;               # prints: [1,2,3]
 
 var :hash = (a => 1, b => 2);   # creates an Hash
-say hash;                       # prints: Hash.new(a => 1, b => 2)
+say hash;                       # prints: Hash(a => 1, b => 2)
 ```
 
 ### Manipulating variables
@@ -530,7 +530,7 @@ The code works like this: the `map` method will iterate over the anonymous array
 Sidef's magic variables are directly bound to Perl's magic variables.
 
 ```perl
-local $/ = '';        # changes the input record separator
+local $/ = nil;       # changes the input record separator
 local $\ = "\n";      # change the output record separator
 local $, = "\n";      # changes the field record separator
 say $^PERL;           # prints the path to perl executable
@@ -581,7 +581,7 @@ The traditional way of creating constants in Sidef, is by using the `const` keyw
 ```ruby
 const pi = 3.14;
 say pi;                # prints: 3.14
-pi = 3;                # run-time error: can't modify non-lvalue constant
+pi = 3;                # compile-time error: can't modify non-lvalue constant
 ```
 
 The constants are created lexically at run-time, but are initialized only once.
