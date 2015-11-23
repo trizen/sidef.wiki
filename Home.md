@@ -366,7 +366,7 @@ There is also support for run-time defined methods, so one can write methods as 
 say ( 50.(["+", "-"].rand)(30) );   # prints 20 or 80
 ```
 
-If a method is not found for a given object, Sidef will thrown an error at run-time.
+If a method is not found for a given object, Sidef will throw a run-time error.
 
 ## Variables
 
@@ -394,7 +394,7 @@ say x;          # prints the static value of x
 
 #### LEXICAL VARIABLES
 
-This kind of variables are very dynamical. They are initialized each time a declaration is encountered, and their values are stored inside an internal stack, allowing them to be used in recursive functions. This is the usual way of declaring variables in Sidef.
+This kind of variables are block scoped and very dynamical. This is the usual way of declaring variables in Sidef.
 
 ```ruby
 var x = 42;   # sets the lexical x to 42
@@ -403,7 +403,7 @@ say x;        # prints the lexical value of x
 
 #### GLOBAL VARIABLES
 
-Global variables are declared at the top-level of the current namespace. They can be accessed from everywhere, anytime. However, try to avoid using them, unless they are really needed.
+Global variables are declared at the top-level of the current namespace. They can be accessed from everywhere, anytime. However, try to avoid using them, unless you really don't have any better alternative.
 
 ```ruby
 global x = 42;    # sets global x to 42
@@ -1695,72 +1695,61 @@ bool ? (true) : (false);
 Given/when is used to compare two values using the rules of the smartmatch operator (`~~`):
 
 ```ruby
-given (4)
-    when (1..10)  { say "Between 1 and 10" }
-    when (/\d\d/) { say "At least two digits" };
+given ('b') {
+  when ('a') { say "a" }
+  when ('b') { say "b" }
+  default { say "Unknown!" }
+}
 ```
 
-Given/exact is recommended for strictly comparing the objects (uses `==` internally):
+It can also be used for `when`ing boolean expressions:
 
 ```ruby
-given ('b')
-  exact ('a') { say "a" }
-  exact ('b') { say "b" }
-  default { say "Unknown!" };
-```
-
-Switch/case is recommended for `case`ing boolean expressions:
-
-```ruby
-switch (var value = -1)
-  case (value == 0) {
+given (var value = -1) {
+  when (value == 0) {
        say "Null value!";
   }
-  case (value < 0) {
+  when (value < 0) {
        say "Negative value!";
   }
   default {
        say "Positive value!";
-  };
+  }
+}
 ```
 
-`case`, `when` and `exact` methods can, also, be used together in the same construct:
+Exact values and expressions can be used together in the same construct:
 
 ```ruby
-switch (var value = someFunction())
-  case (value < 0) {
+given (var value = 42) {
+  when (value < 0) {
        say "Negative value!";
   }
   when (0) {
        say "Null value!";
   }
-  exact (1) {
+  when (1) {
        say "Value is: 1";
   }
   default {
        say "Value is greater than 1!";
-  };
+  }
+}
 ```
 
 When a value is found, the construct breaks automatically, but we have the `continue` keyword which will prevent this.
 
 ```ruby
-switch (1)
-   when (2 - 1) {
-      say "It's 2-1.";
+given (1) {
+   when (1) {
+      say "true once";
       continue;       # will fall through
    }
-   when (3 - 2) {
-      say "It's 3-2.";
-   };
+   when (1) {
+      say "true twice";
+   }
+}
 ```
-
-**NOTE**
-
->    `case` will execute the block if its argument is `true`.  
->    `exact` will execute the block if its argument equals the argument for `given`
->    `when` will execute the block if its argument smartmatches the of argument for `given`
->    `given` and `switch` are synonyms.
 
 ## Regular expressions
 
@@ -1780,11 +1769,11 @@ if (string =~ regex) {
 }
 ```
 
-Storing the captured matches:
+Storing and using the captured matches:
 
 ```ruby
-var string = "Sidef and Perl";
-var match = (string =~ /(\w+)\h+and\h+(\w+)/);
+var string = "Sidef <3 Perl";
+var match = string.match(/(\w+)\h+<3\h+(\w+)/);
 
 if (match) {
    var captures = match.captures;
@@ -1793,32 +1782,31 @@ if (match) {
 }
 ```
 
-### Introducing **$_n_** variables
-
-If you're familiar with Perl or Ruby, you might have been looking for some special variables that hold the matched captures of a regular expression. Fortunately, this feature became available starting with version 0.02:
+The returned match object, it's a special object which accepts array indexing of values.
 
 ```ruby
-var str = "a cat";
-if (str =~ /\ba\h+(\w+)/) {
-    say $1;
-}
+var m = "hello world".match(/^(\w+) (\w+)/);
+say m[0];                                  # prints: hello
+say m[1];                                  # prints: world
 ```
 
-Global matching:
+### Global matching
+
+A regex can match multiple times inside a given string, therefore Sidef provides support for global matching.
 
 ```ruby
 var str = "a cat, a dog and a fox";
-while (str =~ /\ba\h+(\w+)/g) {
-    say $1;
+while (var m = str.match(/\ba\h+(\w+)/g)) {
+    say m[0];
 }
 ```
 
-The `String.gmatch()` method:
+Alternatively, there is the `String.gmatch()` method:
 
 ```ruby
 var string = 'Sidef <3 regular expressions';
-while string.gmatch(/(\S+)/) {
-    say $1;
+while (var m = string.gmatch(/(\S+)/)) {
+    say m[0];
 }
 ```
 
@@ -1828,14 +1816,11 @@ The smart-match operator (`~~`) take two operands and compare them based on thei
 
 ```ruby
 "hello" ~~ /^h/;        # true: string matches regex
-"oo" ~~ "foobar";       # true: first string is contained in the second string
+"oo" ~~ "foobar";       # false: "oo" doesn't equal "foobar"
 "a" ~~ %w(a b c);       # true: item exists in array
 /^b/ ~~ %w(foo bar);    # true: regex matches an element from array
+/^f/ ~~ Hash(foo => 1); # true: regex matches a key from hash
 ```
-
-This operator is borrowed from Perl 6, but unlike in Perl 6, it behaves a little bit differently in some special cases.
-
-For example, `[1,2] ~~ [1,2,3]` returns `true` only when all elements from the first array exists inside the second array.
 
 There is also `!~` which simply flips the Boolean value returned by `~~`.
 
@@ -1895,7 +1880,7 @@ say obj.age;               # prints: 51
 
 Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't need to worry about creating separated `get_*` and `set_*` methods.
 
-### Class variables
+### Class variables (unsupported since: 2.10)
 
 Class variables (or class instance variables) refers to a type of variables that are available only for a given object. If two or more objects are created by the same class, they will refer to different instance variables.
 
