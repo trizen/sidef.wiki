@@ -806,6 +806,18 @@ f = func (name, age) {
 f("Sidef", 100);
 ```
 
+### Automatically cached functions
+
+By specifying the `is cache` trait to a function or method, Sidef automatically caches it for you.
+
+```ruby
+func fib(n) is cached {
+    return n if (n <= 1);
+    fib(n-1) + fib(n-2);
+}
+say fib(100);              # prints: 354224848179261915075
+```
+
 ### Function parameters
 
 The parameters of a function can be defined to have a default value when the function is called with a less number of arguments than required.
