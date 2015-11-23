@@ -101,14 +101,14 @@ Before taking a closer look at the syntax of the language, let's take a brief lo
 require 'MediaWiki::API';
 
 var api = %s'MediaWiki::API'.new(
-    Hash.new(api_url => 'http://rosettacode.org/mw/api.php')
+    Hash.(api_url => 'http://rosettacode.org/mw/api.php')
 );
 
 var languages = [];
 var gcmcontinue;
 loop {
     var apih = api.api(
-        Hash.new(
+        Hash(
             action      => 'query',
             generator   => 'categorymembers',
             gcmtitle    => 'Category:Programming Languages',
@@ -868,7 +868,7 @@ Alternatively, by using a named variable in the form of `:name`, the arguments a
 
 ```ruby
 func f(:pairs) {
-   say pairs;         # prints: Hash.new(a => 1, b => 2)
+   say pairs;         # prints: Hash(a => 1, b => 2)
 }
 
 f(a => 1, b => 2);
@@ -905,26 +905,26 @@ say concat("mini");    # prints: "minibar"
 say concat(1, 2);      # this is still a run-time error
 ```
 
-### Multiple dispatch
+### Multiple dispatch (unsupported in 2.10)
 
 Starting with version 0.04, Sidef supports multiple dispatch for functions and methods, based on the number of arguments and their types.
 
 ```ruby
 func test(String a){
     say "Got a string: #{a}";
-};
+}
 
 func test(Number n) {
     say "Got a number: #{n}";
-};
+}
 
 func test(Number n, Array m) {
     say "Got a number: #{n} and an array: #{m.dump}";
-};
+}
 
 func test(String s, Number p) {
     say "Got a string: #{s} and a number: #{p}";
-};
+}
 
 test("hello", 21);
 test("sidef");
@@ -987,7 +987,7 @@ Infinite looping with the `loop` keyword:
 
 ```ruby
 loop {
-  println( "Sidef is looping!" );
+  say "Sidef is looping!";
 }
 ```
 
@@ -996,7 +996,7 @@ loop {
 ```ruby
 var x = 123456789;
 while (x > 0) {
-   var (div, mod) = x.divmod(10)...;
+   var (div, mod) = x.divmod(10);
    say mod;
    x = div;
 }
@@ -1425,7 +1425,7 @@ n ^.. 1 -> each { |i|
 Hashes are used to quickly locate a data record (e.g., a dictionary definition) given its search key.
 
 ```ruby
-var hash = Hash.new(
+var hash = Hash(
     'name' => "foo",
     'age'  => -1,
 );
@@ -1448,7 +1448,7 @@ hash{:age} = 99;
 Just like arrays, hashes also support the retrieving of multiple values at once.
 
 ```ruby
-var hash = Hash.new(
+var hash = Hash(
     a => 1,
     b => 2,
     c => 3,
@@ -1871,48 +1871,14 @@ say obj.age;               # prints: 50
 say obj.name;              # prints: "Foo"
 say obj.address;           # prints: "St. Bar"
 
-obj.name("Baz");           # changes name to "Baz"
+obj.name = "Baz";          # changes name to "Baz"
 say obj.name;              # prints: "Baz"
 
 obj.increment_age;         # increments age by 1
 say obj.age;               # prints: 51
 ```
 
-Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't need to worry about creating separated `get_*` and `set_*` methods.
-
-### Class variables (unsupported since: 2.10)
-
-Class variables (or class instance variables) refers to a type of variables that are available only for a given object. If two or more objects are created by the same class, they will refer to different instance variables.
-
-```ruby
-class MyClass {
-    def data = Hash.new;
-
-    method new(:pairs) {
-        data += pairs;
-    }
-
-    method name {
-        data[:name];
-    }
-}
-
-var pers = MyClass(name => 'John', age => 42);
-say pers.name;      # prints: "John"
-```
-
-Sidef has the `def` keyword which defines a class variable when a new object is created. Also, the special method `new` is executed with the class arguments right before a new object is returned.
-
-A simpler way of creating instance variables, is by specifying them as class parameters:
-
-```ruby
-class MyClass(name, age) {
-
-}
-
-var pers = MyClass('John', 42);
-say pers[:name];      # prints: "John"
-```
+Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't have to worry about creating separated `get_*` and `set_*` methods.
 
 ### Class inheritance:
 
@@ -1940,7 +1906,7 @@ Another interesting feature is the definition of methods at run-time:
 
 ```ruby
 class Formatter(text) {
-    static colors = Hash.new(
+    static colors = Hash(
            black   => "000",
            red     => "f00",
            green   => "0f0",
@@ -1952,8 +1918,8 @@ class Formatter(text) {
     colors.each { |name, code|
         def_method "in_#{name}" {
             %Q(<span style="color: ##{code}">#{self.text}</span>)
-        };
-    };
+        }
+    }
 }
 
 var a = Formatter("RO");
