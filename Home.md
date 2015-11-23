@@ -856,17 +856,7 @@ say div(b: 5, a: 35);  # prints: 7
 
 ### Variadic functions
 
-If you pass more arguments to a function than it actually takes, the rest of the arguments are stored in the `_` special variable.
-
-```ruby
-func f() {
-   say _;    #=> [1, 2, 3]
-}
-
-f(1, 2, 3);
-```
-
-A named variable in the form of `*name` can be used to collect all the arguments inside an array:
+A slurpy variable in the form of `*name` can be used as a function parameter to collect the remaining arguments inside an array:
 
 ```ruby
 func f(*args) {
