@@ -671,7 +671,7 @@ In Sidef, a `block of code` is an object which encapsulates one or more expressi
 ```ruby
 var block = {
     say "Hello, World!";
-};
+}
 ```
 
 ### Block calls
