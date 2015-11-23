@@ -959,8 +959,8 @@ func concat(a, b) -> Array {
     a + b
 }
 
-concat([1,2,3], [4,5,6]);   # ok
-concat("123", "456");       # run-time error
+say concat([1,2,3], [4,5,6]);   # ok
+say concat("123", "456");       # run-time error
 ```
 
 ### Alternative function declaration
