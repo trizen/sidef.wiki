@@ -1230,26 +1230,7 @@ for (0..45) { |i|
 }
 ```
 
-Sidef supports the `-N` switch which can change the internal number representation of numbers.
-For example `sidef -Nfast script.sf` will use Perl's standard representation for numbers.<br/>
-
-For a faster number computation with `Math::BigFloat`, please consider installing the [Math::BigInt::GMP](https://metacpan.org/pod/Math::BigInt::GMP) module and run `sidef` with `-nGMP`.
-
-The number implementations can be defined inside Sidef scripts, which are loaded at compile-time and override the value of `-N` switch.
-
-```ruby
-__USE_BIGNUM__
-say 1/17;              # 0.05882352941176470588235294117647058823529
-
-__USE_INTNUM__
-say 1/17;              # 0
-
-__USE_RATNUM__
-say 1/17;              # 1/17
-
-__USE_FASTNUM__
-say 1/17;              # 0.0588235294117647
-```
+For a faster numerical computation, please consider installing the [Math::BigInt::GMP](https://metacpan.org/pod/Math::BigInt::GMP) module.
 
 ## Arrays
 
