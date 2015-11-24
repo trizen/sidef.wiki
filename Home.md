@@ -1906,9 +1906,9 @@ class Formatter(text) {
     );
 
     colors.each { |name, code|
-        def_method "in_#{name}" {
+        Formatter.def_method("in_#{name}", func(self) {
             %Q(<span style="color: ##{code}">#{self.text}</span>)
-        }
+        })
     }
 }
 
