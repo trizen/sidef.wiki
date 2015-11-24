@@ -834,8 +834,8 @@ hello("World");    # prints: "Hello, World!"
 The default value of a parameter is evaluated only when an argument is not provided for that particular parameter, and it can be any expression you like:
 
 ```ruby
-func foo (i = 1.25.sqrt, j = 1/2) {
-     i + j
+func foo (a = 1.25.sqrt, b = 1/2) {
+     a + b
 }
 
 say foo();           # prints the result of: sqrt(1.25) + 1/2
