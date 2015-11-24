@@ -900,8 +900,8 @@ func concat(String a, String b) {
 Now, the function can only be called with strings as arguments:
 
 ```ruby
-concat("x", "y");  # ok
-concat(1, 2);      # run-time error
+say concat("x", "y");  # ok
+say concat(1, 2);      # run-time error
 ```
 
 The typed parameters require a specific type of object, but they do not default to anything when no value is provided.
