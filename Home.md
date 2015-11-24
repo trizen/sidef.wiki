@@ -46,7 +46,7 @@ The above lines will download and unpack the latest version of Sidef and will ex
 
 To execute a Sidef script, run:
 ```console
-$ perl sidef ../scripts/sierpinski_carpet.sf
+$ perl sidef ../scripts/draw_a_cuboid.sf
 ```
 
 You can, also, add the following alias to your `~/.bashrc`:
