@@ -101,7 +101,7 @@ Before taking a closer look at the syntax of the language, let's take a brief lo
 require 'MediaWiki::API';
 
 var api = %s'MediaWiki::API'.new(
-    Hash.(api_url => 'http://rosettacode.org/mw/api.php')
+    Hash(api_url => 'http://rosettacode.org/mw/api.php')
 );
 
 var languages = [];
