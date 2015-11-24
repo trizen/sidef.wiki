@@ -95,7 +95,7 @@ var x = add(1,2);  # better
 
 ### Real-world code
 
-Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program, written in Sidef, might look light. The following program will display all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
+Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program, written in Sidef, might look like. The following program will display all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
 
 ```ruby
 require 'MediaWiki::API';
