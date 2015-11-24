@@ -1336,7 +1336,7 @@ This hyper-operator reduces an array to a single element. The operator needs to 
 
 Internally, the `reduce_operator` method is called.
 
-### Slices
+### Slices (unsupported since 2.10)
 
 A slice is a sub-array, just like a sub-string is for a string, except that any change inside a slice is visible inside the original array.
 
@@ -1348,10 +1348,6 @@ slice[0,1] = ["sidef", "perl"];
 
 say arr.dump;   # prints: ['sidef', 'perl', 'baz'];
 ```
-
-### Internal representation
-
-Each element of an array is, actually, a variable which stores an object. This means that you can do everything with an array element that can be done with a `var`iable.
 
 ### Multi-arrays
 
