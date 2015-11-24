@@ -1455,52 +1455,6 @@ var *vals = hash.@{keys};
 say vals;                        # [1,2,3]
 ```
 
-### Trees
-
-Creating a long tree in Sidef is as simple as it can get:
-
-```ruby
-var tree = 'root':'child':'grandchild':'end';
-```
-
-creates a new `Pair` of `Pairs` which looks like this:
-
-```ruby
-Pair.new('root',
-    Pair.new('child',
-        Pair.new('grandchild', 'end')
-    )
-)
-```
-
-For traversing the tree, you can use:
-
-```ruby
-while (true) {
-    say tree.first;
-    tree.second.is_a(Pair) || break;
-    tree = tree.second;
-}
-```
-
-This is also useful for creating an array of pairs:
-
-```ruby
-var array_of_pairs = [
-    red:   9,
-    blue:  4,
-    green: 0,
-];
-```
-
-Now, each element of the array is a `Pair` and can be accessed by using the `first` and `second` methods:
-
-```ruby
-array_of_pairs.each { |pair|
-    say "#{pair.first} == #{pair.second}";
-}
-```
-
 ### Working with hashes
 
 Hashes, like everything else, are objects which have many methods built-in, helping in dealing with hash tables.
@@ -1509,10 +1463,10 @@ Sorting by value:
 
 ```ruby
 # Sorting in ascending order
-var asc_array = hash.sort_by{|_,b| b};
+var asc_array = hash.sort_by{|_,v| v};
 
 # Sorting in descending order
-var des_array = hash.sort_by{|_,b| b}.reverse;
+var des_array = hash.sort_by{|_,v| v}.reverse;
 ```
 
 For sorting the keys based on values, you can use traditional key-sorting:
@@ -1526,6 +1480,52 @@ var keys_array = hash.keys.sort{|a,b| hash[b] <=> hash[a]};
 ```
 
 For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
+
+## Pairs
+
+Creating a long chained list in Sidef is as simple as it can get:
+
+```ruby
+var tree = 'root':'child':'grandchild':'end';
+```
+
+The above code creates a pair of pairs, which looks like this:
+
+```ruby
+Pair.new('root',
+    Pair.new('child',
+        Pair.new('grandchild', 'end')
+    )
+)
+```
+
+For traversing the list, we can use:
+
+```ruby
+while (true) {
+    say tree.first;
+    tree.second.is_a(Pair) || break;
+    tree = tree.second;
+}
+```
+
+This is also useful in creating an array of pairs:
+
+```ruby
+var array_of_pairs = [
+    "red":   9,
+    "blue":  4,
+    "green": 0,
+];
+```
+
+Now, each element of the array is a `Pair` and can be accessed by using the `first` and `second` methods:
+
+```ruby
+array_of_pairs.each { |pair|
+    say "#{pair.first} == #{pair.second}";
+}
+```
 
 ## Structs
 
