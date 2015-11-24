@@ -1421,7 +1421,7 @@ var hash = Hash(
 );
 ```
 
-Working with hashes is just like working with arrays, but instead of number index, a string is required instead.
+Working with hashes is almost the same as working with arrays, but instead of specifying a position index inside square brackets, a string is required instead inside curly brackets.
 
 ```ruby
 say hash{:name};   # fetches the value for 'name'
