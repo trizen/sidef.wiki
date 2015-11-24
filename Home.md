@@ -1088,7 +1088,7 @@ Things to remember:
 "I am a string"
 ```
 
-A string is a group of characters which exists in the same object.<br/>
+A string is a group of characters which exists inside the same object.<br/>
 
 ```ruby
 var newStr = ("a" + "b");
