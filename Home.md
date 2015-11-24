@@ -1266,7 +1266,7 @@ array[3][4] = "hei";
 say array.dump;
 ```
 
-If you're familiar with Perl, you already know about autovivification. It's the feature responsible for dynamic creation of data structures.
+If you're familiar with Perl, you already know about autovivification. It's the feature responsible for the dynamic creation of data structures.
 
 ### Array filtering
 
