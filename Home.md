@@ -707,15 +707,7 @@ Blocks are also used as arguments to many built-in methods to create iterators o
 [1,2,3].sort {|a,b| b <=> a};   # Returns a new array: [3,2,1]
 ```
 
-### Block named arguments (deprecated since: 2.10)
-
-By default, the arguments are stored inside the underscore (`_`) special variable of the block. It is defined at compile-time in every block of the script.
-
-```ruby
-{
-   say _;        # prints: [1, 2]
-}.call(1,2);
-```
+### Block named arguments
 
 For naming the arguments of a block, Sidef borrows the Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
 
@@ -726,17 +718,6 @@ For naming the arguments of a block, Sidef borrows the Ruby's way of doing this,
    say b;            # prints: 2
 
 }.call(1, 2);
-```
-
-If the block is called with more arguments than it can accept, the rest of the arguments are stored inside the underscore (`_`) special variable.
-
-```ruby
-{  |lang|
-
-   say lang;                     # prints: "Sidef"
-   say _;                        # prints: ["Perl", "Ruby"]
-
-}.call("Sidef", "Perl", "Ruby");
 ```
 
 ### Default values for arguments
