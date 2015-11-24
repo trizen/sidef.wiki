@@ -739,9 +739,9 @@ If the block is called with more arguments than it can accept, the rest of the a
 }.call("Sidef", "Perl", "Ruby");
 ```
 
-### Default values of arguments
+### Default values for arguments
 
-If the block is called with no arguments, or less arguments than expected, we might want to assume that the programmer wants to compute something by using the implicit default value. This can be assigned at compile-time, by using the special `arg=value` syntax.
+If the block is called with no arguments, or less arguments than expected, we can specify some default values. This can be done by using the special syntax: `arg=value`.
 
 ```ruby
 say { | a, b=1 | a + b }(9);        # prints the result of: 9 + 1
