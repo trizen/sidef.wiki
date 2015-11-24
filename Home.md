@@ -842,7 +842,7 @@ say foo();           # prints the result of: sqrt(1.25) + 1/2
 say foo(21, 21);     # prints: 42
 ```
 
-An interesting feature is the possibility of referring to a previous argument as a default value:
+An interesting feature is the possibility of referring to a previously defined parameter as a default value:
 ```ruby
 func foo(a=10, b=a+1) {
     a + b
