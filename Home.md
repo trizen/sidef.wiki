@@ -707,7 +707,7 @@ Blocks are also used as arguments to many built-in methods to create iterators o
 [1,2,3].sort {|a,b| b <=> a};   # Returns a new array: [3,2,1]
 ```
 
-### Block named arguments
+### Block named arguments (deprecated since: 2.10)
 
 By default, the arguments are stored inside the underscore (`_`) special variable of the block. It is defined at compile-time in every block of the script.
 
