@@ -1275,23 +1275,23 @@ The `Array` object has many interesting methods for making it safer and easier t
 `grep`ing some elements from an array:
 
 ```ruby
-var newArr = arr.grep { _ > 10 };      # returns a new array containing numbers greater than 10
+var new_arr = arr.grep { _ > 10 };      # returns a new array containing numbers greater than 10
 ```
 
 `map`ing an array:
 
 ```ruby
-var newArr = arr.map {|n| 2*n + n**2};   # returns a new array with the result returned from the "map" block
+var new_arr = arr.map {|n| 2*n + n**2};   # returns a new array with the result returned from the "map" block
 ```
 
 `sort`ing an array:
 
 ```ruby
 # generic sort
-var newArr = arr.sort;
+var new_arr = arr.sort;
 
 # string case insensitive sort
-var newArr = arr.sort {|a,b| a.lc <=> b.lc};
+var new_arr = arr.sort {|a,b| a.lc <=> b.lc};
 ```
 
 ### Array unrolling
