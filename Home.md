@@ -1243,7 +1243,7 @@ for (0..45) { |i|
 }
 ```
 
-For a faster numerical computation, please consider installing the [Math::BigInt::GMP](https://metacpan.org/pod/Math::BigInt::GMP) module.
+For faster numerical computation, please consider installing the [Math::BigInt::GMP](https://metacpan.org/pod/Math::BigInt::GMP) module.
 
 ## Arrays
 
