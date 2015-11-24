@@ -831,15 +831,26 @@ hello();           # prints: "Hello, Sidef!"
 hello("World");    # prints: "Hello, World!"
 ```
 
-The default value of the parameter is evaluated at compile-time, and it can be any expression you like:
+The default value of a parameter is evaluated only when an argument is not provided for that particular parameter, and it can be any expression you like:
 
 ```ruby
-func add (i = 1.25.sqrt, j = 1/2) {
+func foo (i = 1.25.sqrt, j = 1/2) {
      i + j
 }
 
-say add();           # prints the result of: sqrt(1.25) + 1/2
-say add(21, 21);     # prints the magic number: 42
+say foo();           # prints the result of: sqrt(1.25) + 1/2
+say foo(21, 21);     # prints: 42
+```
+
+An interesting feature is the possibility of referring to a previous argument as a default value:
+```ruby
+func foo(a=10, b=a+1) {
+    a + b
+}
+
+say foo();              # prints: 21 (the result of: 10 + 10+1)
+say foo(1);             # prints: 3  (the result of: 1 + 1+1)
+say foo(21,21);         # prints: 42 (the result of: 21 + 21)
 ```
 
 ### Named parameters
