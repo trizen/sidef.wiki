@@ -1091,8 +1091,8 @@ Things to remember:
 A string is a group of characters which exists inside the same object.<br/>
 
 ```ruby
-var newStr = ("a" + "b");
-say newStr;  # prints: "ab"
+var new_str = ("a" + "b");
+say new_str;  # prints: "ab"
 ```
 
 A Sidef-string have many methods which will really help working with strings in a new exciting way.<br/>
