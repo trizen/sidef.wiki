@@ -899,9 +899,9 @@ say concat("mini");    # prints: "minibar"
 say concat(1, 2);      # this is still a run-time error
 ```
 
-### Multiple dispatch (unsupported since 2.10)
+### Multiple dispatch
 
-Starting with version 0.04, Sidef supports multiple dispatch for functions and methods, based on the number of arguments and their types.
+Starting with version 2.12, Sidef will support multiple dispatch for functions and methods, based on the number of arguments and their types.
 
 ```ruby
 func test(String a){
