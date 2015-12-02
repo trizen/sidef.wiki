@@ -1669,18 +1669,18 @@ Given/when is used to compare two values using the rules of the smartmatch opera
 given ('b') {
   when ('a') { say "a" }
   when ('b') { say "b" }
-  default { say "Unknown!" }
+  default    { say "Unknown!" }
 }
 ```
 
-It can also be used for `when`ing boolean expressions:
+Additionally, to test expressions for trueness, Sidef has the `case` statement:
 
 ```ruby
 given (var value = -1) {
-  when (value == 0) {
+  case (value == 0) {
        say "Null value!";
   }
-  when (value < 0) {
+  case (value < 0) {
        say "Negative value!";
   }
   default {
@@ -1689,21 +1689,18 @@ given (var value = -1) {
 }
 ```
 
-Exact values and expressions can be used together in the same construct:
+`case` and `when` statements can be mixed together:
 
 ```ruby
 given (var value = 42) {
-  when (value < 0) {
+  case (value < 0) {
        say "Negative value!";
   }
   when (0) {
        say "Null value!";
   }
-  when (1) {
-       say "Value is: 1";
-  }
-  default {
-       say "Value is greater than 1!";
+  case (value > 1) {
+       say "Positive value!";
   }
 }
 ```
