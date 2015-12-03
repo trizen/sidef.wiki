@@ -683,19 +683,7 @@ block.run(1,2);     # this runs the block as an expression
 block.call(1,2);    # this calls the block as a function
 ```
 
-The difference is very subtle, but very important. Consider the following example:
-
-```ruby
-func foo {
-    { return "call" }.call;     # returns back to function
-    { return "run" }.run;       # returns out from function
-    return "func";              # never reached
-}
-
-say foo();  # prints: "run"
-```
-
-The `.call` method treats the block as a function, while the `.run` method runs the block as an expression and returns out from the most inner function.
+The `.call` method treats the block as a function, while the `.run` method runs the block as an expression, without taking into account named parameters or multiple dispatch (the features that functions have), therefore `.run` is slightly faster.
 
 ### Block iterators
 
