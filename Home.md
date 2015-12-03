@@ -1383,10 +1383,10 @@ A slice is a sub-array, just like a sub-string is for a string.
 ```ruby
 var arr = ["foo", "bar", "baz"]
 
-var slice1 = [arr[0, 1]]        # fetches two values
+var slice1 = [arr[0, 1]]        # fetches the first two values
 
 var indices = [1, -1]
-var slice2 = [arr.@[indices]]   # unpacks the `indices` and fetches two values
+var slice2 = [arr.@[indices]]   # unpacks the `indices` and fetches the last two values
 
 say slice1                      # prints: ["foo", "bar"]
 say slice2                      # prints: ["bar", "baz"]
