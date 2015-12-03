@@ -934,7 +934,7 @@ Got a number: 12 and an array: [1, 1]
 Got a number: 42
 ```
 
-### Function pattern matching
+### Functional pattern matching
 
 This is one of the newest and nicest features of Sidef. It will be available starting with version 2.12. Here is an example of how it looks like:
 
