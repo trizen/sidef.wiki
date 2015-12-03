@@ -934,9 +934,50 @@ Got a number: 12 and an array: [1, 1]
 Got a number: 42
 ```
 
+### Function pattern matching
+
+This is one of the newest and nicest features of Sidef. It will be available starting with version 2.12. Here is an example of how it looks like:
+
+```ruby
+func fib((0)) { 0 }
+func fib((1)) { 1 }
+func fib(n)   { fib(n-1) + fib(n-2) }
+
+say fib(12)      # prints: 144
+```
+
+We have three functions, where the first two, each have an expression as a parameter. Sidef will check each expression for equality with a given parameter and will call the corresponding function when it passes the test. Otherwise, it will default to the third function.
+
+Additionally, we can specify blocks instead of expressions:
+
+```ruby
+func fib(Number n { _ <= 1} = 0) {
+    return n
+}
+
+func fib(Number n) {
+    fib(n-1) + fib(n-2)
+}
+
+say fib(12)      # prints: 144
+```
+
+When a block is specified, the type and the name of the variable must come before the block and any default values goes after the block. The types and the default values can be omitted.
+
+Also, we can omit the name of the parameters as well:
+
+```ruby
+func fib({.is_neg})  { Number.nan }
+func fib({.is_zero}) { 0 }
+func fib({.is_one})  { 1 }
+func fib(n)	     { fib(n-1) + fib(n-2) }
+
+say fib(12)      # prints: 144
+```
+
 ### Returned type
 
-Since version 0.02, Sidef has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
+Sidef also has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
 
 ```ruby
 func ieq(a, b) -> Bool {
