@@ -1385,7 +1385,7 @@ var arr = ["foo", "bar", "baz"]
 
 var slice1 = [arr[0, 1]]        # fetches the first two values
 
-var indices = [1, -1]
+var indices = [-2, -1]
 var slice2 = [arr.@[indices]]   # unpacks the `indices` and fetches the last two values
 
 say slice1                      # prints: ["foo", "bar"]
