@@ -951,11 +951,11 @@ We have three functions, where the first two, each have an expression as a param
 Additionally, we can specify blocks instead of expressions:
 
 ```ruby
-func fib(Number n { _ <= 1} = 0) {
+func fib (Number n { _ <= 1} = 0) {
     return n
 }
 
-func fib(Number n) {
+func fib (Number n) {
     fib(n-1) + fib(n-2)
 }
 
@@ -970,7 +970,7 @@ Also, we can omit the name of the parameters as well:
 func fib({.is_neg})  { Number.nan }
 func fib({.is_zero}) { 0 }
 func fib({.is_one})  { 1 }
-func fib(n)	     { fib(n-1) + fib(n-2) }
+func fib(n)          { fib(n-1) + fib(n-2) }
 
 say fib(12)      # prints: 144
 ```
