@@ -946,7 +946,7 @@ func fib(n)   { fib(n-1) + fib(n-2) }
 say fib(12)      # prints: 144
 ```
 
-We have three functions, where the first two, each have an expression as a parameter. Sidef will check each expression for equality with a given parameter and will call the corresponding function when it passes the test. Otherwise, it will default to the third function.
+We have three functions, where the first two, each have an expression as a parameter. Sidef will check each expression for equality with a given argument and will call the corresponding function when it passes the test. Otherwise, it will default to the third function.
 
 Additionally, we can specify blocks instead of expressions:
 
