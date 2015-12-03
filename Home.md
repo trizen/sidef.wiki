@@ -998,6 +998,14 @@ say concat([1,2,3], [4,5,6]);   # ok
 say concat("123", "456");       # run-time error
 ```
 
+Multiple return-type checks are supported as well:
+```ruby
+func foo() -> (Number, String) {
+   (42, "foo")
+}
+var (a, b) = foo()
+```
+
 ### Alternative function declaration
 
 A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, depending on the context where it is used.
