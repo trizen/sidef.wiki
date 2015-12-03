@@ -1354,17 +1354,58 @@ This hyper-operator reduces an array to a single element. The operator needs to 
 
 Internally, the `reduce_operator` method is called.
 
-### Slices (unsupported since 2.10)
+### Array crossing
 
-A slice is a sub-array, just like a sub-string is for a string, except that any change inside a slice is visible inside the original array.
+The metaoperator `~X` or `~Xop` crosses two arrays and returns a new one.
 
 ```ruby
-var arr = ["foo", "bar", "baz"];
+[1,2] ~X+ [3,4];   # [1+3, 1+4, 2+3, 2+4]
+[1,2] ~X  [3,4];   # [[1,3], [1,4], [2,3], [2,4]]
+```
 
-var slice = arr[0,1];
-slice[0,1] = ["sidef", "perl"];
+Internally, the `cross_operator` method is called.
 
-say arr.dump;   # prints: ['sidef', 'perl', 'baz'];
+### Array zipping
+
+The metaoperator `~Z` or `~Zop` zips two arrays and returns a new one.
+
+```ruby
+[1,2] ~Z+ [3,4];   # [1+3, 2+4]
+[1,2] ~Z  [3,4];   # [[1,3], [2,4]]
+```
+
+Internally, the `zip_operator` method is called.
+
+### Slices
+
+A slice is a sub-array, just like a sub-string is for a string.
+
+```ruby
+var arr = ["foo", "bar", "baz"]
+
+var slice1 = [arr[0, 1]]        # fetches two values
+
+var indices = [1, -1]
+var slice2 = [arr.@[indices]]   # unpacks the array `indices` and fetches two values
+
+say slice1                      # prints: ["foo", "bar"]
+say slice2                      # prints: ["bar", "baz"]
+```
+
+Using slices, it's also possible to change multiple values inside an array:
+
+```ruby
+var arr = ["foo", "bar", "baz"]
+arr[0, 1] = ("a", "b")          # changes the first two values
+say arr;                        # prints: ["a", "b", "baz"]
+```
+
+Alternatively, using indices stored inside an array:
+```ruby
+var arr = ["foo", "bar", "baz"]
+var indices = [0, 1]
+arr.@[indices] = ("a", "b")     # changes the first two values
+say arr;                        # prints: ["a", "b", "baz"]
 ```
 
 ### Multi-arrays
