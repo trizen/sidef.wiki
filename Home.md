@@ -939,9 +939,9 @@ Got a number: 42
 This is one of the newest and nicest features of Sidef. It will be available starting with version 2.12. Here is an example of how it looks like:
 
 ```ruby
-func fib((0)) { 0 }
-func fib((1)) { 1 }
-func fib(n)   { fib(n-1) + fib(n-2) }
+func fib ((0)) { 0 }
+func fib ((1)) { 1 }
+func fib  (n)  { fib(n-1) + fib(n-2) }
 
 say fib(12)      # prints: 144
 ```
