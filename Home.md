@@ -1756,11 +1756,11 @@ given ('b') {
 Additionally, to test expressions for trueness, Sidef has the `case` statement:
 
 ```ruby
-given (var value = -1) {
-  case (value == 0) {
+given (-1) {
+  case (_ == 0) {
        say "Null value!";
   }
-  case (value < 0) {
+  case (_ < 0) {
        say "Negative value!";
   }
   default {
@@ -1772,7 +1772,7 @@ given (var value = -1) {
 `case` and `when` statements can be mixed together:
 
 ```ruby
-given (var value = 42) {
+given (42) { |value|
   case (value < 0) {
        say "Negative value!";
   }
