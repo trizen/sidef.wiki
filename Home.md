@@ -889,7 +889,7 @@ say concat(1, 2);      # this is still a run-time error
 
 ### Multiple dispatch
 
-Starting with version 2.12, Sidef will support multiple dispatch for functions and methods, based on the number of arguments and their types.
+Starting with version 2.12, Sidef includes multiple dispatch for functions and methods, based on the number of arguments and their types.
 
 ```ruby
 func test(String a){
@@ -924,7 +924,9 @@ Got a number: 42
 
 ### Functional pattern matching
 
-This is one of the newest and nicest features of Sidef. It will be available starting with version 2.12. Here is an example of how it looks like:
+This is one of the newest and nicest features of Sidef and it's available starting with version 2.12.
+
+The feature looks like this:
 
 ```ruby
 func fib ((0)) { 0 }
