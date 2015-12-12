@@ -128,9 +128,9 @@ languages.each { |lang|
     lang{:categoryinfo}{:size} \\= 0;
 }
 
-var sorted_languages = languages.sort { |a, b|
-    a{:categoryinfo}{:size} <=> b{:categoryinfo}{:size}
-}.reverse;
+var sorted_languages = languages.sort_by { |lang|
+    -lang{:categoryinfo}{:size}
+}
 
 sorted_languages.each_with_index { |i, lang|
     printf("%3d. %20s - %3d\n", i+1, lang{:title}, lang{:categoryinfo}{:size});
@@ -1981,70 +1981,31 @@ say c.in_red;
 
 Methods can have variable-like names (`a`, `hello`, etc...), or operator-like names (`+`, `**`, etc...).
 
-Two special methods are `AUTOLOAD` and `CHECK` which are called by the following rules:
-
-- AUTOLOAD: 
-  * is called only when the called method is not defined inside the class;
-
-- CHECK:
-  * is called before the called method gets called;
-  * the called method will get called only if the returned value of this method is `true`;
-
-Here is an example which illustrates this features:
+The special method `AUTOLOAD` is called when a given method is missing.
 
 ```ruby
-class Store(products) {
-
-    # buy method -- buy a product
-    method buy(product) {
-        say "You bought: #{product}";
-        return self.products[product]['price'];
+class Example {
+    method foo {
+        say "this is foo"
     }
-
-    # return method -- return a product
-    method return(product) {
-        say "You returned: #{product}";
-        return self.products[product]['rprice'];
+    method bar {
+        say "this is bar"
     }
-
-    # CHECK method -- this method is called before calling the real methods
-    method CHECK(action, product) {
-        self.products.exists(product) || (
-            say "We don't have this product: #{product}";
-            return false;
-        );
-
-        if (action == 'buy') {
-            self.products[product]['stock'] > 0  || (
-                say "Stock of product '#{product}' is empty.";
-                return false;
-            );
+    method AUTOLOAD(_, name, *args) {
+        say ("tried to handle unknown method %s" % name);
+        if (args.len > 0) {
+            say ("it had arguments: %s" % args.join(', '));
         }
-
-        return true;
     }
+}
 
-    # AUTOLOAD method -- this method is called when a method is not defined
-    method AUTOLOAD(action, product) {
-        say "You may not '#{action}' product '#{product}'";
-    }
-};
+var example = Example.new;
 
-# A list of products
-var products = :(
-    milk => :(price => 1.25, stock => 1, rprice => 1.05),
-    beer => :(price => 2.05, stock => 0, rprice => 1.80),
-    soda => :(price => 1.40, stock => 3, rprice => 1.10),
-);
-
-# Init the store (with products)
-var store = Store(products);
-
-store.buy('milk');              # prints: "You bought: milk"
-store.buy('beer');              # prints: "Stock of product 'beer' is empty."
-store.return('milk');           # prints: "You returned: milk"
-store.buy('wine');              # prints: "We don't have this product: wine"
-store.steal('soda');            # prints: "You may not 'steal' product 'soda'"
+example.foo;          # prints “this is foo”
+example.bar;          # prints “this is bar”
+example.grill;        # prints “tried to handle unknown method grill”
+example.ding("dong"); # prints “tried to handle unknown method ding”
+                      # prints “it had arguments: dong”
 ```
 
 ## Parallel computation
@@ -2076,9 +2037,13 @@ a
 Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load an object-oriented Perl module.
 
 ```ruby
-var lwp = require('LWP::UserAgent').new(show_progress => 1);
-var content = lwp.get("http://www.google.com").decoded_content;
-say content.length;
+var lwp = require('LWP::UserAgent')
+var ua = lwp.new(show_progress => 1)
+var resp = ua.get('http://example.com')
+
+if (resp.is_success) {
+    say resp.decoded_content.length
+}
 ```
 
 For functional Perl modules, the `frequire` keyword should be used instead to denote that the module is function-oriented.
@@ -2100,10 +2065,15 @@ There is a special syntax for literal Perl modules, which creates a special modu
 This allows us to ignore the return value of `require` and declare the module-caller afterwards.
 
 ```ruby
-require 'ntheory';
+require 'ntheory'
 
-var nt = %S'ntheory';
-say nt.is_prime(43);
+var nt = %S'ntheory'
+
+if (nt.is_prime(43)) {
+    say "43 is prime!";
+}
+
+nt.forprimes({|p| say p }, 0, 100)
 ```
 
 ## Graphical interface
