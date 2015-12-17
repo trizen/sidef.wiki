@@ -1378,6 +1378,27 @@ The metaoperator `~Z` or `~Zop` zips two arrays and returns a new one.
 
 Internally, the `zip_operator` method is called.
 
+### Lists
+
+An array can be converted into a list using the following notations:
+
+```ruby
+var arr = ["a", 1, "b", 2]
+say Hash(arr...)             # creates an Hash by passing the array as a list of values
+say Hash(@arr)               # ==//==
+```
+
+The difference between postfix `...` and prefix `@` consists in the fact that `@` returns a list of lvalues, while `...` returns just the values.
+
+```ruby
+var arr = ["a", "b"]
+
+@arr = ("c", "d")           # replaces the entire array
+say arr;                    # prints: ["c", "d"]
+
+arr... = ("baz", "bax");    # error: "Can't modify non-lvalue"
+```
+
 ### Slices
 
 A slice is a sub-array, just like a sub-string is for a string.
@@ -1388,7 +1409,7 @@ var arr = ["foo", "bar", "baz"]
 var slice1 = [arr[0, 1]]        # fetches the first two values
 
 var indices = [-2, -1]
-var slice2 = [arr.@[indices]]   # unpacks the `indices` and fetches the last two values
+var slice2 = [arr[@indices]]    # unpacks the `indices` and fetches the last two values
 
 say slice1                      # prints: ["foo", "bar"]
 say slice2                      # prints: ["bar", "baz"]
@@ -1406,7 +1427,7 @@ Alternatively, using indices stored inside an array:
 ```ruby
 var arr = ["foo", "bar", "baz"]
 var indices = [0, 1]
-arr.@[indices] = ("a", "b")     # changes the first two values
+arr[@indices] = ("a", "b")      # changes the first two values
 say arr;                        # prints: ["a", "b", "baz"]
 ```
 
