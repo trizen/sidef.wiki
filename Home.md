@@ -1388,7 +1388,7 @@ say Hash(arr...)             # creates an Hash by passing the array as a list of
 say Hash(@arr)               # ==//==
 ```
 
-The difference between postfix `...` and prefix `@` consists in the fact that `@` returns a list of lvalues, while `...` returns just the values.
+The difference between postfix `...` and prefix `@` consists in the fact that `@` returns a list of lvalues, while `...` returns the object values.
 
 ```ruby
 var arr = ["a", "b"]
