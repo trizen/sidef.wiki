@@ -229,15 +229,16 @@ while           # 'while' condition
 loop            # infinite loop
 for             # 'for' loop
 foreach         # alias for 'for'
-given           # 'given/when' construct
-gather          # the 'gather/take' construct
+given           # 'given/when' statement
+with            # 'with' statement
+gather          # 'gather/take' statement
 continue        # fall-through in a 'given/when' statement
 return          # stop anything and return a value from a function
 break           # break the current loop
 next            # go to the next loop iteration
 
 include         # load a Sidef module
-import          # import a list of functions from a given module
+import          # import a list of identifiers from a given module
 ```
 
 ### Unary operators
@@ -745,10 +746,10 @@ Anonymous functions:
 
 ```ruby
 { |i|
-    func (n) {
+    say func (n) {
         n < 2 ? n
               : (__FUNC__(n-2) + __FUNC__(n-1));
-    }(i).to_s.say;
+    }(i)
 } * 10;
 ```
 
@@ -1245,7 +1246,7 @@ EOD
 In Sidef, numbers play an important role and are treated correspondingly. By default, the numbers are represented by the [Math::BigFloat](https://metacpan.org/pod/Math::BigFloat) module, which gives them a really good precision in calculations.
 
 ```ruby
-say Math.pi(100);   # The first 100 decimal digits of PI
+say Math::pi;       # prints: 3.1415926535897932384626433832795028842
 say 2**999;         # 535754303593133660474212524530...0214915826312193418602834034688
 ```
 
@@ -1255,10 +1256,10 @@ Catalan numbers:
 var c = [1];
 
 func catalan (n) {
-    c[n-1] \\= (catalan(n-1) * (4 * n - 2) / (n + 1));
+    c[n-1] := (catalan(n-1) * (4 * n - 2) / (n + 1));
 }
 
-for (0..45) { |i|
+0.to(45).each { |i|
     "%d\t%s\n".printf(i, catalan(i));
 }
 ```
@@ -1482,14 +1483,14 @@ Mnemonics:
 ```ruby
 # Count from 1 to n
 var n = 10;
-1 ... Math.inf -> each { |i|
+Inf.times { |i|
    i <= n ? say i : break;
-};
+}
 
 # Count from n to 1
 n ^.. 1 -> each { |i|
    say i;
-};
+}
 ```
 
 ## Hashes
