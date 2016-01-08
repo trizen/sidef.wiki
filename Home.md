@@ -985,7 +985,7 @@ When a block is specified, the type and the name of the variable must come befor
 Also, we can omit the name of the parameters as well:
 
 ```ruby
-func fib({.is_neg})  { Number.nan }
+func fib({.is_neg})  { NaN }
 func fib({.is_zero}) { 0 }
 func fib({.is_one})  { 1 }
 func fib(n)          { fib(n-1) + fib(n-2) }
