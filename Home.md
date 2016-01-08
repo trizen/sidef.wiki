@@ -196,6 +196,25 @@ say 5.of { lcg2.rand };
 [41, 18467, 6334, 26500, 19169]
 ```
 
+Yet another example, which finds the longest common substring from two given strings:
+```ruby
+func createSubstrings(String word) -> Array {
+   gather {
+     word.len.range.each { |start|
+      1.to(word.len - start).each { |howmany|
+        take word.substr(start, howmany)
+      }
+    }
+  }
+}
+
+func findLongestCommon(String first, String second) -> Str {
+    (createSubstrings(first) & createSubstrings(second)) -> max_by { .len }
+}
+
+say findLongestCommon("thisisatest", "testing123testing")    #=> "test"
+```
+
 ### Keywords
 
 Initially, Sidef was designed without any keywords. However, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
