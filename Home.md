@@ -1270,7 +1270,7 @@ EOD
 
 ## Numbers
 
-In Sidef, numbers play an important role and are treated correspondingly. By default, the numbers are represented by the [Math::BigFloat](https://metacpan.org/pod/Math::BigFloat) module, which gives them a really good precision in calculations.
+In Sidef, numbers play an important role and are treated correspondingly. Starting with version 2.20, the numerical system is implemented with [Math::GMPq](https://metacpan.org/pod/Math::GMPq), [Math::GMPz](https://metacpan.org/pod/Math::GMPz), [Math::MPFR](https://metacpan.org/pod/Math::MPFR), and [Math::MPC](https://metacpan.org/pod/Math::MPC), giving us a really good precision in calculations with an astonishing performance.
 
 ```ruby
 say Math::pi;       # prints: 3.1415926535897932384626433832795028842
