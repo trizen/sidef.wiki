@@ -25,7 +25,7 @@ $ ./Build test
 $ ./Build install --install_path script=/usr/bin
 ```
 
-Alternatively, you can install Sidef from [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by executing the following command:
+Alternatively, it can be installed from [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by executing the following command:
 
 ```console
 $ cpan Sidef
