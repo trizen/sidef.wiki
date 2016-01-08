@@ -208,7 +208,7 @@ func createSubstrings(String word) -> Array {
   }
 }
 
-func findLongestCommon(String first, String second) -> Str {
+func findLongestCommon(String first, String second) -> String {
     (createSubstrings(first) & createSubstrings(second)) -> max_by { .len }
 }
 
