@@ -119,7 +119,7 @@ loop {
     );
  
     languages.append(apih{:query}{:pages}.values...);
-    gcmcontinue = apih{'continue'}{:gcmcontinue};
+    gcmcontinue = apih{:continue}{:gcmcontinue};
     gcmcontinue || break;
 }
  
