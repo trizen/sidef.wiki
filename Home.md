@@ -1277,21 +1277,27 @@ say Math::pi;       # prints: 3.1415926535897932384626433832795028842
 say 2**999;         # 535754303593133660474212524530...0214915826312193418602834034688
 ```
 
-Catalan numbers:
+### Integers:
+
+Here is `255` written as integer in different bases:
 
 ```ruby
-var c = [1];
-
-func catalan (n) {
-    c[n-1] := (catalan(n-1) * (4 * n - 2) / (n + 1));
-}
-
-0.to(45).each { |i|
-    "%d\t%s\n".printf(i, catalan(i));
-}
+255;              # decimal
+0xff;             # hexadecimal
+0377;             # octal
+0b1111_1111;      # binary
 ```
 
-For faster numerical computation, please consider installing the [Math::BigInt::GMP](https://metacpan.org/pod/Math::BigInt::GMP) module.
+### Float
+
+In Sidef, there is no real distinction between integers and floating-point numbers, as all numbers are represented by `Math::GMPq` in rational form.
+
+```ruby
+1.234;          # 1.234
+.1234;          # 0.1234
+1234e-5;        # 0.01234
+12.34e5;        # 1234000
+```
 
 ## Arrays
 
