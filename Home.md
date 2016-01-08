@@ -13,7 +13,7 @@ To install Sidef, download the [latest version](https://github.com/trizen/sidef/
 
 ```console
 $ perl Build.PL
-$ ./Build test
+$ sudo ./Build installdeps
 $ sudo ./Build install --install_path script=/usr/bin
 ```
 
@@ -23,6 +23,12 @@ For packaging Sidef, run:
 $ perl Build.PL --destdir "/my/package/path" --installdirs vendor
 $ ./Build test
 $ ./Build install --install_path script=/usr/bin
+```
+
+Alternatively, you can install Sidef from [https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod](CPAN), by executing the following command:
+
+```console
+cpan Sidef
 ```
 
 If the installation succeeded, you should be able to run the `sidef` command:
