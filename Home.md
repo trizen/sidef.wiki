@@ -13,8 +13,8 @@ To install Sidef, download the [latest version](https://github.com/trizen/sidef/
 
 ```console
 $ perl Build.PL
-$ sudo ./Build installdeps
-$ sudo ./Build install --install_path script=/usr/bin
+# ./Build installdeps
+# ./Build install --install_path script=/usr/bin
 ```
 
 For packaging Sidef, run:
