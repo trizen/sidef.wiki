@@ -99,16 +99,16 @@ Before taking a closer look at the syntax of the language, let's take a brief lo
 
 ```ruby
 require 'MediaWiki::API';
-
+ 
 var api = %s'MediaWiki::API'.new(
-    Hash(api_url => 'http://rosettacode.org/mw/api.php')
+    Hash.new(api_url => 'http://rosettacode.org/mw/api.php')
 );
-
+ 
 var languages = [];
 var gcmcontinue;
 loop {
     var apih = api.api(
-        Hash(
+        Hash.new(
             action      => 'query',
             generator   => 'categorymembers',
             gcmtitle    => 'Category:Programming Languages',
@@ -117,21 +117,21 @@ loop {
             gcmcontinue => gcmcontinue,
         )
     );
-
+ 
     languages.append(apih{:query}{:pages}.values...);
-    gcmcontinue = apih{'query-continue'}{:categorymembers}{:gcmcontinue};
+    gcmcontinue = apih{'continue'}{:gcmcontinue};
     gcmcontinue || break;
 }
-
+ 
 languages.each { |lang|
     lang{:title} -= /^Category:/;
-    lang{:categoryinfo}{:size} \\= 0;
+    lang{:categoryinfo}{:size} := 0;
 }
-
+ 
 var sorted_languages = languages.sort_by { |lang|
     -lang{:categoryinfo}{:size}
 }
-
+ 
 sorted_languages.each_kv { |i, lang|
     printf("%3d. %20s - %3d\n", i+1, lang{:title}, lang{:categoryinfo}{:size});
 }
@@ -139,18 +139,18 @@ sorted_languages.each_kv { |i, lang|
 
 **Output:**
 ```
-  1.                  Tcl - 889
-  2.               Racket - 877
-  3.               Python - 856
-  4.                    J - 806
-  5.                 Ruby - 775
-  6.               Perl 6 - 767
-  7.                    C - 759
-  8.                   Go - 747
-  9.                    D - 740
- 10.                 Perl - 712
+  1.               Racket - 903
+  2.                  Tcl - 897
+  3.               Python - 865
+  4.                    J - 821
+  5.               Perl 6 - 797
+  6.                 Ruby - 783
+  7.                    C - 767
+  8.                   Go - 755
+  9.                    D - 745
+ 10.                 REXX - 725
   ⋮
- 35.                Sidef - 411
+ 23.                Sidef - 555
 ```
 
 Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating modules, classes and inheritance.
