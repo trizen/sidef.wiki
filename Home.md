@@ -77,20 +77,22 @@ $ sidef hello.sf
 
 The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences regarding the semantics.
 
-In Sidef, the whitespace is relevant in some places, such as in separating operators from objects:
+In Sidef, the whitespace is relevant in some places:
 
 ```ruby
 1+2 * 3+4;    # means: (1+2) * (3+4)
 ```
 
-Be very careful at the `=` operator. It's **NOT** an operator, nor a special token. It's a method. In fact, Sidef is made only from _objects_ and _methods_. When I write _operator_, I really mean _method_. Keep in mind that there is no such thing as _operator precedence_ in Sidef, other than that implied by the whitespace between the operands.
+Sidef doesn't have the concept of _operator precedence_, other than that implied by the whitespace between the operands.
+
+For example:
 
 ```ruby
-var x = 1 + 2;     # wrong -- it means: (var n = 1) + 2
+var x = 1 + 2;     # incorrect -- it means: (var n = 1) + 2
 var x = 1+2;       # ok
-var x = (1 + 2);   # better
+var x = (1 + 2);   # ok
 var x = 1.add(2);  # ok
-var x = add(1,2);  # better
+var x = add(1,2);  # ok
 ```
 
 ### Real-world code
