@@ -2065,27 +2065,32 @@ example.ding("dong"); # prints “tried to handle unknown method ding”
 
 ## Parallel computation
 
-Sidef has a very basic support for parallel computation, but pretty powerful. There is the `Block.fork()` method which creates a new system process that executes (in parallel) the content of a given block and returns a new `Fork` object which accepts the `get` (or `wait`) method that waits for the process to finish and returns the computed value.
+Sidef has a very basic support for parallel computation, but pretty powerful. There is the `Block.ffork()` method which creates a new system process that executes (in parallel) the content of a given block and returns a new `Fork` object which accepts the `wait` (or `get`) method that waits for the process to finish and returns the computed value.
 
 To take advantage of this mechanism, fork two or more processes and store the returned objects in variables or inside an array and get their values at a later time. The process is executed soon after it has been forked.
 
-Example:
+Example for the quicksort algorithm in parallel:
 
 ```ruby
-var p1 = fork { Sys.sleep(1.0); say "a"; 1 };
-var p2 = fork { Sys.sleep(0.5); say "b"; 2 };
+func quicksort(arr {.len <= 1}) { arr }
 
-say p1.get;    # prints: 1
-say p2.get;    # prints: 2
+func quicksort(arr) {
+
+    say arr;
+    var p = arr.pop_rand;
+
+    var forks = [
+        quicksort.ffork(arr.grep { _ <= p }),
+        quicksort.ffork(arr.grep { _ >  p }),
+    ];
+
+    forks[0].wait + [p] + forks[1].wait
+}
+
+say quicksort("a".."z" -> shuffle);
 ```
 
-The output is:
-```
-b
-a
-1
-2
-```
+Alternatively, Sidef provides the `Block.thr` method, which creates a deprecated Perl thread, or a system fork if [forks](https://metacpan.org/pod/forks) is installed.
 
 ## Interacting with Perl modules
 
