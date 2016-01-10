@@ -1958,7 +1958,7 @@ A module is independent in the way that you can't access variables from other na
 ```ruby
 var x = 42;
 module Test {
-   say x;       # syntax error: can't find variable 'x'
+   say x;       # parse-time error: can't find variable 'x'
 }
 ```
 
