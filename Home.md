@@ -447,7 +447,7 @@ do {
    local x = 100;    # localizes x inside this block to 100
    say x;            # prints the local value of x
 }
-say x;           # prints the initial value of x: 42
+say x;           # prints the global value of x (42)
 ```
 
 ### Variable scoping
