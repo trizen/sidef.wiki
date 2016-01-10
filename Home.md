@@ -1566,17 +1566,20 @@ var hash = Hash(
     a => 1,
     b => 2,
     c => 3,
-);
+)
 
 # Returns a list of values
-var *vals = hash{:a, :b, :c};    # (1,2,3)
-
-# Using the keys defined inside an array
-var keys = %w(a b c);
-var *vals = hash.@{keys};
+var *vals = hash{:a, :b, :c}
 
 # Print the values
-say vals;                        # [1,2,3]
+say vals                        # [1,2,3]
+
+# Using the keys defined inside an array
+var keys = %w(a b c)
+var *vals = hash.@{keys}
+
+# Print the values
+say vals                        # [1,2,3]
 ```
 
 ### Working with hashes
