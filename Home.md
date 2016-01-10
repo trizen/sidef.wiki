@@ -5,7 +5,7 @@ The Sidef Programming Language: http://trizen.gitbooks.io/sidef-lang/content/
 
 ### Introduction
 
-Sidef is a modern, yet experimental, dynamic, object-oriented programming language, focusing on simplicity, readability and elegance, taking the best from languages like Ruby, Go, Perl 6 and Julia.
+Sidef is a modern, yet experimental, dynamic, object-oriented / functional programming language, focusing on simplicity, readability and elegance, taking the best from languages like Ruby, Go, Perl 6 and Julia.
 
 ## Installation
 
@@ -207,8 +207,8 @@ say 5.of { lcg2.rand };
 Yet another example, implementing a native algorithm that finds the longest common substring from two given strings, which illustrates the declaration of functions with typed parameters and the `gather/take` construct.
 ```ruby
 func createSubstrings(String word) -> Array {
-   gather {
-     word.len.range.each { |start|
+  gather {
+    word.len.range.each { |start|
       1.to(word.len - start).each { |howmany|
         take word.substr(start, howmany)
       }
