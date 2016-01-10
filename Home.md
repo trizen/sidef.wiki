@@ -1626,7 +1626,7 @@ Pair.new('root',
 For traversing the list, we can use:
 
 ```ruby
-while (true) {
+loop {
     say tree.first;
     tree.second.is_a(Pair) || break;
     tree = tree.second;
