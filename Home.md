@@ -725,25 +725,31 @@ Blocks are also used as arguments to many built-in methods to create iterators o
 [1,2,3].sort {|a,b| b <=> a};   # Returns a new array: [3,2,1]
 ```
 
-### Block named arguments
+### Block parameters
 
-For naming the arguments of a block, Sidef borrows the Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
+For declaring block parameters, Sidef borrows Ruby's way of doing this, by using the `|arg1, arg2, ...|` special syntax.
 
 ```ruby
 {  |a, b|
 
-   say a;            # prints: 1
-   say b;            # prints: 2
+   say a            # prints: 1
+   say b            # prints: 2
 
-}.call(1, 2);
+}(1, 2)
 ```
 
-### Default values for arguments
+### Default block parameter values
 
-If the block is called with no arguments, or less arguments than expected, we can specify some default values. This can be done by using the special syntax: `arg=value`.
+We can also specify default values for block parameters. This can be done by using the syntax: `arg=value`.
 
 ```ruby
-say { | a, b=1 | a + b }(9);        # prints the result of: 9 + 1
+say { | a=3, b=4 | a + b }(9)        # prints the result of: 9 + 4
+```
+
+The default value can be any expression:
+
+```ruby
+say { | a=1/2, b=(a**2) | a + b }(5)      # prints the result of: 5 + 5**2
 ```
 
 ## Functions
@@ -752,10 +758,10 @@ Like mathematical functions, Sidef's functions can be recursive, take arguments 
 
 ```ruby
 func hello (name) {
-   say "Hello, #{name}!";
+   say "Hello, #{name}!"
 }
 
-hello("Sidef");
+hello("Sidef")
 ```
 
 Recursive functions:
@@ -763,9 +769,9 @@ Recursive functions:
 ```ruby
 func factorial (n) {
    if (n > 1) {
-       return (n * factorial(n - 1));
+       return (n * factorial(n - 1))
    }
-   return 1;
+   return 1
 }
 
 say factorial(5);     # prints: 120
@@ -777,9 +783,9 @@ Anonymous functions:
 { |i|
     say func (n) {
         n < 2 ? n
-              : (__FUNC__(n-2) + __FUNC__(n-1));
+              : (__FUNC__(n-2) + __FUNC__(n-1))
     }(i)
-} * 10;
+} * 10
 ```
 
 Storing functions in variables:
@@ -788,7 +794,7 @@ Storing functions in variables:
 var f = func (name) {
      say "#{name} says 'Hello!'"
 }
-f('Sidef');
+f('Sidef')
 ```
 
 Function redeclaration:
