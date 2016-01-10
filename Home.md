@@ -330,9 +330,6 @@ Math
 Pipe
 Ref
 Socket
-Byte Bytes
-Char Chars
-Grapheme Graphemes
 Bool
 Sys
 Sig SIG
@@ -342,7 +339,6 @@ Perl
 Sidef
 Parser
 Block
-BlackHole
 Backtick
 LazyMethod
 ```
