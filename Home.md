@@ -421,7 +421,7 @@ say x;          # prints the static value of x
 
 #### LEXICAL VARIABLES
 
-This kind of variables are block scoped and very dynamical. This is the usual way of declaring variables in Sidef.
+This kind of variables are block scoped and dynamical. This is the usual way of declaring variables in Sidef.
 
 ```ruby
 var x = 42;   # sets the lexical x to 42
