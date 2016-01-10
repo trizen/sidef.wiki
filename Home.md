@@ -455,21 +455,21 @@ say x;           # prints the global value of x (42)
 All variables, including functions and classes, are block scoped in the following way:
 
 ```ruby
-var x = 'o';
+var x = 'o'
 
-{
-    x.say;              # o
-    var x = 'm';
-    x.say;              # m
-    {
-        x.say;          # m
-        var x = 'b';
-        x.say;          # b
-    }.run;
-    x.say;              # m
-}.run;
+do {
+    say x              # o
+    var x = 'm'
+    say x              # m
+    do {
+        say x          # m
+        var x = 'b'
+        say x          # b
+    }
+    say x              # m
+}
 
-x.say;                  # o
+say x                  # o
 ```
 
 Declaring multiple variables on the same line works exactly like expected:
