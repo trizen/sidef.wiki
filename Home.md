@@ -475,17 +475,17 @@ say x                  # o
 Declaring multiple variables on the same line works exactly like expected:
 
 ```ruby
-var (x, y, z) = (3.14, false, "foo");
+var (x, y, z) = (3.14, false, "foo")
 ```
 
 We can, also, declare variables with some default values:
 
 ```ruby
-var (x, y=755, z=777) = (666, 655);
+var (x, y=755, z=777) = (666, 655)
 
-say x;        # prints: 666
-say y;        # prints: 655
-say z;        # prints: 777
+say x        # prints: 666
+say y        # prints: 655
+say z        # prints: 777
 ```
 
 ### Slurpy variables:
@@ -493,11 +493,11 @@ say z;        # prints: 777
 Slurpy (or greedy) variables are a special type of variables which can be initialized with a list of values, creating automatically a container to hold the data.
 
 ```ruby
-var *arr = (1,2,3);    # creates an Array
-say arr;               # prints: [1,2,3]
+var *arr = (1,2,3)    # creates an Array
+say arr               # prints: [1,2,3]
 
-var :hash = (a => 1, b => 2);   # creates an Hash
-say hash;                       # prints: Hash(a => 1, b => 2)
+var :hash = (a => 1, b => 2)   # creates an Hash
+say hash                       # prints: Hash(a => 1, b => 2)
 ```
 
 ### Manipulating variables
@@ -505,25 +505,25 @@ say hash;                       # prints: Hash(a => 1, b => 2)
 Any method applied to a variable is applied to the object stored inside the variable.
 
 ```ruby
-var x = 'sidef';
-say x.uc;        # prints: `SIDEF`
-say x;           # prints: `sidef`
+var x = 'sidef'
+say x.uc        # prints: `SIDEF`
+say x           # prints: `sidef`
 ```
 
 Special `!` at the end of a method changes the variable in-place (almost like in Ruby):
 
 ```ruby
-var x = 'sidef';
-x.uc!;            # notice the `!`
-say x;            # prints: `SIDEF`
+var x = 'sidef'
+x.uc!            # notice the `!`
+say x            # prints: `SIDEF`
 ```
 
 Appending the `=` sign at the end of arithmetic operators, the variable will be changed in place:
 
 ```ruby
-var x = 5;
-x += 10;            # adds 10 to "x"
-say x;              # prints: 15
+var x = 5
+x += 10            # adds 10 to "x"
+say x              # prints: 15
 ```
 
 ### Special variables
@@ -531,11 +531,11 @@ say x;              # prints: 15
 Currently, there are only two real predefined variables: `ARGV` and `ENV`.
 
 ```ruby
-foreach ARGV { |arg|
-   say arg;
+ARGV.each { |arg|
+   say arg
 }
 
-say ENV{:HOME};
+say ENV{:HOME}
 ```
 
 This variables are defined only if they are used anywhere inside the program.
