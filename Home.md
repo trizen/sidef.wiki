@@ -310,7 +310,7 @@ var ref = \hash;         # referencing
 var original = *ref;     # dereferencing
 ```
 
-### Core objects
+### Built-in types
 
 This objects deal with the data types in Sidef and implements the useful methods visible to the user.
 
@@ -325,6 +325,8 @@ MultiArray MultiArr
 Hash
 Str String
 Num Number
+RangeStr RangeString
+RangeNum RangeNumber
 Complex
 Math
 Pipe
@@ -332,11 +334,12 @@ Ref
 Socket
 Bool
 Sys
-Sig SIG
+Sig
 Regex Regexp
 Time
 Perl
 Sidef
+Object
 Parser
 Block
 Backtick
