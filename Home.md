@@ -109,7 +109,7 @@ Before taking a closer look at the syntax of the language, let's take a brief lo
 ```ruby
 require 'MediaWiki::API';
  
-var api = %s'MediaWiki::API'.new(
+var api = %s<MediaWiki::API>.new(
     Hash(api_url => 'http://rosettacode.org/mw/api.php')
 );
  
@@ -2130,8 +2130,8 @@ say spec.rel2abs(spec.curdir);
 There is a special syntax for literal Perl modules, which creates a special module-caller object, without `require`-ing the module in the first place.
 
 ```ruby
-%s'LWP::UserAgent';         # object-oriented module
-%S'File::Spec::Functions';  # function oriented module
+%s<LWP::UserAgent>;         # object-oriented module
+%S<File::Spec::Functions>;  # function oriented module
 ```
 
 This allows us to ignore the return value of `require` and declare the module-caller afterwards.
@@ -2139,7 +2139,7 @@ This allows us to ignore the return value of `require` and declare the module-ca
 ```ruby
 require 'ntheory'
 
-var nt = %S'ntheory'
+var nt = %S<ntheory>
 
 if (nt.is_prime(43)) {
     say "43 is prime!";
@@ -2155,12 +2155,12 @@ Due to the fact that we can interact with Perl modules, we can also create graph
 ```ruby
 require('Gtk2') -> init;
 
-var gtk2   = %s'Gtk2';
-var window = %s'Gtk2::Window'.new;
-var label  = %s'Gtk2::Label'.new('Goodbye, World!');
+var gtk2   = %s<Gtk2>;
+var window = %s<Gtk2::Window>.new;
+var label  = %s<Gtk2::Label>.new('Goodbye, World!');
 
 window.set_title('Goodbye, World!');
-window.signal_connect(destroy => func(_) { gtk2.main_quit });
+window.signal_connect(destroy => { gtk2.main_quit });
 
 window.add(label);
 window.show_all;
