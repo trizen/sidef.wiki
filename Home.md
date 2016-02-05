@@ -814,7 +814,7 @@ f("Sidef", 100);
 
 ### Automatically cached functions
 
-By specifying the `is cache` trait to a function or a method, Sidef will automatically cache it for you.
+By specifying the `cached` trait to a function or a method, Sidef will automatically cache it for you.
 
 ```ruby
 func fib(n) is cached {
