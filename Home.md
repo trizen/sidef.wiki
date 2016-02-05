@@ -110,14 +110,14 @@ Before taking a closer look at the syntax of the language, let's take a brief lo
 require 'MediaWiki::API';
  
 var api = %s'MediaWiki::API'.new(
-    Hash.new(api_url => 'http://rosettacode.org/mw/api.php')
+    Hash(api_url => 'http://rosettacode.org/mw/api.php')
 );
  
 var languages = [];
 var gcmcontinue;
 loop {
     var apih = api.api(
-        Hash.new(
+        Hash(
             action      => 'query',
             generator   => 'categorymembers',
             gcmtitle    => 'Category:Programming Languages',
