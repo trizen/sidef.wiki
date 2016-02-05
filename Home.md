@@ -205,7 +205,7 @@ say 5.of { lcg2.rand };
 [41, 18467, 6334, 26500, 19169]
 ```
 
-Yet another example, implementing a native algorithm that finds the longest common substring from two given strings, which illustrates the declaration of functions with typed parameters and the `gather/take` construct.
+Yet another example, implementing a native algorithm that finds the longest common substring from two given strings, illustrating the declaration of functions with typed parameters, the `gather/take` construct and the set-intersection operation (`&`).
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
