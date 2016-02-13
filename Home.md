@@ -107,14 +107,14 @@ var x = 1 += 2;    # weird, but correct
 Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program, written in Sidef, might look like. The following program will display all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
 
 ```ruby
-require 'MediaWiki::API';
- 
+require 'MediaWiki::API'
+
 var api = %s<MediaWiki::API>.new(
     Hash(api_url => 'http://rosettacode.org/mw/api.php')
-);
- 
-var languages = [];
-var gcmcontinue;
+)
+
+var languages = []
+var gcmcontinue
 loop {
     var apih = api.api(
         Hash(
@@ -125,41 +125,41 @@ loop {
             prop        => 'categoryinfo',
             gcmcontinue => gcmcontinue,
         )
-    );
- 
-    languages.append(apih{:query}{:pages}.values...);
-    gcmcontinue = apih{:continue}{:gcmcontinue};
-    gcmcontinue || break;
+    )
+
+    languages.append(apih{:query}{:pages}.values...)
+    gcmcontinue = apih{:continue}{:gcmcontinue}
+    gcmcontinue || break
 }
- 
+
 languages.each { |lang|
-    lang{:title} -= /^Category:/;
-    lang{:categoryinfo}{:size} := 0;
+    lang{:title} -= /^Category:/
+    lang{:categoryinfo}{:size} := 0
 }
- 
+
 var sorted_languages = languages.sort_by { |lang|
     -lang{:categoryinfo}{:size}
 }
- 
+
 sorted_languages.each_kv { |i, lang|
-    printf("%3d. %20s - %3d\n", i+1, lang{:title}, lang{:categoryinfo}{:size});
+    printf("%3d. %20s - %3d\n", i+1, lang{:title}, lang{:categoryinfo}{:size})
 }
 ```
 
 **Output:**
 ```
-  1.               Racket - 903
+  1.               Racket - 904
   2.                  Tcl - 897
-  3.               Python - 865
-  4.                    J - 821
-  5.               Perl 6 - 797
-  6.                 Ruby - 783
-  7.                    C - 767
-  8.                   Go - 755
+  3.               Python - 867
+  4.                    J - 829
+  5.               Perl 6 - 800
+  6.                 Ruby - 789
+  7.                    C - 772
+  8.                   Go - 756
   9.                    D - 745
- 10.                 REXX - 725
+ 10.                 Perl - 730
   ⋮
- 23.                Sidef - 555
+ 20.                Sidef - 588
 ```
 
 Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating modules, classes and inheritance.
