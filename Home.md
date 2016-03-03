@@ -2263,3 +2263,26 @@ var data = Perl.eval(perl_code);
 say data{:result};                 #=> 3628800
 say Sys.ref(data{:result});        #=> Sidef::Types::Number::Number
 ```
+
+A practical example would be the creation of Sidef blocks which incorporate arbitrary Perl code. Doing so, the returned object will behave exactly like a native Sidef block:
+
+```ruby
+var perl_code = <<'CODE';
+
+Sidef::Types::Block::Block->new(
+    code => sub {
+        my ($n) = @_;
+        ($n <= 1) ? $n
+                  : (CORE::__SUB__->($n-1) + CORE::__SUB__->($n-2));
+    },
+    type => 'func',
+    name => 'fib',
+    table => {'n' => 0},
+    vars => [{name => 'n'}],
+);
+
+CODE
+
+var block = Perl.eval(perl_code)
+say block(28)
+```
