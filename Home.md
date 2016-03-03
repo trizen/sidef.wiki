@@ -389,9 +389,9 @@ There are two method separators in Sidef: `.` and `->`.
 
 `->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
 
-There is also support for run-time defined methods, so one can write methods as expressions which evaluate to a string:
+There is also support for run-time defined methods, which can be any expression that evaluates to a string:
 ```ruby
-say ( 50.(["+", "-"].rand)(30) );   # prints 20 or 80
+say ( 50.(["+", "-"].rand)(30) )    # prints 20 or 80
 ```
 
 If a method is not found for a given object, Sidef will throw a run-time error.
@@ -401,9 +401,9 @@ If a method is not found for a given object, Sidef will throw a run-time error.
 Variables are commonly declared using the `var` keyword:
 
 ```ruby
-var num = 42;
-var str = "42";
-var bool = true;
+var num = 42
+var str = "42"
+var bool = true
 ```
 
 ### Variable types
@@ -416,8 +416,8 @@ In Sidef exists four types of variables: **static variables**, **lexical variabl
 This type of variables are static, block-scoped and initialized only once.
 
 ```ruby
-static x = 42;  # sets the static x to 42
-say x;          # prints the static value of x
+static x = 42   # sets the static x to 42
+say x           # prints the static value of x
 ```
 
 #### LEXICAL VARIABLES
@@ -425,8 +425,8 @@ say x;          # prints the static value of x
 This kind of variables are block scoped and dynamical. This is the usual way of declaring variables in Sidef.
 
 ```ruby
-var x = 42;   # sets the lexical x to 42
-say x;        # prints the lexical value of x
+var x = 42    # sets the lexical x to 42
+say x         # prints the lexical value of x
 ```
 
 #### GLOBAL VARIABLES
@@ -434,21 +434,21 @@ say x;        # prints the lexical value of x
 Global variables are declared at the top-level of the current namespace. They can be accessed from everywhere, anytime. However, try to avoid using them, unless you really don't have any better alternative.
 
 ```ruby
-global x = 42;    # sets global x to 42
-say x;            # prints the global value of x
+global x = 42     # sets global x to 42
+say x             # prints the global value of x
 ```
 
 #### LOCAL VARIABLES
 
-Local variables are almost like lexical variables, but are not so dynamical. They are usually used to localize global variables to a limited context.
+Local variables are used to localize array/hash lvalues or global variables to a limited scope.
 
 ```ruby
-global x = 42;   # sets the global x to 42
+global x = 42    # sets the global x to 42
 do {
-   local x = 100;    # localizes x inside this block to 100
-   say x;            # prints the local value of x
+   local x = 100     # localizes x inside this block to 100
+   say x             # prints the local value of x
 }
-say x;           # prints the global value of x (42)
+say x            # prints the global value of x (42)
 ```
 
 ### Variable scoping
