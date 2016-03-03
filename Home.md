@@ -798,18 +798,37 @@ var f = func (name) {
 f('Sidef')
 ```
 
-Function redeclaration:
+Function re-declaration:
 
 ```ruby
 func f(name) {
-   say "Hello, #{name}";
+   say "Hello, #{name}"
 }
-f("Sidef");
+f("Sidef")
 
 f = func (name, age) {
-   say "Hello, #{name}! You claim to be #{age} years old.";
+   say "Hello, #{name}! You claim to be #{age} years old."
 }
-f("Sidef", 100);
+f("Sidef", 100)
+```
+
+### Closures
+
+In Sidef, all functions are first-class objects which can be passed around like any other object. Additionally, all functions (including methods) are lexical closures.
+
+```ruby
+func curry(f, *args1) {
+    func (*args2) {
+        f(args1..., args2...)
+    }
+}
+
+func add(a, b) {
+    a + b
+}
+
+var adder = curry(add, 1)
+say adder(3)                   #=>4
 ```
 
 ### Automatically cached functions
@@ -1057,53 +1076,61 @@ Infinite looping with the `loop` keyword:
 
 ```ruby
 loop {
-  say "Sidef is looping!";
+  say "Sidef is looping!"
 }
 ```
 
 `while` loop:
 
 ```ruby
-var x = 123456789;
+var x = 123456789
 while (x > 0) {
-   var (div, mod) = x.divmod(10);
-   say mod;
-   x = div;
+   var (div, mod) = x.divmod(10)
+   say mod
+   x = div
 }
 ```
 
 `do-while` loop:
 
 ```ruby
-var n = 1;
+var n = 1
 do {
-   say n;
-} while (++n <= 10);
+   say n
+} while (++n <= 10)
 ```
 
 `for` loop:
 
 ```ruby
 for (var i = 0; i <= 10; i++) {
-   say i;
+   say i
 }
 ```
 
-`for`each loop:
+`for-in` loop:
 
 ```ruby
-var arr = 1..5;
+for item in (1..5) {
+    say item
+}
+```
+
+`for`each loop (*deprecated*):
+
+```ruby
+var arr = 1..5
 for (arr) { |item|
-    say item;
+    say item
 }
 ```
 
 Array `each` method:
 
 ```ruby
-var arr = 1..5;
+var arr = 1..5
 arr.each { |i|
-    say i**2;
+    say i**2
 }
 ```
 
@@ -1111,8 +1138,8 @@ Repetition block:
 
 ```ruby
 { |n|
-  say "Hello there! (#{n})";
-} * 10;
+  say "Hello there! (#{n})"
+} * 10
 ```
 
 or:
@@ -1437,9 +1464,9 @@ The difference between postfix `...` and prefix `@` consists in the fact that `@
 var arr = ["a", "b"]
 
 @arr = ("c", "d")           # replaces the entire array
-say arr;                    # prints: ["c", "d"]
+say arr                     # prints: ["c", "d"]
 
-arr... = ("baz", "bax");    # error: "Can't modify non-lvalue"
+arr... = ("baz", "bax")     # error: "Can't modify non-lvalue"
 ```
 
 ### Slices
@@ -1463,7 +1490,7 @@ Using slices, it's also possible to change multiple values inside an array:
 ```ruby
 var arr = ["foo", "bar", "baz"]
 arr[0, 1] = ("a", "b")          # changes the first two values
-say arr;                        # prints: ["a", "b", "baz"]
+say arr                         # prints: ["a", "b", "baz"]
 ```
 
 Alternatively, using indices stored inside an array:
@@ -1471,7 +1498,7 @@ Alternatively, using indices stored inside an array:
 var arr = ["foo", "bar", "baz"]
 var indices = [0, 1]
 arr[@indices] = ("a", "b")      # changes the first two values
-say arr;                        # prints: ["a", "b", "baz"]
+say arr                         # prints: ["a", "b", "baz"]
 ```
 
 ### Multi-arrays
@@ -1479,7 +1506,7 @@ say arr;                        # prints: ["a", "b", "baz"]
 A multi-array is an object which incorporates one or more arrays of the same length.
 
 ```ruby
-var multi_arr = [1,3]:[2,4];
+var multi_arr = [1,3]:[2,4]
 ```
 
 Now, the `multi_arr` contains two arrays. We can iterate over each pair, using the `each` method:
@@ -1508,29 +1535,28 @@ MultiArr.new([1, 2, 3],
 or
 
 ```ruby
-[1,2,3].pair_with([4,5,6],[7,8,9]);
+[1,2,3].pair_with([4,5,6],[7,8,9])
 ```
 
 ## Ranges
 
 A range is a definition of some consecutive values, either in increasing or decreasing order. The main advantage of a range over an array is that a range can be infinite, while an array can't, and this is because ranges are lazy.
 
-A range can be created with one of the following operators: `...`, `^..`, `..^`;
+A range can be created with one of the following operators: `^..` or `..^`;
 
 Mnemonics:
 * `..^`  begin from down and go up
 * `^..`  begin from up and go down
-* `...`  almost like `..`, but wider
 
 ```ruby
 # Count from 1 to n
 var n = 10;
-Inf.times { |i|
+for i in (1 ..^ Inf) {
    i <= n ? say i : break;
 }
 
 # Count from n to 1
-n ^.. 1 -> each { |i|
+for i in (n ^.. 1) {
    say i;
 }
 ```
@@ -1542,20 +1568,20 @@ Hashes are used to quickly locate a data record (e.g., a dictionary definition) 
 ```ruby
 var hash = Hash(
     'name' => "foo",
-    'age'  => -1,
-);
+    'age'  => 42,
+)
 ```
 
-Working with hashes is almost the same as working with arrays, but instead of specifying a position index inside square brackets, a string is required instead inside curly brackets.
+Working with hashes is almost the same as working with arrays, but instead of specifying a position index in square brackets, we now lookup with a string specified in curly brackets.
 
 ```ruby
-say hash{:name};   # fetches the value for 'name'
+say hash{:name}    # fetches the value for 'name'
 ```
 
 Changing a hash value:
 
 ```ruby
-hash{:age} = 99;
+hash{"age"} = 99
 ```
 
 ### Multiple values
@@ -1631,9 +1657,9 @@ For traversing the list, we can use:
 
 ```ruby
 loop {
-    say tree.first;
-    tree.second.is_a(Pair) || break;
-    tree = tree.second;
+    say tree.first
+    tree.second.is_a(Pair) || break
+    tree = tree.second
 }
 ```
 
@@ -1644,20 +1670,20 @@ var array_of_pairs = [
     "red":   9,
     "blue":  4,
     "green": 0,
-];
+]
 ```
 
 Now, each element of the array is a `Pair` and can be accessed by using the `first` and `second` methods:
 
 ```ruby
 array_of_pairs.each { |pair|
-    say "#{pair.first} == #{pair.second}";
+    say "#{pair.first} == #{pair.second}"
 }
 ```
 
 ## Structs
 
-A structure is very similar with a class without methods.
+A structure is very similar with a class without methods and can be used as a stricter alternative to hashes.
 
 ```ruby
 struct Person {
@@ -1685,16 +1711,16 @@ A `File` is a built-in type in Sidef, in the same way as a `String` or an `Array
 Declaring a `File` object:
 
 ```ruby
-var file1 = File.new('/tmp/abc.txt');
-var file2 = %f(/tmp/abc.txt);           # same thing
+var file1 = File.new('/tmp/abc.txt')
+var file2 = %f(/tmp/abc.txt)            # same thing
 ```
 
 Being an object, it can have some interesting methods, and it does. The following code will simply edit a file in place:
 
 ```ruby
 File.new('/tmp/abc.txt').edit { |line|
-    line.gsub(/this/, 'that');              # replaces 'this' with 'that' anywhere inside the file
-};
+    line.gsub(/this/, 'that')               # replaces 'this' with 'that' anywhere inside the file
+}
 ```
 
 ### File info
@@ -1750,14 +1776,14 @@ A `File` object has a main `open` method which is directly bound to Perl's `open
 
 ```ruby
 file.open('<:utf8', \var fh, \var err)
-     || "Can't open file #{file}: #{err}\n".die;
+     || die "Can't open file #{file}: #{err}\n"
 ```
 
 A simpler interface is provided by the `open_*` methods:
 
 ```ruby
-var fh   = file.open_r;             # open the file for reading
-var bool = file.open_r(\var fh);    # same thing, but returns a Boolean value
+var fh   = file.open_r              # open the file for reading
+var bool = file.open_r(\var fh)     # same thing, but returns a Boolean value
 ```
 
 ### File handles
@@ -1765,14 +1791,14 @@ var bool = file.open_r(\var fh);    # same thing, but returns a Boolean value
 To read the content of a file inside a string, we can use the `.slurp` method on a `FileHandle` object:
 
 ```ruby
-var content = fh.slurp;             # reads the content of the file and returns the result
+var content = fh.slurp             # reads the content of the file and returns the result
 ```
 
 To read one line at a time, we can use the `FileHandle.each {}` method:
 
 ```ruby
 fh.each { |line|
-     say "[#{$.}] #{line.chomp}";
+     say "[#{$.}] #{line.chomp}"
 }
 ```
 
@@ -1807,7 +1833,7 @@ for (var i = 0; i <= 10; i++) {
 Also, we have the ternary operator and the _case and switch statements_:
 
 ```ruby
-bool ? (true) : (false);
+bool ? (true) : (false)
 ```
 
 Given/when is used to compare two values using the rules of the smartmatch operator (`~~`):
@@ -1824,14 +1850,14 @@ Additionally, to test expressions for trueness, Sidef has the `case` statement:
 
 ```ruby
 given (-1) {
-  case (_ == 0) {
-       say "Null value!";
+  case (.is_zero) {
+       say "Null value!"
   }
-  case (_ < 0) {
-       say "Negative value!";
+  case (.is_neg) {
+       say "Negative value!"
   }
   default {
-       say "Positive value!";
+       say "Positive value!"
   }
 }
 ```
@@ -1841,13 +1867,13 @@ given (-1) {
 ```ruby
 given (42) { |value|
   case (value < 0) {
-       say "Negative value!";
+       say "Negative value!"
   }
   when (0) {
-       say "Null value!";
+       say "Null value!"
   }
   case (value > 1) {
-       say "Positive value!";
+       say "Positive value!"
   }
 }
 ```
@@ -1857,11 +1883,11 @@ When a value is found, the construct breaks automatically, but we have the `cont
 ```ruby
 given (1) {
    when (1) {
-      say "true once";
-      continue;       # will fall through
+      say "true once"
+      continue        # will fall through
    }
    when (1) {
-      say "true twice";
+      say "true twice"
    }
 }
 ```
@@ -1871,38 +1897,38 @@ given (1) {
 Sidef borrows the regular expressions from Perl. Any regular expression is analyzed and compiled by Perl's regexp engine, so we have all the good stuff we are already familiar with.
 
 ```ruby
-var regex = /^my+[regex]?\z/ixmsu;
+var regex = /^my+[regex]?\z/ixmsu
 ```
 
 Matching against regular expressions:
 
 ```ruby
-var string = 'something';
+var string = 'something'
 
 if (string =~ regex) {
-   say "Matches!";
+   say "Matches!"
 }
 ```
 
 Storing and using the captured matches:
 
 ```ruby
-var string = "Sidef <3 Perl";
-var match = string.match(/(\w+)\h+<3\h+(\w+)/);
+var string = "Sidef <3 Perl"
+var match = string.match(/(\w+)\h+<3\h+(\w+)/)
 
 if (match) {
-   var captures = match.captures;
-   say captures[0];                # prints: Sidef
-   say captures[1];                # prints: Perl
+   var captures = match.captures
+   say captures[0]                 # prints: Sidef
+   say captures[1]                 # prints: Perl
 }
 ```
 
 The returned match object, it's a special object which accepts array indexing of values.
 
 ```ruby
-var m = "hello world".match(/^(\w+) (\w+)/);
-say m[0];                                  # prints: hello
-say m[1];                                  # prints: world
+var m = "hello world".match(/^(\w+) (\w+)/)
+say m[0]                                   # prints: hello
+say m[1]                                   # prints: world
 ```
 
 ### Global matching
@@ -1910,18 +1936,18 @@ say m[1];                                  # prints: world
 A regex can match multiple times inside a given string, therefore Sidef provides support for global matching.
 
 ```ruby
-var str = "a cat, a dog and a fox";
+var str = "a cat, a dog and a fox"
 while (var m = str.match(/\ba\h+(\w+)/g)) {
-    say m[0];
+    say m[0]
 }
 ```
 
 Alternatively, there is the `String.gmatch()` method:
 
 ```ruby
-var string = 'Sidef <3 regular expressions';
+var string = 'Sidef <3 regular expressions'
 while (var m = string.gmatch(/(\S+)/)) {
-    say m[0];
+    say m[0]
 }
 ```
 
@@ -1968,29 +1994,29 @@ module Test {
 
 ## Classes
 
-A class is just a distinct group of functions which we now call them _methods_, and a bunch of _instance-variables_.
+A class is just a distinct group of functions, which we now call them _methods_, and a bunch of _instance-variables_. When a class is _called_, an instance-object of that class is returned, which encapsulates the given data provided at class initialization. Each _call_ to a class, returns a different instance-object.
 
 ```ruby
 class Person (name, age, address) {
     method position {
-        # GPS.locate(self.address);
+        # GPS.locate(self.address)
     }
 
     method increment_age(amount=1) {
-         self.age += amount;
+         self.age += amount
     }
 }
 
-var obj = Person.new(name: "Foo", age: 50, address: "St. Bar");
-say obj.age;               # prints: 50
-say obj.name;              # prints: "Foo"
-say obj.address;           # prints: "St. Bar"
+var obj = Person(name: "Foo", age: 50, address: "St. Bar")
+say obj.age                # prints: 50
+say obj.name               # prints: "Foo"
+say obj.address            # prints: "St. Bar"
 
-obj.name = "Baz";          # changes name to "Baz"
-say obj.name;              # prints: "Baz"
+obj.name = "Baz"           # changes name to "Baz"
+say obj.name               # prints: "Baz"
 
-obj.increment_age;         # increments age by 1
-say obj.age;               # prints: 51
+obj.increment_age          # increments age by 1
+say obj.age                # prints: 51
 ```
 
 Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't have to worry about creating separated `get_*` and `set_*` methods.
@@ -2017,38 +2043,83 @@ class Dog << Mammal {
 }
 ```
 
-Another interesting feature is the definition of methods at run-time:
+### Structural inheritance
+
+An experimental feature, introduced in version 2.21, allows the inheritance of class parameters from predefined structures, with optional strict validation and type checking:
 
 ```ruby
-class Formatter(text) {
-    static colors = Hash(
-           black   => "000",
-           red     => "f00",
-           green   => "0f0",
-           yellow  => "ff0",
-           blue    => "00f",
-           white   => "fff",
-    );
+struct Person {
+    String name,
+    Number age { .is_pos },
+}
 
-    colors.each { |name, code|
-        Formatter.def_method("in_#{name}", func(self) {
-            %Q(<span style="color: ##{code}">#{self.text}</span>)
-        })
+class Example << Person {
+    method greet {
+        say "#{self.name} says 'Hello!'"
     }
 }
 
-var a = Formatter("RO");
-var b = Formatter("MÂN");
-var c = Formatter("IA");
+var obj = Example("Sidef", 42);
 
-say a.in_blue;
-say b.in_yellow;
-say c.in_red;
+obj.greet           # calls the greet method
+obj.age = 3         # changes the age value
+
+say "#{obj.name} is #{obj.age} years old."
+```
+
+Outputs:
+```
+Sidef says 'Hello!'
+Sidef is 3 years old.
+```
+
+### Metaprogramming 
+
+An interesting feature is the definition of methods at run-time:
+
+```ruby
+var colors = Hash(
+               'black'   => "000",
+               'red'     => "f00",
+               'green'   => "0f0",
+               'yellow'  => "ff0",
+               'blue'    => "00f",
+               'magenta' => "f0f",
+               'cyan'    => "0ff",
+               'white'   => "fff",
+             )
+
+colors.each { |color, code|
+    String.def_method("in_#{color}", func (self) {
+        '<span style="color: #' + code + '">' + self + '</span>'
+    })
+}
+
+say "blue".in_blue
+say "red".in_red
+say "white".in_white
+```
+
+Output:
+```
+<span style="color: #00f">blue</span>
+<span style="color: #f00">red</span>
+<span style="color: #fff">white</span>
 ```
 
 Methods can have variable-like names (`a`, `hello`, etc...), or operator-like names (`+`, `**`, etc...).
 
-The special method `AUTOLOAD` is called when a given method is missing.
+```ruby
+class Number {
+    method ⊕(arg) {
+        self + arg
+    }
+}
+
+say (21 ⊕ 42)
+```
+
+The special method *AUTOLOAD* is called when a given method is missing.
 
 ```ruby
 class Example {
@@ -2066,12 +2137,12 @@ class Example {
     }
 }
 
-var example = Example.new;
+var example = Example()
 
-example.foo;          # prints “this is foo”
-example.bar;          # prints “this is bar”
-example.grill;        # prints “tried to handle unknown method grill”
-example.ding("dong"); # prints “tried to handle unknown method ding”
+example.foo           # prints “this is foo”
+example.bar           # prints “this is bar”
+example.grill         # prints “tried to handle unknown method grill”
+example.ding("dong")  # prints “tried to handle unknown method ding”
                       # prints “it had arguments: dong”
 ```
 
