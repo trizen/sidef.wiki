@@ -107,7 +107,7 @@ var x = 1 += 2;    # weird, but correct
 Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program, written in Sidef, might look like. The following program will display all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
 
 ```ruby
-require 'MediaWiki::API'
+require('MediaWiki::API')
 
 var api = %s<MediaWiki::API>.new(
     Hash(api_url => 'http://rosettacode.org/mw/api.php')
@@ -2208,7 +2208,7 @@ There is a special syntax for literal Perl modules, which creates a special modu
 This allows us to ignore the return value of `require` and declare the module-caller afterwards.
 
 ```ruby
-require 'ntheory'
+require('ntheory')
 
 var nt = %S<ntheory>
 
