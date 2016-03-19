@@ -1446,6 +1446,24 @@ The metaoperator `~Z` or `~Zop` zips two arrays and returns a new one.
 
 Internally, the `zip_operator` method is called.
 
+### Matrix iteration
+
+The extended `for-in` loop, introduced in Sidef 2.23, has built-in support for matrix iteration, which makes it useful to combine it with the cross or zip array hyper-operators.
+
+```ruby
+for a,b in ([1,2] ~X [3,4]) {
+    say "#{a} #{b}"
+}
+```
+
+Output:
+```text
+1 3
+1 4
+2 3
+2 4
+```
+
 ### Lists
 
 An array can be converted into a list using the following notations:
@@ -1974,19 +1992,19 @@ A module in Sidef is an independent piece of code with its own namespace and var
 ```ruby
 module Fibonacci {
     func nth(n) {
-        n > 1 ? (nth(n-2) + nth(n-1)) : n;
+        n > 1 ? nth(n-2)+nth(n-1) : n
     }
 }
 
-say Fibonacci::nth(12);   # prints: 144
+say Fibonacci::nth(12)    # prints: 144
 ```
 
 A module is independent in the way that you can't access variables from other namespaces:
 
 ```ruby
-var x = 42;
+var x = 42
 module Test {
-   say x;       # parse-time error: can't find variable 'x'
+   say x        # parse-time error: can't find variable 'x'
 }
 ```
 
@@ -2041,34 +2059,28 @@ class Dog << Mammal {
 }
 ```
 
-### Structural inheritance
+### Class fields inheritance
 
-An experimental feature, introduced in version 2.21, allows the inheritance of class parameters from predefined structures, with optional strict validation and type checking:
+An experimental feature, introduced in version 2.24, allows the inheritance of class variables and class attributes from predefined other classes:
 
 ```ruby
-struct Person {
-    String name,
-    Number age { .is_pos },
+class Foo(x = "a") {
+
 }
 
-class Example << Person {
-    method greet {
-        say "#{self.name} says 'Hello!'"
-    }
+class Bar(y = 1) < Foo {
+
 }
 
-var obj = Example("Sidef", 42);
+class Baz(z) < Bar {
 
-obj.greet           # calls the greet method
-obj.age = 3         # changes the age value
+}
 
-say "#{obj.name} is #{obj.age} years old."
-```
+var obj = Baz(y: 42, z: 'b')
 
-Outputs:
-```
-Sidef says 'Hello!'
-Sidef is 3 years old.
+say obj.x       # => 'a'
+say obj.y       # => 42
+say obj.z       # => 'b'
 ```
 
 ### Metaprogramming 
