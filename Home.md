@@ -2097,7 +2097,7 @@ Camera clicked in Panorama Mode
 
 ### Class fields inheritance
 
-An experimental feature, introduced in version 2.24, allows the inheritance of class variables and class attributes from predefined other classes:
+An experimental feature, introduced in version 2.24, allows the inheritance of class variables and class attributes from inherited classes:
 
 ```ruby
 class Foo(x = "a") {
