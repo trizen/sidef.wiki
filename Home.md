@@ -2059,6 +2059,42 @@ class Dog << Mammal {
 }
 ```
 
+A more detailed example:
+```ruby
+class Phone {
+    method TurnOn {
+        say "Turned ON"
+    }
+}
+
+class Samsumg(String model) < Phone {
+    method GetWIFIConnection() {
+        say "WIFI connected"
+    }
+
+    method CameraClick() {
+        say "Camera clicked"
+    }
+
+    method CameraClick(String CameraMode) {
+        say ("Camera clicked in " + CameraMode + " Mode")
+    }
+}
+
+var s6 = Samsumg(model: "Galaxy S6 Edge")
+
+s6.TurnOn()
+s6.CameraClick()
+s6.CameraClick("Panorama")
+```
+
+Output:
+```text
+Turned ON
+Camera clicked
+Camera clicked in Panorama Mode
+```
+
 ### Class fields inheritance
 
 An experimental feature, introduced in version 2.24, allows the inheritance of class variables and class attributes from predefined other classes:
