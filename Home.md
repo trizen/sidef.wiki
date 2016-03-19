@@ -207,16 +207,16 @@ Yet another example, implementing an algorithm that finds the longest common sub
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
-    word.len.range.each { |start|
-      1.to(word.len - start).each { |howmany|
-        take word.substr(start, howmany)
+    for start in (^word.len) {
+      for howmany in (1 ..^ word.len-start) {
+        take(word.substr(start, howmany))
       }
     }
   }
 }
 
 func findLongestCommon(String first, String second) -> String {
-    (createSubstrings(first) & createSubstrings(second)) -> max_by { .len }
+    createSubstrings(first) & createSubstrings(second) -> max_by { .len }
 }
 
 say findLongestCommon("thisisatest", "testing123testing")    #=> "test"
