@@ -98,7 +98,7 @@ var x = 1 + 2;     # incorrect -- it means: (var n = 1) + 2
 var x = 1+2;       # correct
 var x = (1 + 2);   # correct
 var x = 1.add(2);  # correct
-var x = add(1,2);  # correct
+var x = add(1,2);  # correctish
 var x = 1 += 2;    # weird, but correct
 ```
 
