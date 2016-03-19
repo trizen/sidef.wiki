@@ -207,10 +207,8 @@ Yet another example, implementing an algorithm that finds the longest common sub
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
-    for start in (^word.len) {
-      for howmany in (word.len-start ^.. 1) {
-        take(word.substr(start, howmany))
-      }
+    for start,howmany in (0 .. word.len -> combinations(2)) {
+        take(word.substr(start, howmany-start))
     }
   }
 }
