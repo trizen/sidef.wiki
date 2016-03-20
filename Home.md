@@ -1622,6 +1622,21 @@ for i in (n ^.. 1) {
 }
 ```
 
+Alternatively, ranges can be created with the `RangeNum` data-type:
+
+```ruby
+var evens = RangeNum(0, Inf, 2)      # range of all even numbers
+say evens.lazy.first(10)             # the first 10 even numbers
+```
+
+A negative third argument will create a descending range:
+
+```ruby
+for i in RangeNum(10, 5, -1) {    # count from 10 down to 5
+    say i
+}
+```
+
 ## Hashes
 
 Hashes are used to quickly locate a data record (e.g., a dictionary definition) given its search key.
