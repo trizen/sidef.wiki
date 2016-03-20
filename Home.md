@@ -749,6 +749,39 @@ The default value can be any expression:
 say { | a=1/2, b=(a**2) | a + b }(5)      # prints the result of: 5 + 5**2
 ```
 
+### Lazy evaluation
+
+Lazy evaluation is very common in pure functional programming languages and represents an way to delay the evaluation of an expression until the result is needed.
+
+By default, Sidef is an eagerly evaluated language, but it also supports a form of a lazy evaluation, provided the method `Object.lazy()`:
+
+```ruby
+say (^Inf -> lazy.grep{ .is_prime }.first(10))     # first 10 primes
+```
+
+The `.lazy` method returns a `Lazy` object, which behaves almost like an `Array`, except that it executes the methods in a pipeline fashion and dynamically stops when no more elements are required, without creating any temporary array in memory, like `Array.grep` does.
+
+```ruby
+for line in (DATA.lazy.map{ print ">> "; .uc }) {
+   print line
+}
+
+__DATA__
+a
+b
+c
+```
+
+Output (which proves that `.map{}` is lazy):
+
+```test
+>> A
+>> B
+>> C
+```
+
+This mechanism is generic enough to support any kind of object that implements the `.iter` method. Currently, it includes the following objects: `Array, `FileHandle`, `DirHandle`, `RangeNumber` and `Lazy`.
+
 ## Functions
 
 Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
