@@ -280,6 +280,7 @@ Unary operators are those operators which can take only one argument. In Sidef w
 *               # dereference
 :               # initializes a new hash
 !               # the negation of a Boolean value
+^               # an exclusive range (from 0 to n-1)
 √               # square root of a number
 ```
 
@@ -293,6 +294,7 @@ say -x;            # -42
 say ~x;            # -43
 say !true;         # false
 say √49;           # 7
+say ^10;           # RangeNum(0, 9, 1)
 say x++;           # 42
 say ++x;           # 44
 say --x;           # 43
@@ -792,7 +794,7 @@ var lz = "foo".method('>')        # LazyMethod
 say lz("bar")                     # true
 ```
 
-`Object.method` returns a `LazyMethod` object which can be `call`ed just like a function, producing the result by calling the stored method.
+`Object.method()` returns a `LazyMethod` object which can be `call`ed just like a function, producing the result by calling the stored method.
 
 ## Functions
 
