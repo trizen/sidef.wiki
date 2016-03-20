@@ -783,7 +783,7 @@ Output (which shows that `.map{}` is really lazy):
 >> C
 ```
 
-This mechanism is generic enough to support any kind of object that implements the `.iter()` method. Currently, it includes the following built-in objects: `Array`, `FileHandle`, `DirHandle`, `RangeNumber` and `Lazy`.
+This mechanism is generic enough to support any kind of object that implements the `.iter()` method. Currently, it includes the following built-in types: `Array`, `FileHandle`, `DirHandle`, `RangeNumber` and `Lazy`.
 
 ### Lazy methods
 
