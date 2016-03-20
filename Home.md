@@ -1095,7 +1095,7 @@ func foo() -> (Number, String) {
 var (a, b) = foo()
 ```
 
-### Alternative function declaration
+### Alternative function declaration (deprecated)
 
 A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, depending on the context where it is used.
 
