@@ -762,7 +762,7 @@ say (^Inf -> lazy.grep{ .is_prime }.first(10))     # first 10 primes
 The `.lazy` method returns a `Lazy` object, which behaves almost like an `Array`, except that it executes the methods in a pipeline fashion and dynamically stops when no more elements are required, without creating any temporary array in memory, like `Array.grep` does.
 
 ```ruby
-for line in (DATA.lazy.map{ print ">> "; .uc }) {
+for line in (DATA.lazy.grep{ _ < 'd' }.map{ print ">> "; .uc }) {
    print line
 }
 
@@ -770,9 +770,10 @@ __DATA__
 a
 b
 c
+d
 ```
 
-Output (which proves that `.map{}` is lazy):
+Output (which shows that `.map{}` is really lazy):
 
 ```test
 >> A
@@ -780,7 +781,18 @@ Output (which proves that `.map{}` is lazy):
 >> C
 ```
 
-This mechanism is generic enough to support any kind of object that implements the `.iter` method. Currently, it includes the following objects: `Array, `FileHandle`, `DirHandle`, `RangeNumber` and `Lazy`.
+This mechanism is generic enough to support any kind of object that implements the `.iter` method. Currently, it includes the following objects: `Array`, `FileHandle`, `DirHandle`, `RangeNumber` and `Lazy`.
+
+### Lazy methods
+
+Lazy methods provide an interesting concept of partially applying a method on a given object, delaying the evaluation until the result is needed.
+
+```ruby
+var lz = "foo".method('>')        # LazyMethod
+say lz("bar")                     # true
+```
+
+`Object.method` returns a `LazyMethod` object which can be `call`ed just like a function, producing the result by calling the stored method.
 
 ## Functions
 
