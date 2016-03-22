@@ -986,6 +986,63 @@ say concat("mini");    # prints: "minibar"
 say concat(1, 2);      # this is still a run-time error
 ```
 
+### Subsets
+
+A subset is a definition which specifies the upper limit of inheritance, with optional argument validation.
+
+```ruby
+subset Integer     < Number  { |n| n.is_int }
+subset Natural     < Integer { |n| n.is_pos }
+subset EvenNatural < Natural { |n| n.is_even }
+
+func foo(n < EvenNatural) {
+    say n
+}
+
+foo(42)         # ok
+foo(43)         # failed assertion at run-time
+```
+
+In some sense, a subset is the opposite of a type. For example, let's consider the following class hierarchy:
+
+```ruby
+class HelloGreeting(name) {
+    method greet { say "Hello, #{self.name}!" }
+}
+
+class HiGreeting < HelloGreeting {
+    method greet { say "Hi, #{self.name}!" }
+}
+
+class HeyGreeting < HiGreeting {
+    method greet { say "Hey, #{self.name}!" }
+}
+```
+
+If we declare a function that accepts a subset of `HiGreeting`, it can also accept `HelloGreeting`, but it cannot accept `HeyGreeting`:
+
+```ruby
+func greet(x < HiGreeting) {        # `HiGreeting` is the upper limit
+    x.greet
+}
+
+greet(HiGreeting("Foo"))        # ok
+greet(HelloGreeting("Bar"))     # ok
+greet(HeyGreeting("Baz"))       # fail: `HeyGreeting` is too evolved
+```
+
+On the other hand, if we use `HiGreeting` as a type assertion, it will accept `HeyGreeting`, but not `HelloGreeting`.
+
+```ruby
+func greet(HiGreeting > x) {        # `HiGreeting` is the lower limit
+    x.greet
+}
+
+greet(HiGreeting("Foo"))        # ok
+greet(HeyGreeting("Baz"))       # ok
+greet(HelloGreeting("Bar"))     # fail: `HelloGreeting` is too primitive
+```
+
 ### Multiple dispatch
 
 Starting with version 2.12, Sidef includes multiple dispatch for functions and methods, based on the number of arguments and their types.
