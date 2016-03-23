@@ -753,15 +753,15 @@ say { | a=1/2, b=(a**2) | a + b }(5)      # prints the result of: 5 + 5**2
 
 ### Lazy evaluation
 
-Lazy evaluation is very common in pure functional programming languages and represents an way to delay the evaluation of an expression until the result is needed.
+Lazy evaluation is a very common feature in functional programming languages and provides an way to delay the evaluation of an expression until the result is actually needed.
 
-By default, Sidef is an eagerly evaluated language, but it also supports a form of a lazy evaluation, provided the method `Object.lazy()`:
+By default, Sidef is an eagerly evaluated language, but it still supports a form of lazy evaluation, which is provided by the method `Object.lazy()`:
 
 ```ruby
 say (^Inf -> lazy.grep{ .is_prime }.first(10))     # first 10 primes
 ```
 
-The `.lazy` method returns a `Lazy` object, which behaves almost like an `Array`, except that it executes the methods in a pipeline fashion and dynamically stops when no more elements are required, without creating any temporary array in memory, like `Array.grep` does.
+The `.lazy` method returns a `Lazy` object, which behaves almost like an `Array`, except that it executes the methods in a pipeline fashion and dynamically stops when no more elements are required, without creating any temporary arrays in memory:
 
 ```ruby
 for line in (DATA.lazy.grep{ _ < 'd' }.map{ print ">> "; .uc }) {
@@ -794,7 +794,7 @@ var lz = "foo".method('>')        # LazyMethod
 say lz("bar")                     # true
 ```
 
-`Object.method()` returns a `LazyMethod` object which can be `call`ed just like a function, producing the result by calling the stored method.
+`Object.method()` returns a `LazyMethod` object which can be called just like any function, producing the result by calling the method which is stored inside the `LazyMethod` object.
 
 ## Functions
 
@@ -1019,7 +1019,7 @@ class Hey < Hi {
 }
 ```
 
-If we declare a function that accepts a subset of `Hi`, it can also accept `Hello`, but it cannot accept `Hey`:
+If we declare a function that accepts a subset of `Hi`, it will accept `Hello`, but it cannot accept `Hey`:
 
 ```ruby
 func greet(obj < Hi) { obj.greet }       # `Hi` is the upper limit
