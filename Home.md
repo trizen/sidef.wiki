@@ -888,7 +888,7 @@ say fib(100);              # prints: 354224848179261915075
 
 ### Function parameters
 
-The parameters of a function can be defined to have a default value when the function is called with a less number of arguments than required.
+The parameters of a function can be defined to have a default value when the function is called with a lower number of arguments than required.
 
 ```ruby
 func hello (name="Sidef") {
