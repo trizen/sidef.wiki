@@ -79,29 +79,6 @@ If we save the content in a new file called **`hello.sf`**, we can execute the c
 $ sidef hello.sf
 ```
 
-## Syntax
-
-The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences regarding the semantics.
-
-In Sidef, the whitespace is relevant in some places:
-
-```ruby
-1+2 * 3+4;    # means: (1+2) * (3+4)
-```
-
-Sidef doesn't have the concept of _operator precedence_, other than that implied by the whitespace between the operands.
-
-For example:
-
-```ruby
-var x = 1 + 2;     # incorrect -- it means: (var n = 1) + 2
-var x = 1+2;       # correct
-var x = (1 + 2);   # correct
-var x = 1.add(2);  # correct
-var x = add(1,2);  # correctish
-var x = 1 += 2;    # weird, but correct
-```
-
 ### Real-world code
 
 Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program might look like. The following program defines the Bitmap class and generates a PPM file with a color palette:
@@ -211,6 +188,26 @@ func findLongestCommon(String first, String second) -> String {
 }
 
 say findLongestCommon("thisisatest", "testing123testing")    #=> "test"
+```
+
+## Syntax
+
+The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences regarding the semantics.
+
+In Sidef, the whitespace is relevant in some places:
+
+```ruby
+1+2 * 3+4     # means: (1+2) * (3+4)
+```
+
+Sidef does not have the concept of _operator precedence_, other than what is implied by the whitespace between the operands.
+
+For example:
+
+```ruby
+var x = 1 + 2      # incorrect -- it means: (var n = 1) + 2
+var x = 1+2        # correct
+var x = (1 + 2)    # correct
 ```
 
 ### Keywords
