@@ -130,7 +130,7 @@ fh.close
 ```
 
 Output:
-![palette](trizen.go.ro/files/palette.png)
+![palette](http://trizen.go.ro/files/palette.png)
 
 Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating modules, and class inheritance.
 
