@@ -129,7 +129,7 @@ fh.print(b.p6)
 fh.close
 ```
 
-Output:
+It produces the following image:
 
 ![palette](http://trizen.go.ro/files/palette.png)
 
