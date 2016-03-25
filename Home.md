@@ -104,65 +104,58 @@ var x = 1 += 2;    # weird, but correct
 
 ### Real-world code
 
-Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program, written in Sidef, might look like. The following program will display all the programming languages from [Rosetta Code](http://rosettacode.org/), ranked by popularity.
+Before taking a closer look at the syntax of the language, let's take a brief look at how a real-word program might look like. The following program defines the Bitmap class and generates a PPM file with a color palette:
 
 ```ruby
-require('MediaWiki::API')
+subset Int   < Number {|n| n.is_int  }
+subset Uint  < Int    {|n| n >= 0    }
+subset Uint8 < Int    {|n| n ~~ ^256 }
 
-var api = %s<MediaWiki::API>.new(
-    Hash(api_url => 'http://rosettacode.org/mw/api.php')
-)
-
-var languages = []
-var gcmcontinue
-loop {
-    var apih = api.api(
-        Hash(
-            action      => 'query',
-            generator   => 'categorymembers',
-            gcmtitle    => 'Category:Programming Languages',
-            gcmlimit    => 250,
-            prop        => 'categoryinfo',
-            gcmcontinue => gcmcontinue,
-        )
-    )
-
-    languages.append(apih{:query}{:pages}.values...)
-    gcmcontinue = apih{:continue}{:gcmcontinue}
-    gcmcontinue || break
+struct Pixel {
+    R < Uint8,
+    G < Uint8,
+    B < Uint8
 }
 
-languages.each { |lang|
-    lang{:title} -= /^Category:/
-    lang{:categoryinfo}{:size} := 0
+class Bitmap(width < Uint, height < Uint) {
+    has data = []
+
+    method fill(Pixel p) {
+        data = (width*height -> of { Pixel(p.R, p.G, p.B) })
+    }
+
+    method setpixel(i < Uint, j < Uint, Pixel p) {
+
+        subset WidthLimit  < Uint { |n| n ~~ ^width  }
+        subset HeightLimit < Uint { |n| n ~~ ^height }
+
+        func (w < WidthLimit, h < HeightLimit) {
+            data[w*height + h] = p
+        }(i, j)
+    }
+
+    method p6 {
+        "P6\n#{width} #{height}\n255\n" +
+            data.map {|p| [p.R, p.G, p.B].pack('C3') }.join
+    }
 }
 
-var sorted_languages = languages.sort_by { |lang|
-    -lang{:categoryinfo}{:size}
+var b = Bitmap(width: 125, height: 125)
+
+for i,j in (^b.height ~X ^b.width) {
+    b.setpixel(i, j, Pixel(2*i, 2*j, 255 - 2*i))
 }
 
-sorted_languages.each_kv { |i, lang|
-    printf("%3d. %20s - %3d\n", i+1, lang{:title}, lang{:categoryinfo}{:size})
-}
+var file = File("palette.ppm")
+var fh = file.open('>:raw')
+fh.print(b.p6)
+fh.close
 ```
 
-**Output:**
-```
-  1.               Racket - 904
-  2.                  Tcl - 897
-  3.               Python - 867
-  4.                    J - 829
-  5.               Perl 6 - 800
-  6.                 Ruby - 789
-  7.                    C - 772
-  8.                   Go - 756
-  9.                    D - 745
- 10.                 Perl - 730
-  ⋮
- 20.                Sidef - 588
-```
+Output:
+![palette](trizen.go.ro/files/palette.png)
 
-Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating modules, classes and inheritance.
+Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating modules, and class inheritance.
 
 ```ruby
 module LCG {
