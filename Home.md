@@ -129,7 +129,7 @@ fh.print(b.p6)
 fh.close
 ```
 
-It produces the following image:
+The following image is produced:
 
 ![palette](http://trizen.go.ro/files/palette.png)
 
@@ -174,7 +174,7 @@ say 5.of { lcg2.rand }
 [41, 18467, 6334, 26500, 19169]
 ```
 
-Yet another example, implementing an algorithm that finds the longest common substring from two given strings, illustrating the declaration of functions with typed parameters, the `gather/take` construct and the set-intersection operator (`&`).
+A last example, implementing a naive algorithm that finds the longest common substring from two given strings, illustrating the declaration of functions with typed parameters, the `gather/take` construct and the set-intersection operator (`&`).
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
@@ -195,13 +195,13 @@ say findLongestCommon("thisisatest", "testing123testing")    #=> "test"
 
 The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences regarding the semantics.
 
-In Sidef, the whitespace is relevant in some places:
+The whitespace is relevant in some places:
 
 ```ruby
 1+2 * 3+4     # means: (1+2) * (3+4)
 ```
 
-Sidef does not have the concept of _operator precedence_, other than what is implied by the whitespace between the operands.
+Also, Sidef does not have the traditional concept of _operator precedence_, other than what is implied by the whitespace between the operands.
 
 For example:
 
@@ -213,7 +213,7 @@ var x = (1 + 2)    # correct
 
 ### Keywords
 
-Initially, Sidef was designed without any keywords. However, as it turned out, keywords can simplify some things at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
+Initially, the language was designed without any keywords. However, as it turned out, keywords can simplify greatly the writing of code, at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
 
 ```ruby
 var             # declare a semi-dynamic variable, with a stack
@@ -221,6 +221,8 @@ local           # declare a local dynamic variable
 func            # declare a function
 class           # declare a class
 module          # declare a module
+subset          # declare a subset
+struct          # declare a structure
 const           # declare a run-time static constant
 static          # declare a run-time static variable
 define          # declare and assign a compile-time static constant
