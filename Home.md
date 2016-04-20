@@ -138,7 +138,7 @@ Another example is the implementation of the [LCG algorithm](https://en.wikipedi
 ```ruby
 module LCG {
 
-  # Creates a linear congruential generator and remembers the initial seed.
+  # Creates a linear congruential generator with a given seed.
   class Common(seed) {
      has r = seed
   }
