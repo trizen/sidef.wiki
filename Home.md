@@ -2180,30 +2180,30 @@ class Dog << Mammal {
 A more detailed example:
 ```ruby
 class Phone {
-    method TurnOn {
+    method turnOn {
         say "Turned ON"
     }
 }
 
 class Samsumg(String model) < Phone {
-    method GetWIFIConnection() {
+    method getWIFIConnection() {
         say "WIFI connected"
     }
 
-    method CameraClick() {
+    method cameraClick() {
         say "Camera clicked"
     }
 
-    method CameraClick(String CameraMode) {
-        say ("Camera clicked in " + CameraMode + " Mode")
+    method cameraClick(String cameraMode) {
+        say ("Camera clicked in " + cameraMode + " Mode")
     }
 }
 
 var s6 = Samsumg(model: "Galaxy S6 Edge")
 
-s6.TurnOn()
-s6.CameraClick()
-s6.CameraClick("Panorama")
+s6.turnOn()
+s6.cameraClick()
+s6.cameraClick("Panorama")
 ```
 
 Output:
