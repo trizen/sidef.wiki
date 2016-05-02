@@ -85,26 +85,26 @@ Before taking a closer look at the syntax of the language, let's take a brief lo
 
 ```ruby
 subset Int   < Number {|n| n.is_int  }
-subset Uint  < Int    {|n| n >= 0    }
-subset Uint8 < Int    {|n| n ~~ ^256 }
+subset UInt  < Int    {|n| n >= 0    }
+subset UInt8 < Int    {|n| n ~~ ^256 }
 
 struct Pixel {
-    R < Uint8,
-    G < Uint8,
-    B < Uint8
+    R < UInt8,
+    G < UInt8,
+    B < UInt8
 }
 
-class Bitmap(width < Uint, height < Uint) {
+class Bitmap(width < UInt, height < UInt) {
     has data = []
 
     method fill(Pixel p) {
         data = (width*height -> of { Pixel(p.R, p.G, p.B) })
     }
 
-    method setpixel(i < Uint, j < Uint, Pixel p) {
+    method setpixel(i < UInt, j < UInt, Pixel p) {
 
-        subset WidthLimit  < Uint { |n| n ~~ ^width  }
-        subset HeightLimit < Uint { |n| n ~~ ^height }
+        subset WidthLimit  < UInt { |n| n ~~ ^width  }
+        subset HeightLimit < UInt { |n| n ~~ ^height }
 
         func (w < WidthLimit, h < HeightLimit) {
             data[w*height + h] = p
