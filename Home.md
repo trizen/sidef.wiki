@@ -1410,8 +1410,8 @@ EOD
 In Sidef, numbers play an important role and are treated correspondingly. Starting with version 2.20, the numerical system is implemented with [Math::GMPq](https://metacpan.org/pod/Math::GMPq), [Math::GMPz](https://metacpan.org/pod/Math::GMPz), [Math::MPFR](https://metacpan.org/pod/Math::MPFR), and [Math::MPC](https://metacpan.org/pod/Math::MPC), giving us a really good precision in calculations with an astonishing performance.
 
 ```ruby
-say Math::pi;       # prints: 3.1415926535897932384626433832795028842
-say 2**999;         # 535754303593133660474212524530...0214915826312193418602834034688
+say Number.pi;       # prints: 3.1415926535897932384626433832795
+say 2**999;          # 535754303593133660474212524530...0214915826312193418602834034688
 ```
 
 ### Integers:
