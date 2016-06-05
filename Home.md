@@ -829,12 +829,14 @@ say factorial(5);     # prints: 120
 Anonymous functions:
 
 ```ruby
-{ |i|
-    say func (n) {
-        n < 2 ? n
-              : (__FUNC__(n-2) + __FUNC__(n-1))
-    }(i)
-} * 10
+func recmap(repeat, seed, transform, callback) {
+    func (repeat, seed) {
+        callback(seed)
+        repeat > 0 && __FUNC__(repeat-1, transform(seed))
+    }(repeat, seed)
+}
+ 
+recmap(6, "0", func(s) { s + s.tr('01', '10') }, func(s) { say s })
 ```
 
 Storing functions in variables:
