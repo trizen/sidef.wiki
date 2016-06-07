@@ -952,7 +952,7 @@ func f(*args) {
 f(1, 2, 3);
 ```
 
-Alternatively, by using a named variable in the form of `:name`, the arguments are collected inside an `Hash`:
+Alternatively, by using a named variable in the form of `:name`, the arguments are collected inside an hash:
 
 ```ruby
 func f(:pairs) {
