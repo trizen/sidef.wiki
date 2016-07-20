@@ -178,7 +178,7 @@ A last example, implementing a naive algorithm that finds the longest common sub
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
-    for i,j in (0 .. word.len -> combinations(2)) {
+    for i,j in @(0 .. word.len).combinations(2) {
         take(word.substr(i, j-i))
     }
   }
