@@ -1685,16 +1685,16 @@ for i in (10 ^.. 1) {
 A range can be shifted (`+`, `-`), stretched (`*`) and shrank (`/`):
 
 ```ruby
-(1..10) + 2       #=> 3..12
-(1..10) - 2       #=> -1..8
-(1..10) * 2       #=> 2..20
-(1..10) / 2       #=> 0.5..5
+(1..10) + 2       #=>   3 .. 12
+(1..10) - 2       #=>  -1 ..  8
+(1..10) * 2       #=>   2 .. 20
+(1..10) / 2       #=> 0.5 ..  5
 ```
 
 Also, ranges can be reversed (`.reverse`) and granularized (`.by`):
 
 ```ruby
-(1..10).reverse        # a new reversed range from to 10 to 1
+(1..10).reverse        # a new reversed range from 10 down to 1
 (1..10).by(0.5)        # a range from 1..10, counting by 0.5
 ```
 
