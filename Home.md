@@ -1661,21 +1661,21 @@ Mnemonics:
 * `..^`  begin from down and go up (exclusive)
 * `^..`  begin from up (exclusive) and go down
 
-Range from 1 to 10:
+Count from 1 to 10:
 ```ruby
 for i in (1 .. 10) {
    say i
 }
 ```
 
-Range from 1 to 9:
+Count from 1 to 9:
 ```ruby
 for i in (1 ..^ 10) {
    say i
 }
 ```
 
-Range from from 9 to 1:
+Count from 9 to 1:
 ```ruby
 for i in (10 ^.. 1) {
    say i
