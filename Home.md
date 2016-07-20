@@ -1695,7 +1695,7 @@ Also, ranges can be reversed (`.reverse`) and granularized (`.by`):
 
 ```ruby
 (1..10).reverse        # a new reversed range from 10 down to 1
-(1..10).by(0.5)        # a range from 1..10, counting by 0.5
+(1..10).by(0.5)        # a range from 1 up to 10, counting by 0.5
 ```
 
 Alternatively, ranges can be created with the `RangeNum` data-type:
