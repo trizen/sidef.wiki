@@ -1654,23 +1654,48 @@ or
 
 A range is a definition of some consecutive values, either in increasing or decreasing order. The main advantage of a range over an array is that a range can be infinite, while an array can't, and this is because ranges are lazy.
 
-A range can be created with one of the following operators: `^..` or `..^`;
+A range can be created with one of the following operators: `..`, `^..` or `..^`;
 
 Mnemonics:
-* `..^`  begin from down and go up
-* `^..`  begin from up and go down
+* `..`   go from left to right (inclusive)
+* `..^`  begin from down and go up (exclusive)
+* `^..`  begin from up (exclusive) and go down
+
+Range from 1 to 10:
+```ruby
+for i in (1 .. 10) {
+   say i
+}
+```
+
+Range from 1 to 9:
+```ruby
+for i in (1 ..^ 10) {
+   say i
+}
+```
+
+Range from from 9 to 1:
+```ruby
+for i in (10 ^.. 1) {
+   say i
+}
+```
+
+A range can be shifted (`+`, `-`), stretched (`*`) and shrank (`/`):
 
 ```ruby
-# Count from 1 to n
-var n = 10;
-for i in (1 ..^ Inf) {
-   i <= n ? say i : break;
-}
+(1..10) + 2       #=> 3..12
+(1..10) - 2       #=> -1..8
+(1..10) * 2       #=> 2..20
+(1..10) / 2       #=> 0.5..5
+```
 
-# Count from n to 1
-for i in (n ^.. 1) {
-   say i;
-}
+Also, ranges can be reversed (`.reverse`) and granularized (`.by`):
+
+```ruby
+(1..10).reverse        # a new reversed range from to 10 to 1
+(1..10).by(0.5)        # a range from 1..10, counting by 0.5
 ```
 
 Alternatively, ranges can be created with the `RangeNum` data-type:
