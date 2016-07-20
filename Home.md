@@ -1579,7 +1579,7 @@ say Hash(arr...)             # creates an Hash by passing the array as a list of
 say Hash(@|arr)              # ==//==
 ```
 
-The difference between postfix `...` and prefix `@|` consists in the fact that `@|` calls the `...` method only when its argument-object can respond to this method, while in the first case, the `...` method is invoked unconditionally.
+The difference between postfix `...` and prefix `@|` consists in the fact that `@|` invokes the `...` method only when its argument can respond to this method, while in the first case, the `...` method is invoked unconditionally.
 
 ### Slices
 
