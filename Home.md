@@ -1576,19 +1576,10 @@ An array can be converted into a list using the following notations:
 ```ruby
 var arr = ["a", 1, "b", 2]
 say Hash(arr...)             # creates an Hash by passing the array as a list of values
-say Hash(@arr)               # ==//==
+say Hash(@|arr)              # ==//==
 ```
 
-The difference between postfix `...` and prefix `@` consists in the fact that `@` returns a list of lvalues, while `...` returns the object values.
-
-```ruby
-var arr = ["a", "b"]
-
-@arr = ("c", "d")           # replaces the entire array
-say arr                     # prints: ["c", "d"]
-
-arr... = ("baz", "bax")     # error: "Can't modify non-lvalue"
-```
+The difference between postfix `...` and prefix `@|` consists in the fact that `@|` calls the `...` method only when its argument-object can respond to this method, while in the first case, the `...` method is invoked unconditionally.
 
 ### Slices
 
@@ -1600,7 +1591,7 @@ var arr = ["foo", "bar", "baz"]
 var slice1 = [arr[0, 1]]        # fetches the first two values
 
 var indices = [-2, -1]
-var slice2 = [arr[@indices]]    # unpacks the `indices` and fetches the last two values
+var slice2 = [arr[indices]]     # automatically unpacks the `indices` and fetches the last two values
 
 say slice1                      # prints: ["foo", "bar"]
 say slice2                      # prints: ["bar", "baz"]
@@ -1618,7 +1609,7 @@ Alternatively, using indices stored inside an array:
 ```ruby
 var arr = ["foo", "bar", "baz"]
 var indices = [0, 1]
-arr[@indices] = ("a", "b")      # changes the first two values
+arr[indices] = ("a", "b")       # changes the first two values
 say arr                         # prints: ["a", "b", "baz"]
 ```
 
@@ -1739,7 +1730,7 @@ say vals                        # [1,2,3]
 
 # Using the keys defined inside an array
 var keys = %w(a b c)
-var *vals = hash.@{keys}
+var *vals = hash{keys}
 
 # Print the values
 say vals                        # [1,2,3]
