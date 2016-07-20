@@ -377,13 +377,13 @@ In many languages, method invocations require parentheses, but in Sidef the pare
 
 ### Methods
 
-Fortunately, the methods are not statically defined inside the compiler, so they can be anything you like.
+For calling a method, we have the following notation:
 
 ```ruby
 obj.method(arg);
 ```
 
-There are two method separators in Sidef: `.` and `->`.
+There are two method-invocation operators in Sidef: `.` and `->`.
 
 ```ruby
 20 + 5.sqrt;    # means: (20 + (5.sqrt))
@@ -392,7 +392,7 @@ There are two method separators in Sidef: `.` and `->`.
 
 `->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
 
-There is also support for run-time defined methods, which can be any expression that evaluates to a string:
+There is also support for calling a method which its name is not known until at run-time, which can be any expression that evaluates to a string:
 ```ruby
 say ( 50.(["+", "-"].rand)(30) )    # prints 20 or 80
 ```
@@ -425,7 +425,7 @@ say x           # prints the static value of x
 
 #### LEXICAL VARIABLES
 
-This kind of variables are block scoped and dynamical. This is the usual way of declaring variables in Sidef.
+This kind of variables are dynamic, but statically block scoped. This is the usual way of declaring variables in Sidef.
 
 ```ruby
 var x = 42    # sets the lexical x to 42
@@ -443,7 +443,7 @@ say x             # prints the global value of x
 
 #### LOCAL VARIABLES
 
-Local variables are used to localize array/hash lvalues or global variables to a limited scope.
+Local variables (also known as "dynamically scoped variables") are used to localize array/hash lvalues or global variables to a limited scope.
 
 ```ruby
 global x = 42    # sets the global x to 42
