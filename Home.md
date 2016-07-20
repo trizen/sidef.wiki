@@ -350,18 +350,18 @@ Backtick
 LazyMethod
 ```
 
-Ignoring the performance differences, a string `""` is just the same thing as `String.new()`.
+Ignoring the performance differences, a string `""` is just the same thing as `String()`.
 
 ```ruby
-[1,2,3];                   # same as: Array.new(1,2,3);
+[1,2,3];                   # same as: Array(1,2,3);
                            # same as: 1..3;
 
-true;                      # same as: Bool.new(1);
-false;                     # same as: Bool.new(0);
+true;                      # same as: Bool(1);
+false;                     # same as: Bool(0);
 
-/^some[regex]?/i;          # same as: Regex.new('^some[regex]?', 'i');
-:(key => "value");         # same as: Hash.new("key", "value");
-"first":"second";          # same as: Pair.new("first", "second");
+/^some[regex]?/i;          # same as: Regex('^some[regex]?', 'i');
+:(key => "value");         # same as: Hash("key", "value");
+"first":"second";          # same as: Pair("first", "second");
 ```
 
 ## Method invocations
@@ -1639,9 +1639,9 @@ which outputs:
 To combine more than two arrays, we need to use one of the following methods:
 
 ```ruby
-MultiArr.new([1, 2, 3],
-             [4, 5, 6],
-             [7, 8, 9])
+MultiArr([1, 2, 3],
+         [4, 5, 6],
+         [7, 8, 9])
 ```
 
 or
@@ -1719,8 +1719,8 @@ Hashes are used to quickly locate a data record (e.g., a dictionary definition) 
 
 ```ruby
 var hash = Hash(
-    'name' => "foo",
-    'age'  => 42,
+    name => 'foo',
+    age  => 42,
 )
 ```
 
@@ -1798,9 +1798,9 @@ var tree = 'root':'child':'grandchild':'end';
 The above code creates a pair of pairs, which looks like this:
 
 ```ruby
-Pair.new('root',
-    Pair.new('child',
-        Pair.new('grandchild', 'end')
+Pair('root',
+    Pair('child',
+        Pair('grandchild', 'end')
     )
 )
 ```
@@ -1863,14 +1863,14 @@ A `File` is a built-in type in Sidef, in the same way as a `String` or an `Array
 Declaring a `File` object:
 
 ```ruby
-var file1 = File.new('/tmp/abc.txt')
+var file1 = File('/tmp/abc.txt')
 var file2 = %f(/tmp/abc.txt)            # same thing
 ```
 
 Being an object, it can have some interesting methods, and it does. The following code will simply edit a file in place:
 
 ```ruby
-File.new('/tmp/abc.txt').edit { |line|
+File('/tmp/abc.txt').edit { |line|
     line.gsub(/this/, 'that')               # replaces 'this' with 'that' anywhere inside the file
 }
 ```
@@ -2362,8 +2362,8 @@ Alternatively, Sidef provides the `Block.thr` method, which creates a deprecated
 Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load an object-oriented Perl module.
 
 ```ruby
-var lwp = require('LWP::UserAgent')
-var ua = lwp.new(show_progress => 1)
+var lwp  = require('LWP::UserAgent')
+var ua   = lwp.new(show_progress => 1)
 var resp = ua.get('http://example.com')
 
 if (resp.is_success) {
@@ -2374,8 +2374,8 @@ if (resp.is_success) {
 For functional Perl modules, the `frequire` keyword should be used instead to denote that the module is function-oriented.
 
 ```ruby
-var spec = frequire('File::Spec::Functions');
-say spec.rel2abs(spec.curdir);
+var spec = frequire('File::Spec::Functions')
+say spec.rel2abs(spec.curdir)
 ```
 
 ### Literal Perl modules
