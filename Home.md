@@ -400,14 +400,14 @@ In many languages, method invocations require parentheses, but in Sidef the pare
 For calling a method, we have the following notation:
 
 ```ruby
-obj.method(arg);
+obj.method(arg)
 ```
 
 There are two method-invocation operators in Sidef: `.` and `->`.
 
 ```ruby
-20 + 5.sqrt;    # means: (20 + (5.sqrt))
-20 + 5->sqrt;   # means: ((20 + 5).sqrt)
+20 + 5.sqrt    # means: (20 + (5.sqrt))
+20 + 5->sqrt   # means: ((20 + 5).sqrt)
 ```
 
 `->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
@@ -569,8 +569,8 @@ This variables are defined only if they are used anywhere inside the program.
 The special topic variable (`_`) is declared at compile-time and every block of the script. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator.
 
 ```ruby
-[25,36,49].map {.sqrt}
-          .each{.to_s.say};
+[25,36,49].map {.sqrt} \
+          .each{.to_s.say}
 ```
 
 `.sqrt` really means `_.sqrt`, and `.to_s.say` means `_.to_s.say`.
@@ -584,11 +584,11 @@ The `each` method, as the `map` method, will iterate over the array and will run
 Sidef's magic variables are directly bound to Perl's magic variables.
 
 ```perl
-local $/ = nil;       # changes the input record separator
-local $\ = "\n";      # change the output record separator
-local $, = "\n";      # changes the field record separator
-say $^PERL;           # prints the path to perl executable
-say $^SIDEF;          # prints the path to sidef executable
+local $/ = nil        # changes the input record separator
+local $\ = "\n"       # change the output record separator
+local $, = "\n"       # changes the field record separator
+say $^PERL            # prints the path to perl executable
+say $^SIDEF           # prints the path to sidef executable
 ```
 
 ### File-handle constants
@@ -596,9 +596,9 @@ say $^SIDEF;          # prints the path to sidef executable
 This constants look like variables, but are actually file-handles.
 
 ```ruby
-STDERR.print("Some error!");
-STDOUT.print("Some output...");
-STDIN.readline();  # reads a line from the standard input
+STDERR.print("Some error!")
+STDOUT.print("Some output...")
+STDIN.readline()   # reads a line from the standard input
 ```
 
 Another interesting file-handle is the `ARGF` which will read lines from argument-files or from standard-input when no argument has been specified.
@@ -607,7 +607,7 @@ Here is the implementation of a very basic `cat`-like program:
 
 ```ruby
 ARGF.each { |line|
-    print line;
+    print line
 }
 ```
 
@@ -615,7 +615,7 @@ Like in Perl, there is also the `DATA` file-handle which will point to the data 
 
 ```ruby
 DATA.each { |line|
-    say "=>> #{line.chomp}";
+    say "=>> #{line.chomp}"
 }
 
 __DATA__
@@ -633,9 +633,9 @@ Sidef implements three kinds of constants (actually, five if we count the `stati
 The traditional way of creating constants in Sidef, is by using the `const` keyword:
 
 ```ruby
-const pi = 3.14;
-say pi;                # prints: 3.14
-pi = 3;                # compile-time error: can't modify non-lvalue constant
+const pi = 3.14
+say pi                 # prints: 3.14
+pi = 3                 # compile-time error: can't modify non-lvalue constant
 ```
 
 The constants are created lexically at run-time, but are initialized only once.
@@ -1458,12 +1458,12 @@ In Sidef, there is no real distinction between integers and floating-point numbe
 ## Arrays
 
 ```ruby
-var array = [1, 2, 3, 4, 5];
+var array = [1, 2, 3, 4, 5]
 
-array[0] = 6;
-array[1] = 7;
+array[0] = 6
+array[1] = 7
 
-say array.dump;
+say array
 ```
 
 Arrays are simple objects which can store other objects. In Sidef, an array can grow as long as the system memory permits it.<br/>
@@ -1471,9 +1471,9 @@ Arrays are simple objects which can store other objects. In Sidef, an array can 
 Array autovivification:
 
 ```ruby
-var array = [];
-array[3][4] = "hei";
-say array.dump;
+var array = []
+array[3][4] = "hei"
+say array
 ```
 
 If you're familiar with Perl, you already know about autovivification. It's the feature responsible for the dynamic creation of data structures.
@@ -1485,23 +1485,26 @@ The `Array` object has many interesting methods for making it safer and easier t
 `grep`ing some elements from an array:
 
 ```ruby
-var new_arr = arr.grep { _ > 10 };      # returns a new array containing numbers greater than 10
+var new_arr = arr.grep { _ > 10 }      # returns a new array containing numbers greater than 10
 ```
 
 `map`ing an array:
 
 ```ruby
-var new_arr = arr.map {|n| 2*n + n**2};   # returns a new array with the result returned from the "map" block
+var new_arr = arr.map {|n| 2*n + n**2}   # returns a new array with the result returned from the "map" block
 ```
 
 `sort`ing an array:
 
 ```ruby
 # generic sort
-var new_arr = arr.sort;
+var new_arr = arr.sort
 
-# string case insensitive sort
-var new_arr = arr.sort {|a,b| a.lc <=> b.lc};
+# naive string case-insensitive sort
+var new_arr arr.sort {|a,b| a.lc <=> b.lc}
+
+# efficient string case-insensitive sort
+var new_arr arr.sort_by { .lc }
 ```
 
 ### Array unrolling
@@ -1509,8 +1512,8 @@ var new_arr = arr.sort {|a,b| a.lc <=> b.lc};
 It's a nice feature from Perl 6 which unrolls two arrays and applies the operator to each argument[i], creating a new array with the results. The operator can be a method or any other valid operator and must be enclosed between `» «` or `>> <<`.
 
 ```ruby
-[1,2,3] »+« [4,5,6];           # [1+4, 2+5, 3+6]
-%w(a b c) >>cmp<< %w(c b a);   # [-1, 0, 1]
+[1,2,3] »+« [4,5,6]           # [1+4, 2+5, 3+6]
+%w(a b c) >>cmp<< %w(c b a)   # [-1, 0, 1]
 ```
 
 Internally, the `unroll_operator` method is called, which can, also, be implemented in user-defined classes.
@@ -1520,7 +1523,7 @@ Internally, the `unroll_operator` method is called, which can, also, be implemen
 The array mapping operator works exactly like the `Array.map{}` method, but it's much efficient and easier to write. The mapping operator must be enclosed between `» »` or `>> >>`.
 
 ```ruby
-[1,2,3] »*» 4;     # [1*4, 2*4, 3*4]
+[1,2,3] »*» 4      # [1*4, 2*4, 3*4]
 ```
 
 Internally, the `map_operator` method is called.
@@ -1530,7 +1533,7 @@ Internally, the `map_operator` method is called.
 The reverse mapping calls the operator on the specified argument and each element of the array becomes an argument to the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
 
 ```ruby
-[1,2,3] «/« 10;    # [10/1, 10/2, 10/3]
+[1,2,3] «/« 10     # [10/1, 10/2, 10/3]
 ```
 
 Internally, the `pam_operator` method is called.
@@ -1540,8 +1543,8 @@ Internally, the `pam_operator` method is called.
 This hyper-operator reduces an array to a single element. The operator needs to be enclosed inside `« »` or `<< >>`.
 
 ```ruby
-[1,2,3]«+»;     # 1 + 2 + 3
-[1,2,3]«/»;     # 1 / 2 / 3
+[1,2,3]«+»      # 1 + 2 + 3
+[1,2,3]«/»      # 1 / 2 / 3
 ```
 
 Internally, the `reduce_operator` method is called.
@@ -1551,8 +1554,8 @@ Internally, the `reduce_operator` method is called.
 The metaoperator `~X` or `~Xop` crosses two arrays and returns a new one.
 
 ```ruby
-[1,2] ~X+ [3,4];   # [1+3, 1+4, 2+3, 2+4]
-[1,2] ~X  [3,4];   # [[1,3], [1,4], [2,3], [2,4]]
+[1,2] ~X+ [3,4]    # [1+3, 1+4, 2+3, 2+4]
+[1,2] ~X  [3,4]    # [[1,3], [1,4], [2,3], [2,4]]
 ```
 
 Internally, the `cross_operator` method is called.
@@ -1562,8 +1565,8 @@ Internally, the `cross_operator` method is called.
 The metaoperator `~Z` or `~Zop` zips two arrays and returns a new one.
 
 ```ruby
-[1,2] ~Z+ [3,4];   # [1+3, 2+4]
-[1,2] ~Z  [3,4];   # [[1,3], [2,4]]
+[1,2] ~Z+ [3,4]    # [1+3, 2+4]
+[1,2] ~Z  [3,4]    # [[1,3], [2,4]]
 ```
 
 Internally, the `zip_operator` method is called.
@@ -1786,20 +1789,20 @@ Sorting by value:
 
 ```ruby
 # Sorting in ascending order
-var asc_array = hash.sort_by{|_,v| v};
+var asc_array = hash.sort_by{|_,v| v }
 
 # Sorting in descending order
-var des_array = hash.sort_by{|_,v| v}.reverse;
+var des_array = hash.sort_by{|_,v| v }.reverse
 ```
 
 For sorting the keys based on values, you can use traditional key-sorting:
 
 ```ruby
 # Sorting in ascending order
-var keys_array = hash.keys.sort{|a,b| hash{a} <=> hash{b}};
+var keys_array = hash.keys.sort{|a,b| hash{a} <=> hash{b}}
 
 # Sorting in descending order
-var keys_array = hash.keys.sort{|a,b| hash{b} <=> hash{a}};
+var keys_array = hash.keys.sort{|a,b| hash{b} <=> hash{a}}
 ```
 
 For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
@@ -1809,7 +1812,7 @@ For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/li
 Creating a long chained list in Sidef is as simple as it can get:
 
 ```ruby
-var tree = 'root':'child':'grandchild':'end';
+var tree = 'root':'child':'grandchild':'end'
 ```
 
 The above code creates a pair of pairs, which looks like this:
@@ -1944,7 +1947,7 @@ file.utime(atime, mtime);          # change the access and modification times
 A `File` object has a main `open` method which is directly bound to Perl's `open` function.
 
 ```ruby
-file.open('<:utf8', \var fh, \var err)
+file.open('<:utf8', \var fh, \var err) ->
      || die "Can't open file #{file}: #{err}\n"
 ```
 
@@ -2369,7 +2372,7 @@ func quicksort(arr) {
     forks[0].wait + [p] + forks[1].wait
 }
 
-say quicksort("a".."z" -> shuffle);
+say quicksort(@("a".."z") -> shuffle)
 ```
 
 Alternatively, Sidef provides the `Block.thr` method, which creates a deprecated Perl thread, or a system fork if [forks](https://metacpan.org/pod/forks) is installed.
@@ -2423,19 +2426,19 @@ nt.forprimes({|p| say p }, 0, 100)
 Due to the fact that we can interact with Perl modules, we can also create graphical interfaces from Sidef, by using the `Gtk2` library.
 
 ```ruby
-require('Gtk2') -> init;
+require('Gtk2') -> init
 
-var gtk2   = %s<Gtk2>;
-var window = %s<Gtk2::Window>.new;
-var label  = %s<Gtk2::Label>.new('Goodbye, World!');
+var gtk2   = %s<Gtk2>
+var window = %s<Gtk2::Window>.new
+var label  = %s<Gtk2::Label>.new('Goodbye, World!')
 
-window.set_title('Goodbye, World!');
-window.signal_connect(destroy => { gtk2.main_quit });
+window.set_title('Goodbye, World!')
+window.signal_connect(destroy => { gtk2.main_quit })
 
-window.add(label);
-window.show_all;
+window.add(label)
+window.show_all
 
-gtk2.main;
+gtk2.main
 ```
 
 ## Inlining Perl code in Sidef
