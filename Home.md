@@ -403,6 +403,20 @@ For calling a method, we have the following notation:
 obj.method(arg)
 ```
 
+For convenience, methods can also be invoked using the following prefix notation:
+
+```ruby
+::method_name(obj, arg)
+```
+
+The prefix and postfix notations can be used interchangeably:
+
+```ruby
+::log("string".length)    # means: "string".length.log
+::length("string").log    # =//=
+::log(::length("string")) # =//=
+```
+
 There are two method-invocation operators in Sidef: `.` and `->`.
 
 ```ruby
