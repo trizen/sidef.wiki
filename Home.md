@@ -223,6 +223,27 @@ On the other hand, when too much precedence is defined, the order is from right 
 1+2*3           # means: (1 + (2 * 3))
 ```
 
+Starting with Sidef 2.30, the precedence can be controlled by backslashing or preceding the operator with a dot.
+
+```ruby
+1 + 2 \* 3      # means: ((1 + 2) * 3)
+1 + 2 .* 3      # same as above
+```
+
+The infix backslash (`\`) removes any leading or trailing whitespace at that current position and it's useful for expanding expressions on multiple lines:
+
+```ruby
+say "abc".uc      \
+         .reverse \
+         .chars
+```
+
+is equivalent with:
+
+```ruby
+say "abc".uc.reverse.chars
+```
+
 ### Keywords
 
 Initially, the language was designed without any keywords. However, as it turned out, keywords can simplify greatly the writing of code, at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
@@ -280,9 +301,8 @@ Unary operators are those operators which can take only one argument. In Sidef w
 ++              # increment the value
 --              # decrement the value
 ~               # the 'not' value of a number
-&               # takes reference to a variable
-\               # alias for '&'
-*               # dereference
+\               # takes reference to a variable
+*               # dereferences a reference
 :               # initializes a new hash
 !               # the negation of a Boolean value
 ^               # an exclusive range (from 0 to n-1)
@@ -308,10 +328,10 @@ say x--;           # 43
 # Creating a new hash with ':'
 var hash = :(
      key => 'value',
-);
+)
 
-var ref = \hash;         # referencing
-var original = *ref;     # dereferencing
+var ref = \hash         # referencing
+var original = *ref     # dereferencing
 ```
 
 ### Built-in types
@@ -369,8 +389,8 @@ false;                     # same as: Bool(0);
 A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with the same name that is defined for array-type objects.
 
 ```ruby
-"string".length;         #=> 6
-[1,2,3].length;          #=> 3
+"string".length         #=> 6
+[1,2,3].length          #=> 3
 ```
 
 In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any argument.
@@ -625,10 +645,10 @@ The constants are created lexically at run-time, but are initialized only once.
 This keyword will define a compile-time evaluated constant and will point directly to the object at which it evaluated to.
 
 ```ruby
-define PHI =   (1.25.sqrt + 0.5);
-define IHP = (-(1.25.sqrt - 0.5));
+define PHI =   (1.25.sqrt + 0.5)
+define IHP = (-(1.25.sqrt - 0.5))
 
-say (PHI**7 - IHP**7 / PHI-IHP);
+say (PHI**7 - IHP**7 / PHI-IHP)
 ```
 
 This type of constants are the most efficient ones.
@@ -638,17 +658,17 @@ This type of constants are the most efficient ones.
 `enum` will automatically declare and assign a list of constants with ascending numeric values (starting with 0):
 
 ```ruby
-enum |Black, White|;
-say Black;             # prints: 0
-say White;             # prints: 1
+enum |Black, White|
+say Black             # prints: 0
+say White             # prints: 1
 ```
 
 Alternatively, we have the possibility to specify an initial value, which will get incremented after each declaration, by calling the method `inc`.
 
 ```ruby
-enum |α="a", β|;
-say α;             # prints: 'a'
-say β;             # prints: 'b'
+enum |α="a", β|
+say α             # prints: 'a'
+say β             # prints: 'b'
 ```
 
 #### **static**
@@ -657,20 +677,20 @@ To declare the variables only once, we can use the `static` keyword, which will 
 
 ```ruby
 func myConst(x) {
-    static a = x;   # assigned only once
-    return a;       # returns the value of 'a'
-}(42);
+    static a = x   # assigned only once
+    return a       # returns the value of 'a'
+}(42)
 
-say myConst();        # prints 42
-say myConst(7);       # prints 42, regardless of arguments
+say myConst()        # prints 42
+say myConst(7)       # prints 42, regardless of arguments
 ```
 
 #### **func**
 
 Another way of creating constants is to use a function with no parameters:
 ```ruby
-func Φ { Math.sqrt(1.25) + 0.5 };
-say Φ();                # prints: 1.61803398874989484820458683436563811772
+func Φ { Math.sqrt(1.25) + 0.5 }
+say Φ()                # prints: 1.61803398874989484820458683436563811772
 ```
 
 ### Variable references
@@ -678,24 +698,21 @@ say Φ();                # prints: 1.61803398874989484820458683436563811772
 Like other programming languages, Sidef is capable of taking references to variables.
 
 ```ruby
-var name = "sidef";
-
-var ref = &name;        # C-like
-var ref = \name;        # Perl-like (same thing)
-
-var original = *ref;
+var name = "sidef"
+var ref = \name        
+var original = *ref
 ```
 
 Variable references are useful when passing them to functions (or methods) for assigning values.
 
 ```ruby
 func assign2ref (ref, value) {
-    *ref = value;
+    *ref = value
 }
 
-var x = 10;
-assign2ref(\x, 20);
-say x;                 # prints: 20
+var x = 10
+assign2ref(\x, 20)
+say x                 # prints: 20
 ```
 
 ## Blocks
@@ -704,7 +721,7 @@ In Sidef, a `block of code` is an object which encapsulates one or more expressi
 
 ```ruby
 var block = {
-    say "Hello, World!";
+    say "Hello, World!"
 }
 ```
 
@@ -713,8 +730,8 @@ var block = {
 Being an object, we have the possibility to call methods on it:
 
 ```ruby 
-block.run(1,2);     # this runs the block as an expression
-block.call(1,2);    # this calls the block as a function
+block.run(1,2)     # this runs the block as an expression
+block.call(1,2)    # this calls the block as a function
 ```
 
 The `.call` method treats the block as a function, while the `.run` method runs the block as an expression, without taking into account named parameters or multiple dispatch (the features that functions have), therefore `.run` is slightly faster.
@@ -724,9 +741,9 @@ The `.call` method treats the block as a function, while the `.run` method runs 
 Blocks are also used as arguments to many built-in methods to create iterators or to compute values.
 
 ```ruby
-{ print "Sidef! " } * 3;        # Prints "Sidef! Sidef! Sidef! "
-5.times {|x| print x };         # Prints "12345"
-[1,2,3].sort {|a,b| b <=> a};   # Returns a new array: [3,2,1]
+{ print "Sidef! " } * 3        # Prints "Sidef! Sidef! Sidef! "
+5.times {|x| print x }         # Prints "12345"
+[1,2,3].sort {|a,b| b <=> a}   # Returns a new array: [3,2,1]
 ```
 
 ### Block parameters
@@ -887,10 +904,10 @@ By specifying the `cached` trait to a function or a method, Sidef will automatic
 
 ```ruby
 func fib(n) is cached {
-    return n if (n <= 1);
-    fib(n-1) + fib(n-2);
+    return n if (n <= 1)
+    fib(n-1) + fib(n-2)
 }
-say fib(100);              # prints: 354224848179261915075
+say fib(100)              # prints: 354224848179261915075
 ```
 
 ### Function parameters
@@ -899,11 +916,11 @@ The parameters of a function can be defined to have a default value when the fun
 
 ```ruby
 func hello (name="Sidef") {
-    say "Hello, #{name}!";
+    say "Hello, #{name}!"
 }
 
-hello();           # prints: "Hello, Sidef!"
-hello("World");    # prints: "Hello, World!"
+hello()           # prints: "Hello, Sidef!"
+hello("World")    # prints: "Hello, World!"
 ```
 
 The default value of a parameter is evaluated only when an argument is not provided for that particular parameter, and it can be any expression you like:
@@ -913,8 +930,8 @@ func foo (a = 1.25.sqrt, b = 1/2) {
      a + b
 }
 
-say foo();           # prints the result of: sqrt(1.25) + 1/2
-say foo(21, 21);     # prints: 42
+say foo()           # prints the result of: sqrt(1.25) + 1/2
+say foo(21, 21)     # prints: 42
 ```
 
 An interesting feature is the possibility of referring to a previously defined parameter as a default value:
@@ -923,9 +940,9 @@ func foo(a=10, b=a+1) {
     a + b
 }
 
-say foo();              # prints: 21 (the result of: 10 + 10+1)
-say foo(1);             # prints: 3  (the result of: 1 + 1+1)
-say foo(21,21);         # prints: 42 (the result of: 21 + 21)
+say foo()              # prints: 21 (the result of: 10 + 10+1)
+say foo(1)             # prints: 3  (the result of: 1 + 1+1)
+say foo(21,21)         # prints: 42 (the result of: 21 + 21)
 ```
 
 ### Named parameters
@@ -934,10 +951,10 @@ This is a very nice feature borrowed from Perl 6 which allows a function to be c
 
 ```ruby
 func div(a, b) {
-   a / b;
+   a / b
 }
 
-say div(b: 5, a: 35);  # prints: 7
+say div(b: 5, a: 35)  # prints: 7
 ```
 
 ### Variadic functions
@@ -946,20 +963,20 @@ A slurpy variable in the form of `*name` can be used as a function parameter to 
 
 ```ruby
 func f(*args) {
-   say args;  #=> [1, 2, 3]
+   say args  #=> [1, 2, 3]
 }
 
-f(1, 2, 3);
+f(1, 2, 3)
 ```
 
 Alternatively, by using a named variable in the form of `:name`, the arguments are collected inside an hash:
 
 ```ruby
 func f(:pairs) {
-   say pairs;         # prints: Hash(a => 1, b => 2)
+   say pairs         # prints: Hash(a => 1, b => 2)
 }
 
-f(a => 1, b => 2);
+f(a => 1, b => 2)
 ```
 
 ### Typed parameters
@@ -968,15 +985,15 @@ A function can be declared with typed parameters, which are checked at run-time.
 
 ```ruby
 func concat(String a, String b) {
-    a + b;
+    a + b
 }
 ```
 
 Now, the function can only be called with strings as arguments:
 
 ```ruby
-say concat("x", "y");  # ok
-say concat(1, 2);      # run-time error
+say concat("x", "y")  # ok
+say concat(1, 2)      # run-time error
 ```
 
 The typed parameters require a specific type of object, but they do not default to anything when no value is provided.
@@ -985,12 +1002,12 @@ This means that all the typed-parameters are mandatory, unless a default value i
 
 ```ruby
 func concat(String a="foo", String b="bar") {
-   a + b;
+   a + b
 }
 
-say concat();          # prints: "foobar"
-say concat("mini");    # prints: "minibar"
-say concat(1, 2);      # this is still a run-time error
+say concat()          # prints: "foobar"
+say concat("mini")    # prints: "minibar"
+say concat(1, 2)      # this is still a run-time error
 ```
 
 ### Subsets
@@ -1133,7 +1150,7 @@ func ieq(a, b) -> Bool {
    a.lc == b.lc
 }
 
-say ieq("Test", "tEsT");    # true
+say ieq("Test", "tEsT")    # true
 ```
 
 On the other hand:
@@ -1143,8 +1160,8 @@ func concat(a, b) -> Array {
     a + b
 }
 
-say concat([1,2,3], [4,5,6]);   # ok
-say concat("123", "456");       # run-time error
+say concat([1,2,3], [4,5,6])   # ok
+say concat("123", "456")       # run-time error
 ```
 
 Multiple return-type checks are supported as well:
@@ -1160,7 +1177,7 @@ var (a, b) = foo()
 A function can also be declared by using the fancy unary operator `->`, which is synonym with the `func` or `method` keywords, depending on the context where it is used.
 
 ```ruby
--> my_add(a,b) { a + b };
+-> my_add(a,b) { a + b }
 ```
 
 If you enclose that function inside a class, it will be declared as a method belonging to that class. However, if you enclose it inside another method, it will still be declared as a private function to that method.
@@ -1168,7 +1185,7 @@ If you enclose that function inside a class, it will be declared as a method bel
 The name of the function is optional. If the name is omitted, an anonymous function will be created.
 
 ```ruby
-[1,2,3].sort(->(a,b) { b <=> a });
+[1,2,3].sort(->(a,b) { b <=> a })
 ```
 
 ## Loops
@@ -1255,9 +1272,9 @@ Recursive block:
 
 ```ruby
 {
-  say "Hello, World!";
-  __BLOCK__.run;
-}.run;
+  say "Hello, World!"
+  __BLOCK__.run
+}.run
 ```
 
 Things to remember:
@@ -1278,8 +1295,8 @@ Things to remember:
 A string is a group of characters which exists inside the same object.<br/>
 
 ```ruby
-var new_str = ("a" + "b");
-say new_str;  # prints: "ab"
+var new_str = ("a" + "b")
+say new_str   # prints: "ab"
 ```
 
 A Sidef-string have many methods which will really help working with strings in a new exciting way.<br/>
@@ -1324,8 +1341,8 @@ For more methods, see: [String.pod](https://github.com/trizen/sidef/blob/master/
 Being a new programming language, Sidef has built-in support for Unicode quotes.
 
 ```none
-var dstr = „double quoted”;
-var sstr = ‚single quoted’;
+var dstr = „double quoted”
+var sstr = ‚single quoted’
 ```
 
 The difference between double-quoted and single-quoted strings is the following:
@@ -1337,39 +1354,39 @@ The difference between double-quoted and single-quoted strings is the following:
 while the single-quoted strings can't do any of this.
 
 ```ruby
-say 'single\tquoted';   # prints the string as it is
-say "double\tquoted";   # replaces '\t' with a tab-character
+say 'single\tquoted'   # prints the string as it is
+say "double\tquoted"   # replaces '\t' with a tab-character
 
 var name = "string";
-say 'single quoted #{name}';     # prints the string as it is
-say "double quoted #{name}";     # prints: "double quoted string"
+say 'single quoted #{name}'     # prints the string as it is
+say "double quoted #{name}"     # prints: "double quoted string"
 ```
 
 A single word can also be quoted by placing `:` in front of it. This feature makes things easier when it's used in hash look-ups and hash literal definitions.
 
 ```ruby
-:word == 'word';
-:another_word == 'another_word';
+:word == 'word'
+:another_word == 'another_word'
 ```
 
 Sidef also borrow from Ruby some operator-like quotes and implements some new ones:
 
 ```none
-var sstr = %q{single {} quoted string};
-var dstr = %Q«double «» quoted string»;
-var arr1 = %w(word1 word2);
-var arr2 = %W(double quoted words);
-var arr3 = <single <quoted> words>;
-var arr4 = «double «quoted» words»;
-var reg  = %r「some\h+regxp?」;
-var file = %f„filename.txt”;
-var dir  = %d‘/my/dir’;
+var sstr = %q{single {} quoted string}
+var dstr = %Q«double «» quoted string»
+var arr1 = %w(word1 word2)
+var arr2 = %W(double quoted words)
+var arr3 = <single <quoted> words>
+var arr4 = «double «quoted» words»
+var reg  = %r「some\h+regxp?」
+var file = %f„filename.txt”
+var dir  = %d‘/my/dir’
 ```
 
 Simple HERE-doc support:
 
 ```perl
-var str = <<'EOF';
+var str = <<'EOF'
 some
 text
 EOF
@@ -1378,12 +1395,12 @@ EOF
 Indented HERE-document (with interpolation):
 ```ruby
 func hello(arg) {
-    return <<"-EOT";
+    return <<"-EOT"
     Hello, #{arg}!
     EOT
-};
+}
 
-print hello('Sidef');    # prints: 'Hello, Sidef!'
+print hello('Sidef')    # prints: 'Hello, Sidef!'
 ```
 
 You can also single-quote an indented HERE-document, which will not interpolate:
@@ -1412,8 +1429,8 @@ EOD
 In Sidef, numbers play an important role and are treated correspondingly. Starting with version 2.20, the numerical system is implemented with [Math::GMPq](https://metacpan.org/pod/Math::GMPq), [Math::GMPz](https://metacpan.org/pod/Math::GMPz), [Math::MPFR](https://metacpan.org/pod/Math::MPFR), and [Math::MPC](https://metacpan.org/pod/Math::MPC), giving us a really good precision in calculations with an astonishing performance.
 
 ```ruby
-say Number.pi;       # prints: 3.1415926535897932384626433832795
-say 2**999;          # 535754303593133660474212524530...0214915826312193418602834034688
+say Number.pi       # prints: 3.1415926535897932384626433832795
+say 2**999          # 535754303593133660474212524530...0214915826312193418602834034688
 ```
 
 ### Integers:
