@@ -2291,7 +2291,7 @@ var colors = Hash(
                'white'   => "fff",
              )
 
-colors.each { |color, code|
+for color,code in colors {
     String.def_method("in_#{color}", func (self) {
         '<span style="color: #' + code + '">' + self + '</span>'
     })
