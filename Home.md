@@ -400,7 +400,7 @@ In many languages, method invocations require parentheses, but in Sidef the pare
 For calling a method, we have the following notation:
 
 ```ruby
-obj.method(arg)
+obj.method_name(arg)
 ```
 
 For convenience, methods can also be invoked using the following prefix notation:
