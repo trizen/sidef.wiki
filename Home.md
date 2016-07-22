@@ -1647,6 +1647,14 @@ arr[indices] = ("a", "b")       # changes the first two values
 say arr                         # prints: ["a", "b", "baz"]
 ```
 
+An empty `[]`, will return the entire array as a list of lvalues:
+
+```ruby
+var arr = ['a', 'b', 'c']
+arr[] = ('foo', 'bar')         # replaces the entire array
+say arr                        # prints: ['foo', 'bar']
+```
+
 ### Multi-arrays
 
 A multi-array is an object which incorporates one or more arrays of the same length.
@@ -1793,6 +1801,14 @@ var *vals = hash{keys}
 
 # Print the values
 say vals                        # [1,2,3]
+```
+
+An empty `{}` will return the entire hash as a list of lvalue-pairs:
+
+```ruby
+var hash = Hash(a => 1, b => 2)
+hash{} = (c => 3, d => 4)         # replaces the entire hash
+say hash                          # prints: Hash(c => 3, d => 4)
 ```
 
 ### Working with hashes
