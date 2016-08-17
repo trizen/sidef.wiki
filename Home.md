@@ -580,7 +580,7 @@ This variables are defined only if they are used anywhere inside the program.
 
 ### Topic variable
 
-The special topic variable (`_`) is declared at compile-time and every block of the script. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator.
+The special topic variable (`_`) is declared at compile-time in each block-object in the program. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator.
 
 ```ruby
 [25,36,49].map {.sqrt} \
