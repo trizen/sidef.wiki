@@ -9,12 +9,32 @@ Sidef is a modern, yet experimental, dynamic, functional / object-oriented progr
 
 ## Installation
 
-To install Sidef, download the [latest version](https://github.com/trizen/sidef/archive/master.zip), unzip it and follow the installation steps:
+Sidef can be installed automatically from [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by executing one of the following commands:
+
+```console
+$ cpan Sidef
+```
+
+When the `cpan` command is not available, try:
+
+```console
+$ perl -MCPAN -e "CPAN::Shell->install(q{Sidef})"
+```
+
+To install Sidef manually, download the [latest version](https://github.com/trizen/sidef/archive/master.zip), unzip it and follow the installation steps:
 
 ```console
 $ perl Build.PL
 # ./Build installdeps
-# ./Build install --install_path script=/usr/bin
+# ./Build install
+```
+
+If [Module::Build](https://metacpan.org/pod/Module::Build) is not installed, then try:
+
+```console
+$ perl Makefile.PL
+$ make test
+# make install
 ```
 
 For packaging Sidef, run:
@@ -23,12 +43,6 @@ For packaging Sidef, run:
 $ perl Build.PL --destdir "/my/package/path" --installdirs vendor
 $ ./Build test
 $ ./Build install --install_path script=/usr/bin
-```
-
-Alternatively, it can be installed from [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by executing the following command:
-
-```console
-$ cpan Sidef
 ```
 
 If the installation succeeded, you should be able to run the `sidef` command:
