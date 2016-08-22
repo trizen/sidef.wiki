@@ -865,8 +865,8 @@ Currently, the `.iter()` method is defined in the following built-in types: Arra
 Lazy methods provide an interesting concept of partially applying a method on a given object, delaying the evaluation until the result is needed.
 
 ```ruby
-var lz = 42.method('>')        # LazyMethod
-say lz(41)                     # true (i.e.: 42 > 41)
+var lz = 42.method('>')        #=> LazyMethod
+say lz(41)                     #=> true (i.e.: 42 > 41)
 ```
 
 `Object.method()` returns a `LazyMethod` object which can be called just like any function, producing the result by calling the method which is stored inside the `LazyMethod` object.
