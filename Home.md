@@ -240,8 +240,8 @@ On the other hand, when too much precedence is defined, the order is from right 
 Starting with Sidef 2.30, the precedence can be controlled by backslashing or preceding the operator with a dot.
 
 ```ruby
-1 + 2 \* 3      # means: ((1 + 2) * 3)
-1 + 2 .* 3      # same as above
+1 + 2 \* 3      # means: (1 + (2 * 3))
+1 + 2 .* 3      # =//=
 ```
 
 The infix backslash (`\`) removes any leading or trailing whitespace at that current position and it's useful for expanding expressions on multiple lines:
