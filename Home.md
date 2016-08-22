@@ -9,7 +9,7 @@ Sidef is a modern, yet experimental, dynamic, functional / object-oriented progr
 
 ## Installation
 
-Sidef can be installed automatically from [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by executing one of the following commands:
+Sidef can be installed automatically from the [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by invoking the following command:
 
 ```console
 $ cpan Sidef
