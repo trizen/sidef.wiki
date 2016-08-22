@@ -330,17 +330,17 @@ Examples:
 ```ruby
 var x = 42;
 
-say +x;            #  42
-say -x;            # -42
-say ~x;            # -43
-say !true;         # false
-say √49;           # 7
-say ^10;           # RangeNum(0, 9, 1)
-say x++;           # 42
-say ++x;           # 44
-say --x;           # 43
-say x--;           # 43
-say @(1..4);       # [1,2,3,4]
+say +x             #  42
+say -x             # -42
+say ~x             # -43
+say !true          # false
+say √49            # 7
+say ^10            # RangeNum(0, 9, 1)
+say x++            # 42
+say ++x            # 44
+say --x            # 43
+say x--            # 43
+say @(1..4)        # [1,2,3,4]
 say Hash(@|1..4)   # Hash("1" => 2, "3" => 4)
 
 # Creating a new hash with ':'
