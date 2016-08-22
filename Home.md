@@ -244,7 +244,7 @@ Starting with Sidef 2.30, the precedence can be controlled by backslashing or pr
 1 + 2 .* 3      # =//=
 ```
 
-The infix backslash (`\`) removes any leading or trailing whitespace at that current position and it's useful for expanding expressions on multiple lines:
+The infix backslash (`\`) removes any leading or trailing whitespace at that current position and it's useful for expanding method calls on multiple lines:
 
 ```ruby
 say "abc".uc      \
