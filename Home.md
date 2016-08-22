@@ -320,6 +320,8 @@ Unary operators are those operators which can take only one argument. In Sidef w
 :               # initializes a new hash
 !               # the negation of a Boolean value
 ^               # an exclusive range (from 0 to n-1)
+@               # array context
+@|              # list context
 √               # square root of a number
 ```
 
@@ -338,6 +340,8 @@ say x++;           # 42
 say ++x;           # 44
 say --x;           # 43
 say x--;           # 43
+say @(1..4);       # [1,2,3,4]
+say Hash(@|1..4)   # Hash("1" => 2, "3" => 4)
 
 # Creating a new hash with ':'
 var hash = :(
