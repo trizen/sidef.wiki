@@ -137,10 +137,7 @@ for i,j in (^b.height ~X ^b.width) {
     b.setpixel(i, j, Pixel(2*i, 2*j, 255 - 2*i))
 }
 
-var file = File("palette.ppm")
-var fh = file.open('>:raw')
-fh.print(b.p6)
-fh.close
+%f"palette.ppm".write(b.p6, :raw)
 ```
 
 The following image is produced:
