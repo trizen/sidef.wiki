@@ -2058,6 +2058,8 @@ fh.each { |line|
 
 Conditional expression are almost the same in most programming languages and _Sidef_ will not make an exception, so we'll have the classic `if`, `while` and `for` conditional expressions.
 
+The `if` statement is one of the most basic conditional constructs.
+
 ```ruby
 if (bool) {
 
@@ -2070,11 +2072,29 @@ else {
 }
 ```
 
+The `with` statement behaves almost like the `if` statement, but instead of testing for trueness, it checks to see if the given argument is not a `nil` value.
+
+```ruby
+with (obj) {
+
+}
+orwith (obj) {
+
+}
+else {
+
+}
+```
+
+The `while` statement is almost like the `if` construct, except that it will keep executing its block as long the given expression evaluates to a true value.
+
 ```ruby
 while (bool) {
 
 }
 ```
+
+The `for` statement it's usually used for iteration over collections and for counting.
 
 ```ruby
 for (var i = 0; i <= 10; i++) {
