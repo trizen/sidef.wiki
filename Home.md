@@ -2086,6 +2086,14 @@ else {
 }
 ```
 
+In addition to the `if` statement, it also supports capturing of the values in a block variable:
+
+```ruby
+with (some_function()) { |value|
+    say value
+}
+```
+
 The `while` statement is almost like the `if` construct, except that it will keep executing its block as long the given expression evaluates to a true value.
 
 ```ruby
