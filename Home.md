@@ -1431,6 +1431,8 @@ var arr4 = «double «quoted» words»
 var reg  = %r「some\h+regxp?」
 var file = %f„filename.txt”
 var dir  = %d‘/my/dir’
+var pipe = %p(ls -l)
+var tick = %x(uname -r)
 ```
 
 Simple HERE-doc support:
