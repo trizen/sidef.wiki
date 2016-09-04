@@ -332,7 +332,7 @@ Additionally to prefix operators, Sidef also defines a small list of postfix ope
 ```ruby
 ++               # post-increments a variable's value (calls `inc`)
 --               # post-decrements a variable's value (calls `dec`)
-!                # factorial operation (calls `fac`)
+!                # factorial operation
 ...              # unpacks an object into a list
 ```
 
