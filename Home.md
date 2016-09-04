@@ -272,28 +272,29 @@ static          # declare a run-time static variable
 define          # declare and assign a compile-time static constant
 enum            # declare and assign a list of constants with distinct numbers
 
-eval            # eval some arbitrary Sidef code in the current scope
-warn            # print an warning to STDERR followed by the current file name and the line number
-die             # raise an error followed by the current file name and the line number
-read            # read from standard input a type of data (e.g.: read(Number))
+eval            # evals some arbitrary Sidef code in the current scope
+warn            # prints an warning to STDERR followed by the current file name and the line number
+die             # raises an error followed by the current file name and the line number
+read            # reads from standard input a type of data (e.g.: read(Number))
+print           # writes to the standard output
+say             # same as print, except that it also writes a newline character at the end
 
 assert          # terminate the program if the argument is false
 assert_eq       # terminate the program if two arguments are not equal to each other
 assert_ne       # terminate the program if two arguments are equal to each other
 
-nil             # 'not initialized' value
+nil             # the `not initialized` value
 true            # boolean representation for a true value
 false           # boolean representation for a false value
 
-if              # 'if' condition
-while           # 'while' condition
+if              # `if` statement
+with            # `with` statement
+while           # `while` statement
 loop            # infinite loop
-for             # 'for' loop
-foreach         # alias for 'for'
-given           # 'given/when' statement
-with            # 'with' statement
-gather          # 'gather/take' statement
-continue        # fall-through in a 'given/when' statement
+for             # `for` loop
+given           # `given/when` statement
+gather          # `gather/take` statement
+continue        # fall-through in a `given/when` statement
 return          # stop anything and return a value from a function
 break           # break the current loop
 next            # go to the next loop iteration
@@ -302,51 +303,37 @@ include         # load a Sidef module
 import          # import a list of identifiers from a given module
 ```
 
-### Unary operators
+### Prefix operators
 
-Unary operators are those operators which can take only one argument. In Sidef we have the following unary operators:
+Sidef defines the following list of built-in prefix operators:
 
 ```ruby
-+               # same object
--               # the negative value of a number
-++              # increment the value
---              # decrement the value
-~               # the 'not' value of a number
+>               # alias for `say`
+>>              # alias for `print`
++               # same object (no-op)
+-               # the negative value of an object (calls `neg`)
+++              # increments a variable's value (calls `inc`)
+--              # decrements a variable's value (calls `dec`)
+~               # the 'not' value of a number (calls `not`)
 \               # takes reference to a variable
 *               # dereferences a reference
 :               # initializes a new hash
-!               # the negation of a Boolean value
-^               # an exclusive range (from 0 to n-1)
-@               # array context
-@|              # list context
+!               # the negation of an object in Boolean context
+^               # an exclusive range (from 0 to n-1) (calls `range`)
+@               # array context (calls `to_a`)
+@|              # list context (calls `...`)
 √               # square root of a number
 ```
 
-Examples:
+### Postfix operators
+
+Additionally to prefix operators, Sidef also defines a small list of postfix operators:
 
 ```ruby
-var x = 42;
-
-say +x             #  42
-say -x             # -42
-say ~x             # -43
-say !true          # false
-say √49            # 7
-say ^10            # RangeNum(0, 9, 1)
-say x++            # 42
-say ++x            # 44
-say --x            # 43
-say x--            # 43
-say @(1..4)        # [1,2,3,4]
-say Hash(@|1..4)   # Hash("1" => 2, "3" => 4)
-
-# Creating a new hash with ':'
-var hash = :(
-     key => 'value',
-)
-
-var ref = \hash         # referencing
-var original = *ref     # dereferencing
+++               # post-increments a variable's value (calls `inc`)
+--               # post-decrements a variable's value (calls `inc`)
+!                # factorial operation (calls `fac`)
+...              # unpacks an object into a list
 ```
 
 ### Built-in types
@@ -388,15 +375,14 @@ LazyMethod
 Ignoring the performance differences, a string `""` is just the same thing as `String()`.
 
 ```ruby
-[1,2,3];                   # same as: Array(1,2,3);
-                           # same as: 1..3;
+[1,2,3]                    # same as: Array(1,2,3)
 
-true;                      # same as: Bool(1);
-false;                     # same as: Bool(0);
+true                       # same as: Bool(1)
+false                      # same as: Bool(0)
 
-/^some[regex]?/i;          # same as: Regex('^some[regex]?', 'i');
-:(key => "value");         # same as: Hash("key", "value");
-"first":"second";          # same as: Pair("first", "second");
+/^some[regex]?/i           # same as: Regex('^some[regex]?', 'i')
+:(key => "value")          # same as: Hash("key", "value")
+"first":"second"           # same as: Pair("first", "second")
 ```
 
 ## Method invocations
