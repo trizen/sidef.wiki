@@ -260,7 +260,7 @@ say "abc".uc.reverse.chars
 Initially, the language was designed without any keywords. However, as it turned out, keywords can simplify greatly the writing of code, at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
 
 ```ruby
-var             # declare a semi-dynamic variable, with a stack
+var             # declare a lexical variable
 local           # declare a local dynamic variable
 func            # declare a function
 class           # declare a class
@@ -455,7 +455,7 @@ var bool = true
 
 ### Variable types
 
-In Sidef exists four types of variables: **static variables**, **lexical variables**, **global varialbes** and **local variables**.
+In Sidef exists four types of variables: **static variables**, **lexical variables**, **global variables** and **local variables**.
 
 
 #### STATIC VARIABLES
@@ -650,11 +650,11 @@ lines
 
 ### Constants
 
-Sidef implements three kinds of constants (actually, five if we count the `static` variables and the function-based constants).
+Sidef implements three kinds of constants:
 
 #### **const**
 
-The traditional way of creating constants in Sidef, is by using the `const` keyword:
+The common way of declaring constants in Sidef, is by using the `const` keyword:
 
 ```ruby
 const pi = 3.14
@@ -662,7 +662,7 @@ say pi                 # prints: 3.14
 pi = 3                 # compile-time error: can't modify non-lvalue constant
 ```
 
-The constants are created lexically at run-time, but are initialized only once.
+This kind of constants are created lexically at run-time, but are initialized only once and cannot be changed during the execution of the program.
 
 #### **define**
 
@@ -687,34 +687,12 @@ say Black             # prints: 0
 say White             # prints: 1
 ```
 
-Alternatively, we have the possibility to specify an initial value, which will get incremented after each declaration, by calling the method `inc`.
+Alternatively, we have the possibility for specifying an initial value, which will get incremented after each declaration, by calling the method `inc`.
 
 ```ruby
 enum |α="a", β|
 say α             # prints: 'a'
 say β             # prints: 'b'
-```
-
-#### **static**
-
-To declare the variables only once, we can use the `static` keyword, which will assign to the variable only once. However, it can be changed after declaration. Behaves exactly like the `state` keyword from Perl.
-
-```ruby
-func myConst(x) {
-    static a = x   # assigned only once
-    return a       # returns the value of 'a'
-}(42)
-
-say myConst()        # prints 42
-say myConst(7)       # prints 42, regardless of arguments
-```
-
-#### **func**
-
-Another way of creating constants is to use a function with no parameters:
-```ruby
-func Φ { Math.sqrt(1.25) + 0.5 }
-say Φ()                # prints: 1.61803398874989484820458683436563811772
 ```
 
 ### Variable references
@@ -1464,7 +1442,7 @@ You can also single-quote an indented HERE-document, which will not interpolate:
 }.run;     # prints: 'Not interpolated: #{1+2}'
 ```
 
-Multiple HERE-docs can, also, be combined:
+Nested HERE-docs are supported as well:
 
 ```perl
 print(<<'EOF', "- - -\n", <<'EOT' + <<"EOD");
