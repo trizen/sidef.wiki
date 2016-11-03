@@ -234,7 +234,7 @@ On the other hand, when too much precedence is defined, the order is from right 
 1+2*3           # means: (1 + (2 * 3))
 ```
 
-Starting with Sidef 2.30, the precedence can be controlled by backslashing or preceding the operator with a dot.
+Starting with Sidef 2.30, the precedence can also be controlled by backslashing or preceding the operator with a dot.
 
 ```ruby
 1 + 2 \* 3      # means: (1 + (2 * 3))
@@ -257,7 +257,7 @@ say "abc".uc.reverse.chars
 
 ### Keywords
 
-Initially, the language was designed without any keywords. However, as it turned out, keywords can simplify greatly the writing of code, at the cost of not having a variable with the same name as that of a keyword. So, now, we have the following list of keywords:
+Initially, Sidef was designed without any keywords. However, as it turned out, keywords can simplify the writing of code, at the cost of not having a variable with the same name as that of a keyword.
 
 ```ruby
 var             # declare a lexical variable
@@ -314,7 +314,7 @@ Sidef defines the following list of built-in prefix operators:
 -               # the negative value of an object (calls `neg`)
 ++              # increments a variable's value (calls `inc`)
 --              # decrements a variable's value (calls `dec`)
-~               # the 'not' value of a number (calls `not`)
+~               # the 'not' value of an onject (calls `not`)
 \               # takes reference to a variable
 *               # dereferences a reference
 :               # initializes a new hash
