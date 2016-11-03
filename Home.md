@@ -1272,7 +1272,7 @@ for (1..5) { |item|
 }
 ```
 
-Array `each` method:
+`.each` method:
 
 ```ruby
 (1..5).each { |i|
