@@ -1267,8 +1267,7 @@ for item in (1..5) {
 `for`each loop (*deprecated*):
 
 ```ruby
-var arr = 1..5
-for (arr) { |item|
+for (1..5) { |item|
     say item
 }
 ```
@@ -1276,8 +1275,7 @@ for (arr) { |item|
 Array `each` method:
 
 ```ruby
-var arr = 1..5
-arr.each { |i|
+(1..5).each { |i|
     say i**2
 }
 ```
