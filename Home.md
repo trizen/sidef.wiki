@@ -991,7 +991,7 @@ A slurpy variable in the form of `*name` can be used as a function parameter to 
 
 ```ruby
 func f(*args) {
-   say args  #=> [1, 2, 3]
+   say args       #=> [1, 2, 3]
 }
 
 f(1, 2, 3)
@@ -1001,7 +1001,7 @@ Alternatively, by using a named variable in the form of `:name`, the arguments a
 
 ```ruby
 func f(:pairs) {
-   say pairs         # prints: Hash(a => 1, b => 2)
+   say pairs      #=> Hash(a => 1, b => 2)
 }
 
 f(a => 1, b => 2)
