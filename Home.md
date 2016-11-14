@@ -21,7 +21,7 @@ When the `cpan` command is not available, try:
 $ perl -MCPAN -e "CPAN::Shell->install(q{Sidef})"
 ```
 
-*IMPORTANT*: before installing Sidef, make sure the following libraries are installed: [GMP](https://gmplib.org/), [MPFR](http://www.mpfr.org/) and [MPC](http://www.multiprecision.org/).
+**IMPORTANT**: before installing Sidef, make sure the following libraries are installed: [GMP](https://gmplib.org/), [MPFR](http://www.mpfr.org/) and [MPC](http://www.multiprecision.org/).
 
 To install Sidef manually, download the [latest version](https://github.com/trizen/sidef/archive/master.zip), unzip it and follow the installation steps:
 
