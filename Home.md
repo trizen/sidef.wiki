@@ -432,8 +432,8 @@ say ::sqrt(42)     # calls the `sqrt` method on the number `42`
 There are two method-invocation operators in Sidef: `.` and `->`.
 
 ```ruby
-20 + 5.sqrt    # means: (20 + (5.sqrt))
-20 + 5->sqrt   # means: ((20 + 5).sqrt)
+20 + 5.sqrt    # means: 20 + sqrt(5)
+20 + 5->sqrt   # means: sqrt(20 + 5)
 ```
 
 `->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
