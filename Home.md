@@ -975,7 +975,7 @@ say foo(1)             # prints: 3  (the result of: 1 + 1+1)
 say foo(21,21)         # prints: 42 (the result of: 21 + 21)
 ```
 
-### Named parameters
+### Named parameters (a.k.a. keyword arguments)
 
 This is a very nice feature borrowed from Perl 6 which allows a function to be called with named parameters, giving us the flexibility to put the arguments in no specific order:
 
