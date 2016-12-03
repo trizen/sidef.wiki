@@ -187,7 +187,7 @@ say 5.of { lcg2.rand }
 [41, 18467, 6334, 26500, 19169]
 ```
 
-A last example, implementing a naive algorithm that finds the longest common substring from two given strings, illustrating the declaration of functions with typed parameters, the `gather/take` construct and the set-intersection operator (`&`).
+A last example, implementing a simple algorithm that finds the longest common substring from two given strings, illustrating the declaration of functions with typed parameters, the `gather/take` construct and the set-intersection operator (`&`).
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
@@ -444,6 +444,66 @@ say ( 50.(["+", "-"].rand)(30) )    # prints 20 or 80
 ```
 
 If a method is not found for a given object, Sidef will throw a run-time error.
+
+## Built-in classes
+
+In the current implementation of the language, we have the following built-in classes:
+
+* [Convert](https://github.com/trizen/sidef/tree/master/lib/Sidef/Convert)
+  * [Convert](https://github.com/trizen/sidef/blob/master/lib/Sidef/Convert/Convert.pod)
+* [Math](https://github.com/trizen/sidef/tree/master/lib/Sidef/Math)
+  * [Math](https://github.com/trizen/sidef/blob/master/lib/Sidef/Math/Math.pod)
+* [Object](https://github.com/trizen/sidef/tree/master/lib/Sidef/Object)
+  * [Enumerator](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/Enumerator.pod)
+  * [Lazy](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/Lazy.pod)
+  * [LazyMethod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/LazyMethod.pod)
+  * [Object](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/Object.pod)
+* [Perl](https://github.com/trizen/sidef/tree/master/lib/Sidef/Perl)
+  * [Perl](https://github.com/trizen/sidef/blob/master/lib/Sidef/Perl/Perl.pod)
+* [Sys](https://github.com/trizen/sidef/tree/master/lib/Sidef/Sys)
+  * [Sig](https://github.com/trizen/sidef/blob/master/lib/Sidef/Sys/Sig.pod)
+  * [Sys](https://github.com/trizen/sidef/blob/master/lib/Sidef/Sys/Sys.pod)
+* [Time](https://github.com/trizen/sidef/tree/master/lib/Sidef/Time)
+  * [Gmtime](https://github.com/trizen/sidef/blob/master/lib/Sidef/Time/Gmtime.pod)
+  * [Localtime](https://github.com/trizen/sidef/blob/master/lib/Sidef/Time/Localtime.pod)
+  * [Time](https://github.com/trizen/sidef/blob/master/lib/Sidef/Time/Time.pod)
+* [Types](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types)
+    * [Array](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Array)
+      * [Array](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Array.pod)
+      * [MultiArray](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/MultiArray.pod)
+      * [Pair](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Pair.pod)
+    * [Block](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Block)
+      * [Block](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Block/Block.pod)
+      * [Fork](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Block/Fork.pod)
+      * [Try](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Block/Try.pod)
+    * [Bool](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Bool)
+      * [Bool](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Bool/Bool.pod)
+    * [Glob](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Glob)
+      * [Backtick](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/Backtick.pod)
+      * [Dir](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/Dir.pod)
+      * [DirHandle](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/DirHandle.pod)
+      * [File](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/File.pod)
+      * [FileHandle](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/FileHandle.pod)
+      * [Pipe](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/Pipe.pod)
+      * [Socket](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/Socket.pod)
+      * [SocketHandle](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/SocketHandle.pod)
+      * [Stat](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Glob/Stat.pod)
+    * [Hash](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Hash)
+      * [Hash](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
+    * [Null](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Null)
+      * [Null](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Null/Null.pod)
+    * [Number](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Number)
+      * [Complex](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Number/Complex.pod)
+      * [Number](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Number/Number.pod)
+    * [Range](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Range)
+      * [Range](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Range/Range.pod)
+      * [RangeNumber](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Range/RangeNumber.pod)
+      * [RangeString](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Range/RangeString.pod)
+    * [Regex](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Regex)
+      * [Match](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Regex/Match.pod)
+      * [Regex](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Regex/Regex.pod)
+    * [String](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/String)
+      * [String](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/String/String.pod)
 
 ## Variables
 
