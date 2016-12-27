@@ -908,6 +908,18 @@ say lzsplit('')         #=> ["A", "-", "B", "-", "C"]
 say lzsplit('-')        #=> ["A", "B", "C"]
 ```
 
+## Method introspection
+
+`Object.methods()` provides a simple way to find the methods implemented in the class of the self object. It returns a `Hash` with the method names as keys and `LazyMethod` objects as values.
+
+Example:
+
+```ruby
+var methods = (1..10 -> methods)
+say methods.keys                   #=> ["call", "dump", "iter", "new", "prod", "sum"]
+say methods{:sum}()                #=> 55
+```
+
 ## Functions
 
 Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
@@ -1829,6 +1841,13 @@ A negative third argument will create a descending range:
 for i in RangeNum(10, 5, -1) {    # count from 10 down to 5
     say i
 }
+```
+
+The `RangeNumber` class inherits methods from `Range` class, but it also implements some useful methods for working with numerical ranges, such as:
+
+```ruby
+say  sum(1..10, {|n| n**3 })     # sum of the first 10 cubes
+say prod(1..10, {|n| n**2 })     # product of the first 10 squares
 ```
 
 ## Hashes
