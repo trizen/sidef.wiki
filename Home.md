@@ -721,7 +721,7 @@ The common way of declaring constants in Sidef, is by using the `const` keyword:
 ```ruby
 const pi = 3.14
 say pi                 # prints: 3.14
-#pi = 3                 # compile-time error: can't modify non-lvalue constant
+#pi = 3                # compile-time error: can't modify non-lvalue constant
 ```
 
 This kind of constants are created lexically at run-time, but are initialized only once and cannot be changed during the execution of the program.
