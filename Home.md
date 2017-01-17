@@ -269,7 +269,7 @@ class           # declare a class
 module          # declare a module
 subset          # declare a subset
 struct          # declare a structure
-const           # declare a run-time static constant
+const           # declare a run-time dynamic constant
 static          # declare a run-time static variable
 define          # declare and assign a compile-time static constant
 enum            # declare and assign a list of constants with distinct numbers
@@ -724,7 +724,19 @@ say pi                 # prints: 3.14
 #pi = 3                # compile-time error: can't modify non-lvalue constant
 ```
 
-This kind of constants are created lexically at run-time, but are initialized only once and cannot be changed during the execution of the program.
+This kind of constants are created dynamically at run-time, but cannot be changed during the execution of the program.
+
+The dynamical property can be illustrated as following:
+
+```ruby
+func f(a) {
+    const x = a
+    return (x + 2)
+}
+
+say f(40)       #=> 42
+say f(50)       #=> 52
+```
 
 #### **define**
 
@@ -2556,8 +2568,8 @@ say spec.rel2abs(spec.curdir)
 There is a special syntax for literal Perl modules, which creates a special module-caller object, without `require`-ing the module in the first place.
 
 ```ruby
-%s<LWP::UserAgent>;         # object-oriented module
-%S<File::Spec::Functions>;  # function oriented module
+%O<LWP::UserAgent>;         # object-oriented module
+%S<File::Spec::Functions>;  # subroutine/function oriented module
 ```
 
 This allows us to ignore the return value of `require` and declare the module-caller afterwards.
@@ -2581,9 +2593,9 @@ Due to the fact that we can interact with Perl modules, we can also create graph
 ```ruby
 require('Gtk2') -> init
 
-var gtk2   = %s<Gtk2>
-var window = %s<Gtk2::Window>.new
-var label  = %s<Gtk2::Label>.new('Goodbye, World!')
+var gtk2   = %O<Gtk2>
+var window = %O<Gtk2::Window>.new
+var label  = %O<Gtk2::Label>.new('Goodbye, World!')
 
 window.set_title('Goodbye, World!')
 window.signal_connect(destroy => { gtk2.main_quit })
