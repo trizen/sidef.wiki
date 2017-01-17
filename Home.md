@@ -726,11 +726,11 @@ say pi                 # prints: 3.14
 
 This kind of constants are created dynamically at run-time, but cannot be changed during the execution of the program.
 
-When declared inside a class or a function, the constant is created and initialized dynamically, which is illustrated in the following example:
+When declared inside a class or a function, the constant is created and initialized dynamically, as illustrated in the following example:
 
 ```ruby
 func f(a) {
-    const x = a
+    const x = a          # created dynamically at each function call
     return (x + 2)
 }
 
