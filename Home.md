@@ -1904,7 +1904,7 @@ say vals                        # [1,2,3]
 
 # Using the keys defined inside an array
 var keys = %w(a b c)
-var *vals = hash{keys}
+var *vals = hash{keys...}
 
 # Print the values
 say vals                        # [1,2,3]
