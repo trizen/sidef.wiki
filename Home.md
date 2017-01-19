@@ -95,9 +95,9 @@ If we save the content in a new file called **`hello.sf`**, we can execute the c
 $ sidef hello.sf
 ```
 
-### Real-world code
+### Real code
 
-Before taking a closer look at the syntax of the language, let's take a brief look at how a real-world program might look like. The following program defines the Bitmap class and generates a PPM file with a color palette:
+Before taking a closer look at the syntax of the language, let's take a brief look at how a real program might look like. The following program defines the Bitmap class and generates a PPM file with a color palette:
 
 ```ruby
 subset Int   < Number {|n| n.is_int  }
