@@ -68,7 +68,7 @@ Those commands will download and unpack the latest version of Sidef and will exe
 
 To execute a Sidef script, run:
 ```console
-$ ./sidef ../scripts/sierpinski_triangle.sf
+$ ./sidef ../scripts/sierpinski_carpet.sf
 ```
 
 You can, also, add the following alias to your `~/.bashrc` or `~/.zshrc`:
