@@ -1391,7 +1391,7 @@ Recursive block:
 
 Things to remember:
  1. `run` is used for running a block.
- 2. `call` is used for calling a block.
+ 2. `call` is used for calling a function.
  3. `.each{}` method is used for iteration over arrays.
  4. `while` is used to run the block as long as the condition is `true`.
  5. `|x,y,z|` is used to capture the block arguments in variables.
