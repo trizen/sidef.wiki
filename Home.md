@@ -1228,7 +1228,7 @@ say fib(12)      # prints: 144
 
 We have three functions, where the first two, each have an expression as a parameter. Sidef will check each expression for equality with a given argument and will call the corresponding function when it passes the test. Otherwise, it will default to the third function.
 
-Additionally, we can specify blocks instead of expressions:
+Alternatively, we can specify a block instead of an expression:
 
 ```ruby
 func fib (Number n { _ <= 1} = 0) {
@@ -1244,7 +1244,7 @@ say fib(12)      # prints: 144
 
 When a block is specified, the type and the name of the variable must come before the block and any default values goes after the block. The types and the default values can be omitted.
 
-Also, we can omit the name of the parameters as well:
+The name of the parameters can be omitted as well:
 
 ```ruby
 func fib({.is_neg})  { NaN }
