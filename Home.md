@@ -901,7 +901,7 @@ Currently, the `.iter()` method is defined in the following built-in classes: Ar
 
 ### Lazy methods
 
-Lazy methods provide an interesting concept of partially applying a method on a given object, delaying the evaluation until the result is needed.
+A lazy method is an interesting concept of partially applying a method on a given object, delaying the evaluation until the result is needed.
 
 ```ruby
 var lz = 42.method('>')        #=> LazyMethod
@@ -918,6 +918,15 @@ var lzsplit = str.method(:uc).method(:split)
 
 say lzsplit('')         #=> ["A", "-", "B", "-", "C"]
 say lzsplit('-')        #=> ["A", "B", "C"]
+```
+
+This concept can also be used to create partial virtual functions:
+
+```ruby
+var add1 = 1.method('+')
+var eqv2 = 2.method('==')
+
+say (1..100 -> map{ add1(_) }.grep{ eqv2(_) })    #=> [2]
 ```
 
 ## Method introspection
