@@ -2097,17 +2097,23 @@ var bool = file.open_r(\var fh)     # same thing, but returns a Boolean value
 
 ### File handles
 
-To read the content of a file inside a string, we can use the `.slurp` method on a `FileHandle` object:
+For reading the content of a file into a string, we can use the `FileHandle.slurp()` method:
 
 ```ruby
-var content = fh.slurp             # reads the content of the file and returns the result
+var str = fh.slurp         # reads the content of the file into a string
 ```
 
-To read one line at a time, we can use the `FileHandle.each {}` method:
+Alternatively, the `FileHandle.lines()` method will return an array will each line from the file:
+
+```ruby
+var arr = fh.lines         # reads the content of the file into an array
+```
+
+For reading one line at a time, we can use the `FileHandle.each{}` method:
 
 ```ruby
 fh.each { |line|
-     say "[#{$.}] #{line.chomp}"
+     say line
 }
 ```
 
