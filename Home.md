@@ -1855,7 +1855,7 @@ for i in RangeNum(10, 5, -1) {    # count from 10 down to 5
 }
 ```
 
-The `RangeNumber` class inherits methods from `Range` class, but it also implements some useful methods for working with numerical ranges, such as:
+The `RangeNumber` class inherits methods from the `Range` class, but it also implements some useful methods for working with numerical ranges, such as:
 
 ```ruby
 say  sum(1..10, {|n| n**3 })     # sum of the first 10 cubes
