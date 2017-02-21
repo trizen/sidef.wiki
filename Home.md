@@ -1257,7 +1257,7 @@ say fib(12)      # prints: 144
 
 ### Returned type
 
-Sidef also has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function.
+Sidef also has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function declaration.
 
 ```ruby
 func ieq(a, b) -> Bool {
