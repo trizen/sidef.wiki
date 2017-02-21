@@ -1350,7 +1350,7 @@ for item in (1..5) {
 }
 ```
 
-`for`each loop (*deprecated*):
+`for`each loop:
 
 ```ruby
 for (1..5) { |item|
