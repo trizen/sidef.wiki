@@ -426,7 +426,14 @@ Starting with Sidef 2.30, a method can be invoked, using the prefix notation, ev
 func sqrt(n) { "sqrt of #{n} is #{n.sqrt}" }
 
 say   sqrt(42)     # calls the `sqrt` function defined above
-say ::sqrt(42)     # calls the `sqrt` method on the number `42`
+say ::sqrt(42)     # calls the `Number.sqrt()` method
+```
+
+Also, by placing `::` in front of a method name, Sidef will parse it as a prefix operator, which allows the parenthesis to be omitted when invoked on only one object:
+
+```ruby
+::log 42       # means: log(42)
+::sqrt 1+2     # means: sqrt(1+2)
 ```
 
 There are two method-invocation operators in Sidef: `.` and `->`.
@@ -437,6 +444,13 @@ There are two method-invocation operators in Sidef: `.` and `->`.
 ```
 
 `->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
+
+Additionally, any alphanumeric method name can be used as an infix operator, by surrounding it with two carets:
+
+```ruby
+(1 ^add^ 2)           # means: 1.add(2)
+(Math ^sum^ (1,2,3))  # means: Math.sum(1,2,3)
+```
 
 There is also support for calling a method which its name is not known until at run-time, which can be any expression that evaluates to a string:
 ```ruby
