@@ -142,7 +142,7 @@ for i,j in (^b.height ~X ^b.width) {
 %f"palette.ppm".write(b.p6, :raw)
 ```
 
-The following image is produced:
+By executing the code, the following image is produced:
 
 ![palette](http://trizen.go.ro/files/palette.png)
 
