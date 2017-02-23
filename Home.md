@@ -194,7 +194,7 @@ A last example, implementing a simple algorithm that finds the longest common su
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
-    for i,j in @(0 .. word.len).combinations(2) {
+    for i,j in (0..word.len -> to_a.combinations(2)) {
         take(word.substr(i, j-i))
     }
   }
