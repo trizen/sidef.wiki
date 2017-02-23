@@ -1281,6 +1281,39 @@ func fib(n)          { fib(n-1) + fib(n-2) }
 say fib(12)      # prints: 144
 ```
 
+Combining the power of multiple dispatch with subsets and pattern matching, we can achieve impressive results, as illustrated in the following example, which implements the [arithmetic derivative](https://en.wikipedia.org/wiki/Arithmetic_derivative) recursively for all integers and fractions:
+
+```ruby
+subset Integer  < Number   { .is_int   }
+subset Positive < Integer  { .is_pos   }
+subset Negative < Integer  { .is_neg   }
+subset Prime    < Positive { .is_prime }
+
+func arithmetic_derivative((0)) { 0 }
+func arithmetic_derivative((1)) { 1 }
+
+func arithmetic_derivative(_ < Prime) { 1 }
+
+func arithmetic_derivative(n < Negative) {
+    -arithmetic_derivative(-n)
+}
+
+func arithmetic_derivative(n < Positive) is cached {
+
+    var a = n.factor.rand
+    var b = n/a
+
+    arithmetic_derivative(a)*b + a*arithmetic_derivative(b)
+}
+
+func arithmetic_derivative(Number n) {
+    var (a, b) = n.parts
+    (arithmetic_derivative(a)*b - arithmetic_derivative(b)*a) / b**2
+}
+
+printf("(42!)' = %s\n", arithmetic_derivative(42!))
+```
+
 ### Returned type
 
 Sidef also has the capability to check the return type of a function and stop the execution of the program if the returned type doesn't match the type defined in the function declaration.
