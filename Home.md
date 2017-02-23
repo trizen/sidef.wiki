@@ -128,8 +128,11 @@ class Bitmap(width < UInt, height < UInt) {
     }
 
     method p6 {
-        "P6\n#{width} #{height}\n255\n" +
-            data.map {|p| [p.R, p.G, p.B].pack('C3') }.join
+        <<-EOT + data.map {|p| [p.R, p.G, p.B].pack('C3') }.join
+        P6
+        #{width} #{height}
+        255
+        EOT
     }
 }
 
