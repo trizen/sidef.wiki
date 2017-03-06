@@ -2425,84 +2425,30 @@ Classes in Sidef are a little bit different than traditional classes. Values of 
 
 ### Class inheritance:
 
-A class can inherit methods from other classes by using the special `<<` operator-like, followed by one or more class names separated by commas:
+A class can inherit methods from other classes by using the special operator-like `<`, followed by one or more class names separated by commas:
 
 ```ruby
-class Animal {
-
+class Animal(String name, Number age)  {
+    method speak { "..." }
 }
 
-class Mammal << Animal {
-
+class Dog(String color) < Animal {
+    method speak { "woof" }
+    method ageHumanYears { self.age * 7 }
 }
 
-class Reptile << Animal {
-
+class Cat < Animal {
+    method speak { "meow" }
 }
 
-class Dog << Mammal {
+var dog = Dog(name: "Sparky", age: 6, color: "white")
+var cat = Cat(name: "Mitten", age: 3)
 
-}
-```
-
-A more detailed example:
-```ruby
-class Phone {
-    method turnOn {
-        say "Turned ON"
-    }
-}
-
-class Samsumg(String model) < Phone {
-    method getWIFIConnection() {
-        say "WIFI connected"
-    }
-
-    method cameraClick() {
-        say "Camera clicked"
-    }
-
-    method cameraClick(String cameraMode) {
-        say ("Camera clicked in " + cameraMode + " Mode")
-    }
-}
-
-var s6 = Samsumg(model: "Galaxy S6 Edge")
-
-s6.turnOn()
-s6.cameraClick()
-s6.cameraClick("Panorama")
-```
-
-Output:
-```text
-Turned ON
-Camera clicked
-Camera clicked in Panorama Mode
-```
-
-### Class fields inheritance
-
-An experimental feature, introduced in version 2.24, allows the inheritance of class variables and class attributes from inherited classes:
-
-```ruby
-class Foo(x = "a") {
-
-}
-
-class Bar(y = 1) < Foo {
-
-}
-
-class Baz(z) < Bar {
-
-}
-
-var obj = Baz(y: 42, z: 'b')
-
-say obj.x       # => 'a'
-say obj.y       # => 42
-say obj.z       # => 'b'
+say dog.speak          #=> woof
+say cat.speak          #=> meow
+say cat.age            #=> 3
+say dog.ageHumanYears  #=> 42
+say dog.color          #=> white
 ```
 
 ### Metaprogramming 
