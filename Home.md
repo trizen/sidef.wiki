@@ -2425,7 +2425,7 @@ Classes in Sidef are a little bit different than traditional classes. Values of 
 
 ### Class inheritance:
 
-A class can inherit methods from other classes by using the special operator-like `<`, followed by one or more class names separated by commas:
+A class can inherit methods from other classes by using the special operator `<`, followed by the name of the inherited class:
 
 ```ruby
 class Animal(String name, Number age)  {
@@ -2449,6 +2449,14 @@ say cat.speak          #=> meow
 say cat.age            #=> 3
 say dog.ageHumanYears  #=> 42
 say dog.color          #=> white
+```
+
+Multiple inheritance is declared with the `<<` operator, followed by two or more class names, separated by commas:
+
+```ruby
+class Camera { }
+class MobilePhone { }
+class CameraPhone << Camera, MobilePhone { }
 ```
 
 ### Metaprogramming 
