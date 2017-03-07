@@ -338,6 +338,7 @@ Additionally to prefix operators, Sidef also defines a small list of postfix ope
 ++               # post-increments a variable's value (calls `inc`)
 --               # post-decrements a variable's value (calls `dec`)
 !                # factorial operation
+!!               # double-factorial operation
 ...              # unpacks an object into a list
 ```
 
@@ -448,11 +449,11 @@ There are two method-invocation operators in Sidef: `.` and `->`.
 
 `->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
 
-Additionally, any alphanumeric method name can be used as an infix operator, by surrounding it with two carets:
+Additionally, any alphanumeric method name can be used as an infix operator, by surrounding it with two backticks:
 
 ```ruby
-(1 ^add^ 2)           # means: 1.add(2)
-(Math ^sum^ (1,2,3))  # means: Math.sum(1,2,3)
+(1 `add` 2)           # means: 1.add(2)
+(Math `sum` (1,2,3))  # means: Math.sum(1,2,3)
 ```
 
 There is also support for calling a method which its name is not known until at run-time, which can be any expression that evaluates to a string:
