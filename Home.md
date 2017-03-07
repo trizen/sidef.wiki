@@ -811,7 +811,7 @@ say x                 # prints: 20
 
 ## Blocks
 
-In Sidef, a `block of code` is an object which encapsulates one or more expressions. The block is delimited by a pair of curly braces (`{}`).
+In Sidef, a block of code is an object which encapsulates one or more expressions. The block is delimited by a pair of curly braces (`{}`).
 
 ```ruby
 var block = {
