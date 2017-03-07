@@ -835,9 +835,9 @@ The `.call` method treats the block as a function, while the `.run` method runs 
 Blocks are also used as arguments to many built-in methods to create iterators or to compute values.
 
 ```ruby
-{ print "Sidef! " } * 3        # Prints "Sidef! Sidef! Sidef! "
-5.times {|x| print x }         # Prints "12345"
-[1,2,3].sort {|a,b| b <=> a}   # Returns a new array: [3,2,1]
+{ print "Sidef! " } * 3        # prints "Sidef! Sidef! Sidef! "
+5.times {|x| print x }         # prints "12345"
+[1,2,3].sort {|a,b| b <=> a }  # returns a new array: [3,2,1]
 ```
 
 ### Block parameters
