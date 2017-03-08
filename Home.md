@@ -1362,6 +1362,18 @@ The name of the function is optional. If the name is omitted, an anonymous funct
 [1,2,3].sort(->(a,b) { b <=> a })
 ```
 
+This notation is close to a lambda function, as illustrated in the following declaration of the [Y-combinator](https://en.wikipedia.org/wiki/Fixed-point_combinator#Fixed_point_combinators_in_lambda_calculus):
+```ruby
+var y = ->(f) {->(g) {g(g)}(->(g) { f(->(*args) {g(g)(args...)})})}
+
+var fib = ->(f) { ->(n) { n < 2 ? n : (f(n-2) + f(n-1)) } }
+say 10.of { |i| y(fib)(i) }
+```
+Output:
+```
+[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+```
+
 ## Loops
 
 Creating loops in Sidef is as simple as it can get. Any loop can be stopped with the `break` keyword.
