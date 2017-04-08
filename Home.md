@@ -1581,7 +1581,7 @@ EOF
 Indented HERE-document (with interpolation):
 ```ruby
 func hello(arg) {
-    return <<"-EOT"
+    return <<-"EOT"
     Hello, #{arg}!
     EOT
 }
@@ -1592,7 +1592,7 @@ print hello('Sidef')    # prints: 'Hello, Sidef!'
 You can also single-quote an indented HERE-document, which will not interpolate:
 ```ruby
 {
-    print <<'-EOT';
+    print <<-'EOT';
     Not interpolated: #{1+2}
     EOT
 }.run;     # prints: 'Not interpolated: #{1+2}'
