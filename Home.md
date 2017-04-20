@@ -194,13 +194,13 @@ A last example, implementing a simple algorithm that finds the longest common su
 ```ruby
 func createSubstrings(String word) -> Array {
   gather {
-    (word.len+1).combinations(2, {|i,j|
-      take(word.substr(i, j-i))
+    combinations(word.len+1, 2, {|i,j|
+        take(word.substr(i, j-i))
     })
   }
 }
 
-func findLongestCommon(String first, String second) -> Str {
+func findLongestCommon(String first, String second) -> String {
     createSubstrings(first) & createSubstrings(second) -> max_by { .len }
 }
 
