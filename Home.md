@@ -830,14 +830,34 @@ block.call(1,2)    # this calls the block as a function
 
 The `.call` method treats the block as a function, while the `.run` method runs the block as an expression, without taking into account named parameters or multiple dispatch (the features that functions have), therefore `.run` is slightly faster.
 
-### Block iterators
+### Block callbacks
 
-Blocks are also used as arguments to many built-in methods to create iterators or to compute values.
+Blocks are also used as arguments to many built-in methods as callback blocks:
 
 ```ruby
 { print "Sidef! " } * 3        # prints "Sidef! Sidef! Sidef! "
 5.times {|x| print x }         # prints "12345"
 [1,2,3].sort {|a,b| b <=> a }  # returns a new array: [3,2,1]
+```
+
+Starting with version 3.00, Sidef introduced the following Block methods:
+
+```ruby
+say {|n| n**2 }.map(1..5)        #=> [1, 4, 9, 16, 25]
+say { .is_odd }.grep([1,2,3,4])  #=> [1, 3]
+```
+
+...and the `Block.each` method, which is also aliased as `<<`:
+
+```ruby
+{|n| say n**2 }.each(1..5)
+{|n| say n**2 } << 1..5
+```
+
+Each of those methods accept more than one argument, such as:
+
+```ruby
+{|n| say n**2 } << (1..3, 100..103, 1000..1003)
 ```
 
 ### Block parameters
