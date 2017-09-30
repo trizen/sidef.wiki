@@ -277,7 +277,7 @@ static          # declare a run-time static variable
 define          # declare and assign a compile-time static constant
 enum            # declare and assign a list of constants with distinct numbers
 
-eval            # evals some arbitrary Sidef code in the current scope
+eval            # evaluates any arbitrary Sidef code in the current scope
 warn            # prints an warning to STDERR followed by the current file name and the line number
 die             # raises an error followed by the current file name and the line number
 read            # reads from standard input a type of data (e.g.: read(Number))
