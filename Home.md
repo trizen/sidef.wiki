@@ -2601,7 +2601,7 @@ Sidef can interact with Perl modules in a very easy way. There is the `require` 
 ```ruby
 var lwp  = require('LWP::UserAgent')
 var ua   = lwp.new(show_progress => 1)
-var resp = ua.get('http://example.com')
+var resp = ua.get('http://example.net')
 
 if (resp.is_success) {
     say resp.decoded_content.length
