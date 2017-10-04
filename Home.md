@@ -1071,6 +1071,18 @@ func fib(n) is cached {
 say fib(100)              # prints: 354224848179261915075
 ```
 
+Starting with Sidef 3.04, the method `Block.cache()` will turn on the memoization on the self-block. Correspondingly, `Block.uncache()` will disable the memoization mechanism and cleans-up the cache on the self-block.
+
+```ruby
+func fib(n) {
+   n <= 1 ? n : fib(n-1)+fib(n-2)
+}
+
+fib.cache       # enables memoization
+say fib(100)    #=> 354224848179261915075
+fib.uncache     # disables memoization
+```
+
 ### Function parameters
 
 The parameters of a function can be defined to have a default value when the function is called with a lower number of arguments than required.
