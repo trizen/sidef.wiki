@@ -467,8 +467,6 @@ If a method is not found for a given object, Sidef will throw a run-time error.
 
 In the current implementation of the language, we have the following built-in classes:
 
-* [Convert](https://github.com/trizen/sidef/tree/master/lib/Sidef/Convert)
-  * [Convert](https://github.com/trizen/sidef/blob/master/lib/Sidef/Convert/Convert.pod)
 * [Math](https://github.com/trizen/sidef/tree/master/lib/Sidef/Math)
   * [Math](https://github.com/trizen/sidef/blob/master/lib/Sidef/Math/Math.pod)
 * [Object](https://github.com/trizen/sidef/tree/master/lib/Sidef/Object)
@@ -476,6 +474,7 @@ In the current implementation of the language, we have the following built-in cl
   * [Lazy](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/Lazy.pod)
   * [LazyMethod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/LazyMethod.pod)
   * [Object](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/Object.pod)
+  * [Convert](https://github.com/trizen/sidef/blob/master/lib/Sidef/Object/Convert.pod)
 * [Perl](https://github.com/trizen/sidef/tree/master/lib/Sidef/Perl)
   * [Perl](https://github.com/trizen/sidef/blob/master/lib/Sidef/Perl/Perl.pod)
 * [Sys](https://github.com/trizen/sidef/tree/master/lib/Sidef/Sys)
