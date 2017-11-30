@@ -1247,6 +1247,20 @@ greet(Hey("Baz"))       # ok
 greet(Hello("Bar"))     # fail: `Hello` is too primitive
 ```
 
+Subsets can also be used for combining multiple types into one type, creating an union type:
+
+```ruby
+subset StrNum < String, Number
+
+func concat(a < StrNum, b < StrNum) {
+    a + b
+}
+
+say concat("o", "k")       # ok
+say concat(13, 29)         # 42
+say concat([41], [42])     # runtime error
+```
+
 ### Multiple dispatch
 
 Starting with version 2.12, Sidef includes multiple dispatch for functions and methods, based on the number of arguments and their types.
