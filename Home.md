@@ -1176,7 +1176,7 @@ func concat(String a, String b) {
 Now, the function can only be called with strings as arguments:
 
 ```ruby
-say concat("x", "y")  # ok
+say concat("o", "k")  # ok
 say concat(1, 2)      # run-time error
 ```
 
