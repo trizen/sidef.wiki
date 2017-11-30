@@ -673,14 +673,28 @@ The special topic variable (`_`) is declared at compile-time in each block-objec
 
 ```ruby
 [25,36,49].map {.sqrt} \
-          .each{.to_s.say}
+          .each{.log.say}
 ```
 
-`.sqrt` really means `_.sqrt`, and `.to_s.say` means `_.to_s.say`.
+`.sqrt` really means `_.sqrt`, and `.log.say` means `_.log.say`.
 
-The code works like this: the `map` method will iterate over the anonymous array and will assign each number to the topic variable `_`, then it will run the block and will store the returned value inside a new array. When the iteration is complete, the `map` method will return the new array, on which we call the `each` method with another block as the argument.
+The `map` method iterates over the anonymous array and calls the block for each element of the array, which gets set to the topic variable `_`. When the iteration is complete, the `map` method will return the new array, on which we call the `each` method with another block as the argument.
 
-The `each` method, as the `map` method, will iterate over the array and will run the block for each element of the array, which will get assigned to the topic variable `_`, on which we call the `to_s` method, followed by `say`, converting the number to a string then printing it to the standard output.
+The `each` method, as the `map` method, will iterate over the array and will run the block for each element of the array, which will get assigned to the topic variable `_`, on which we call the `log` method, followed by `say`.
+
+Additionally, same as in Perl 6, we can lookup an element from an array or an hash stored inside the topic variable, using the following syntax:
+
+```ruby
+var _ = [41, 42, 43]
+say .[1]               # same as: _[1]
+```
+
+and
+
+```ruby
+var _ = Hash(a => 41, b => 42, c => 43)
+say .{:b}              # same as: _{"b"}
+```
 
 ### Magic variables
 
@@ -1683,7 +1697,7 @@ array[1] = 7
 say array
 ```
 
-Arrays are simple objects which can store other objects. In Sidef, an array can grow as long as the system memory permits it.<br/>
+Arrays are simple objects which can store other objects, and provide a zero-based indexing. In Sidef, an array can grow as much as the system memory permits it.<br/>
 
 Array autovivification:
 
@@ -1979,13 +1993,15 @@ var hash = Hash(
 Working with hashes is almost the same as working with arrays, but instead of specifying a position index in square brackets, we now lookup with a string specified in curly brackets.
 
 ```ruby
-say hash{:name}    # fetches the value for 'name'
+say hash{:name}    # prints the value associated with the "name" key
+say hash.{"name"}  # ==//==
 ```
 
 Changing a hash value:
 
 ```ruby
-hash{"age"} = 99
+hash{:age} = 99    # sets the key "age" to value 99
+hash.{"age"} = 99  # ==//==
 ```
 
 ### Multiple values
@@ -2003,14 +2019,14 @@ var hash = Hash(
 var *vals = hash{:a, :b, :c}
 
 # Print the values
-say vals                        # [1,2,3]
+say vals                        #=> [1,2,3]
 
 # Using the keys defined inside an array
 var keys = %w(a b c)
 var *vals = hash{keys...}
 
 # Print the values
-say vals                        # [1,2,3]
+say vals                        #=> [1,2,3]
 ```
 
 An empty `{}` will return the entire hash as a list of lvalue-pairs:
