@@ -627,7 +627,7 @@ var :hash = (a => 1, b => 2)   # creates an Hash
 say hash                       # prints: Hash(a => 1, b => 2)
 ```
 
-### Manipulating variables
+### Working with variables
 
 Any method applied to a variable is applied to the object stored inside the variable.
 
