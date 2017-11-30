@@ -685,13 +685,13 @@ The `each` method, as the `map` method, will iterate over the array and will run
 Additionally, same as in Perl 6, we can lookup an element from an array or an hash stored inside the topic variable, using the following syntax:
 
 ```ruby
-say [[41, 'a'], [42, 'b'], [43, 'c']].map { .[0] }                 #=> [41, 42, 43]
+say [[41, 'a'], [42, 'b'], [43, 'c']].map { .[0] }              #=> [41, 42, 43]
 ```
 
 and
 
 ```ruby
-say [Hash(a => 41), Hash(a => 42), Hash(a => 43)].map { .{:a} }    #=> [41, 42, 43]
+say [Hash(a => 41), Hash(a => 42), Hash(a => 43)].map { .{:a} } #=> [41, 42, 43]
 ```
 
 ### Magic variables
