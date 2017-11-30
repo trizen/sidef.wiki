@@ -27,8 +27,8 @@ To install Sidef manually, download the [latest version](https://github.com/triz
 
 ```console
 $ perl Build.PL
-$ ./Build installdeps
-$ ./Build install
+# ./Build installdeps
+# ./Build install
 ```
 
 When [Module::Build](https://metacpan.org/pod/Module::Build) is not installed, try:
@@ -36,7 +36,7 @@ When [Module::Build](https://metacpan.org/pod/Module::Build) is not installed, t
 ```console
 $ perl Makefile.PL
 $ make test
-$ make install
+# make install
 ```
 
 For packaging Sidef, run:
