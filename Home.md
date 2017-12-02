@@ -353,7 +353,6 @@ Dir
 DirHandle
 Arr Array
 Pair
-MultiArray MultiArr
 Hash
 Str String
 Num Number
@@ -487,7 +486,6 @@ In the current implementation of the language, we have the following built-in cl
 * [Types](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types)
     * [Array](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Array)
       * [Array](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Array.pod)
-      * [MultiArray](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/MultiArray.pod)
       * [Pair](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Pair.pod)
     * [Block](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Block)
       * [Block](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Block/Block.pod)
@@ -1882,43 +1880,6 @@ An empty `[]`, will return the entire array as a list of lvalues:
 var arr = ['a', 'b', 'c']
 arr[] = ('foo', 'bar')         # replaces the entire array
 say arr                        # prints: ['foo', 'bar']
-```
-
-### Multi-arrays
-
-A multi-array is an object which incorporates one or more arrays of the same length.
-
-```ruby
-var multi_arr = [1,3]:[2,4]
-```
-
-Now, the `multi_arr` contains two arrays. We can iterate over each pair, using the `each` method:
-
-```ruby
-multi_arr.each { |x,y|
-    say "#{x} #{y}";
-}
-```
-
-which outputs:
-
-```
-1 2
-3 4
-```
-
-To combine more than two arrays, we need to use one of the following methods:
-
-```ruby
-MultiArr([1, 2, 3],
-         [4, 5, 6],
-         [7, 8, 9])
-```
-
-or
-
-```ruby
-[1,2,3].pair_with([4,5,6],[7,8,9])
 ```
 
 ## Ranges
