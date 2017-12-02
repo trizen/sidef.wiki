@@ -1761,7 +1761,7 @@ Internally, the `unroll_operator` method is called, which can, also, be implemen
 
 ### Map operator
 
-The array mapping operator works exactly like the `Array.map{}` method, but it's much efficient and easier to write. The mapping operator must be enclosed between `» »` or `>> >>`.
+The array map operator works exactly like the `Array.map{}` method, but it's slightly more efficient and easier to write. The map operator must be enclosed between `» »` or `>> >>`.
 
 ```ruby
 [1,2,3] »*» 4      # [1*4, 2*4, 3*4]
@@ -1781,7 +1781,7 @@ Internally, the `pam_operator` method is called.
 
 ### Reduce operator
 
-This hyper-operator reduces an array to a single element. The operator needs to be enclosed inside `« »` or `<< >>`.
+This metaoperator reduces an array to a single element. The operator needs to be enclosed inside `« »` or `<< >>`.
 
 ```ruby
 [1,2,3]«+»      # 1 + 2 + 3
@@ -1814,7 +1814,7 @@ Internally, the `zip_operator` method is called.
 
 ### Wise operator
 
-Almost equivalent with the zip metaoperator, it does element-wise folding on two arbitrary nested arrays, where both arrays have the same structure.
+Almost equivalent with the zip metaoperator, it does element-wise folding on two arbitrary nested arrays, where both arrays must have the same structure.
 
 ```ruby
 [1,2]       ~W  [3,4]         # [[1,3], [2,4]]
@@ -1824,7 +1824,7 @@ Almost equivalent with the zip metaoperator, it does element-wise folding on two
 
 ### Scalar operator
 
-The scalar operator applies a given operator to the elements of any arbitrary nested arrays, where the provided scalar is used as the second operand to the given operator.
+The scalar operator applies a given operator to the elements of an arbitrary nested array, where the provided scalar is used as the second operand to the given operator.
 
 ```ruby
 [1,2,3]       ~S  5  # [[1,5], [2,5], [3,5]]
