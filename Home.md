@@ -1840,12 +1840,24 @@ A `msub` A      # matrix subtraction (entrywise)
 
 The last two methods are provided by `Array.wise_op()`, which takes two arbitrary nested arrays and an operator, folding each element (entrywise) with the provided operator.
 
-Examples:
+Example:
 
 ```ruby
 say ([1,2,[3,[4]]] `madd` [42,43,[44,[45]]])         #=> [43, 45, [47, [49]]]
+```
+
+Alternatively:
+
+```ruby
 say wise_op([1,2,[3,[4]]], '+', [42,43,[44,[45]]])   #=> [43, 45, [47, [49]]]
 say wise_op([1,2,[3,[4]]], '*', [42,43,[44,[45]]])   #=> [42, 86, [132, [180]]]
+```
+
+When the provided operator is an empty string (`''`), the pairwise elements are combined together in a new array:
+
+```ruby
+say wise_op([1,2,3], '', [4,5,6])                  #=> [[1, 4], [2, 5], [3, 6]]
+say wise_op([1,2,[3,[4]]], '', [42,43,[44,[45]]])  #=> [[1, 42], [2, 43], [[3, 44], [[4, 45]]]]
 ```
 
 Scalar operations:
