@@ -1822,6 +1822,8 @@ Almost equivalent with the zip metaoperator, it does element-wise folding on two
 [[[1]],[2]] ~W+ [[[3]],[4]]   # [[[1+3]], [2+4]]
 ```
 
+Internally, the `wise_operator` method is called.
+
 ### Scalar operator
 
 The scalar operator applies a given operator to the elements of an arbitrary nested array, where the provided scalar is used as the second operand to the given operator.
@@ -1831,6 +1833,8 @@ The scalar operator applies a given operator to the elements of an arbitrary nes
 [1,2,3]       ~S* 5  # [1*5, 2*5, 3*5]
 [1,[[2,[3]]]] ~S+ 5  # [1+5, [[2+5, [3+5]]]]
 ```
+
+Internally, the `scalar_operator` method is called.
 
 ## Matrices
 
