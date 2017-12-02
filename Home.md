@@ -1748,7 +1748,7 @@ var new_arr arr.sort {|a,b| a.lc <=> b.lc}
 var new_arr arr.sort_by { .lc }
 ```
 
-### Array unrolling
+### Unroll operator
 
 It's a nice feature from Perl 6 which unrolls two arrays and applies the operator to each argument[i], creating a new array with the results. The operator can be a method or any other valid operator and must be enclosed between `» «` or `>> <<`.
 
