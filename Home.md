@@ -1867,14 +1867,14 @@ The last two methods are provided by `Array.wise_op()`, which takes two arbitrar
 Example:
 
 ```ruby
-say ([1,2,[3,[4]]] `madd` [42,43,[44,[45]]])         #=> [43, 45, [47, [49]]]
+say ([1,2,[3,[4]]] `madd` [42,43,[44,[45]]])    #=> [43, 45, [47, [49]]]
+say ([1,2,[3,[4]]] ~W+ [42,43,[44,[45]]])       #=> [43, 45, [47, [49]]]
 ```
 
 Alternatively:
 
 ```ruby
 say wise_op([1,2,[3,[4]]], '+', [42,43,[44,[45]]])   #=> [43, 45, [47, [49]]]
-say wise_op([1,2,[3,[4]]], '*', [42,43,[44,[45]]])   #=> [42, 86, [132, [180]]]
 ```
 
 When the provided operator is an empty string (`''`), the pairwise elements are combined together in a new array:
@@ -1909,6 +1909,13 @@ say scalar_op([1,2,[3,[4]]], '+', 42)  #=> [43, 44, [45,  [46]]]
 say scalar_op([1,2,[3,[4]]], '*', 42)  #=> [42, 84, [126, [168]]]
 ```
 
+...and also equivalent with:
+
+```ruby
+say ([1,2,[3,[4]]] ~S+ 42)   #=> [43, 44, [45,  [46]]]
+say ([1,2,[3,[4]]] ~S* 42)   #=> [42, 84, [126, [168]]]
+```
+
 2-dimensional array exclusive operations:
 
 ```ruby
@@ -1934,7 +1941,7 @@ say (A `msolve` [-3, -32, -47, 49])  #=> [2, -12, -4, 1]
 
 ### Matrix iteration
 
-The extended `for-in` loop, introduced in Sidef 2.23, provides built-in support for matrix iteration, which is also useful in combination with the cross or zip array hyper-operators.
+The extended `for-in` loop, introduced in Sidef 2.23, provides built-in support for matrix iteration, which is also useful in combination with the cross or zip metaoperators.
 
 ```ruby
 for a,b in ([1,2] ~X [3,4]) {
