@@ -1759,7 +1759,7 @@ It's a nice feature from Perl 6 which unrolls two arrays and applies the operato
 
 Internally, the `unroll_operator` method is called, which can, also, be implemented in user-defined classes.
 
-### Array mapping
+### Map operator
 
 The array mapping operator works exactly like the `Array.map{}` method, but it's much efficient and easier to write. The mapping operator must be enclosed between `» »` or `>> >>`.
 
@@ -1769,9 +1769,9 @@ The array mapping operator works exactly like the `Array.map{}` method, but it's
 
 Internally, the `map_operator` method is called.
 
-### Array reverse mapping
+### Pam operator
 
-The reverse mapping calls the operator on the specified argument and each element of the array becomes an argument to the operator. The reverse mapping operator must be enclosed between `« «` or `<< <<`.
+The pam operator is kind of a reversed mapping of the array ("pam" is "map" spelled backwards), where the provided argument is used as the first operand to the operator provided. The operator must be enclosed between `« «` or `<< <<`.
 
 ```ruby
 [1,2,3] «/« 10     # [10/1, 10/2, 10/3]
@@ -1779,7 +1779,7 @@ The reverse mapping calls the operator on the specified argument and each elemen
 
 Internally, the `pam_operator` method is called.
 
-### Array reducing
+### Reduce operator
 
 This hyper-operator reduces an array to a single element. The operator needs to be enclosed inside `« »` or `<< >>`.
 
@@ -1790,7 +1790,7 @@ This hyper-operator reduces an array to a single element. The operator needs to 
 
 Internally, the `reduce_operator` method is called.
 
-### Array crossing
+### Cross operator
 
 The metaoperator `~X` or `~Xop` crosses two arrays and returns a new one.
 
@@ -1801,7 +1801,7 @@ The metaoperator `~X` or `~Xop` crosses two arrays and returns a new one.
 
 Internally, the `cross_operator` method is called.
 
-### Array zipping
+### Zip operator
 
 The metaoperator `~Z` or `~Zop` zips two arrays and returns a new one.
 
@@ -1811,6 +1811,26 @@ The metaoperator `~Z` or `~Zop` zips two arrays and returns a new one.
 ```
 
 Internally, the `zip_operator` method is called.
+
+### Wise operator
+
+Almost equivalent with the zip metaoperator, it does element-wise folding on two arbitrary nested arrays, where both arrays have the same structure.
+
+```ruby
+[1,2]       ~W  [3,4]         # [[1,3], [2,4]]
+[1,2]       ~W+ [3,4]         # [1+3, 2+4]
+[[[1]],[2]] ~W+ [[[3]],[4]]   # [[[1+3]], [2+4]]
+```
+
+### Scalar operator
+
+The scalar operator applies a given operator to the elements of any arbitrary nested arrays, where the provided scalar is used as the second operand to the given operator.
+
+```ruby
+[1,2,3]       ~S  5  # [[1,5], [2,5], [3,5]]
+[1,2,3]       ~S* 5  # [1*5, 2*5, 3*5]
+[1,[[2,[3]]]] ~S+ 5  # [1+5, [[2+5, [3+5]]]]
+```
 
 ## Matrices
 
