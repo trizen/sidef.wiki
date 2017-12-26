@@ -615,7 +615,7 @@ say z        # prints: 777
 
 ### Slurpy variables:
 
-Slurpy (or greedy) variables are a special type of variables which can be initialized with a list of values, creating automatically a container to hold the data.
+Slurpy variables are a special type of variables which can be initialized with a list of values, creating automatically a container to hold the data.
 
 ```ruby
 var *arr = (1,2,3)    # creates an Array
@@ -751,9 +751,9 @@ say pi                 # prints: 3.14
 #pi = 3                # compile-time error: can't modify non-lvalue constant
 ```
 
-This kind of constants are created dynamically at run-time, but cannot be changed during the execution of the program.
+This kind of constants are created dynamically at runtime and cannot be changed after initialization.
 
-When declared inside a class or a function, the constant is created and initialized dynamically, as illustrated in the following example:
+When declared inside function or a class, the constant is created and initialized dynamically, as illustrated in the following example:
 
 ```ruby
 func f(a) {
@@ -828,17 +828,6 @@ var block = {
 }
 ```
 
-### Block calls
-
-Being an object, we have the possibility to call methods on it:
-
-```ruby 
-block.run(1,2)     # this runs the block as an expression
-block.call(1,2)    # this calls the block as a function
-```
-
-The `.call` method treats the block as a function, while the `.run` method runs the block as an expression, without taking into account named parameters or multiple dispatch (the features that functions have), therefore `.run` is slightly faster.
-
 ### Block callbacks
 
 Blocks are also used as arguments to many built-in methods as callback blocks:
@@ -863,7 +852,7 @@ say { .is_odd }.grep([1,2,3,4])  #=> [1, 3]
 {|n| say n**2 } << 1..5
 ```
 
-Each of those methods accept more than one argument, such as:
+Each of those methods accept more than one argument, which can be any object that accepts the `.iter()` method, as in the following example:
 
 ```ruby
 {|n| say n**2 } << (1..3, 100..103, 1000..1003)
@@ -1051,7 +1040,7 @@ f("Sidef", 100)
 
 ### Closures
 
-In Sidef, all functions are first-class objects which can be passed around like any other object. Additionally, all functions (including methods) are lexical closures.
+In Sidef, all functions are first-class objects which can be passed around like any other object. Additionally, all functions and methods are lexical closures.
 
 ```ruby
 func curry(f, *args1) {
@@ -1105,7 +1094,7 @@ hello()           # prints: "Hello, Sidef!"
 hello("World")    # prints: "Hello, World!"
 ```
 
-The default value of a parameter is evaluated only when an argument is not provided for that particular parameter, and it can be any expression you like:
+The default value of a parameter is evaluated only when an argument is not provided for that particular parameter, and it can be any expression:
 
 ```ruby
 func foo (a = 1.25.sqrt, b = 1/2) {
@@ -1129,7 +1118,7 @@ say foo(21,21)         # prints: 42 (the result of: 21 + 21)
 
 ### Named parameters (a.k.a. keyword arguments)
 
-This is a very nice feature borrowed from Perl 6 which allows a function to be called with named parameters, giving us the flexibility to put the arguments in no specific order:
+This is a very nice feature which allows a function to be called with named parameters, giving us the flexibility to put the arguments in no specific order:
 
 ```ruby
 func div(a, b) {
