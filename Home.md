@@ -439,23 +439,23 @@ Also, by placing `::` in front of a method name, Sidef will parse it as a prefix
 ::sqrt 1+2     # means: sqrt(1+2)
 ```
 
-There are two method-invocation operators in Sidef: `.` and `->`.
+There are two method-invocation operators in Sidef: `.` and `->`:
 
 ```ruby
 20 + 5.sqrt    # means: 20 + sqrt(5)
 20 + 5->sqrt   # means: sqrt(20 + 5)
 ```
 
-`->` will make everything, from the left side of it, a single expression and applies the method on the result returned by the expression, while `.` will just apply the method on the object which precedes the dot.
+`->` will make everything, from the left-most side of it, a single expression and applies the method on the result returned by this expression, while `.` will simply apply the method on the object which precedes the dot.
 
-Additionally, any alphanumeric method name can be used as an infix operator, by surrounding it with two backticks:
+Additionally, any alphanumeric method name can be used as an infix operator, by surrounding it with backticks:
 
 ```ruby
 (1 `add` 2)           # means: 1.add(2)
 (Math `sum` (1,2,3))  # means: Math.sum(1,2,3)
 ```
 
-There is also support for calling a method which its name is not known until at run-time, which can be any expression that evaluates to a string:
+There is also support for calling a method of which name is not known until at run-time, which can be any expression that evaluates to a string:
 ```ruby
 say ( 50.(["+", "-"].rand)(30) )    # prints 20 or 80
 ```
@@ -570,7 +570,7 @@ Local variables (also known as "dynamically scoped variables") are used to local
 global x = 42    # sets the global x to 42
 do {
    local x = 100     # localizes x inside this block to 100
-   say x             # prints the local value of x
+   say x             # prints the local value of x (100)
 }
 say x            # prints the global value of x (42)
 ```
@@ -597,7 +597,7 @@ do {
 say x                  # o
 ```
 
-Declaring multiple variables on the same line works exactly like expected:
+Declaring multiple variables on the same line works like expected:
 
 ```ruby
 var (x, y, z) = (3.14, false, "foo")
@@ -667,7 +667,7 @@ This variables are defined only if they are used anywhere inside the program.
 
 ### Topic variable
 
-The special topic variable (`_`) is declared at compile-time in each block-object in the program. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator.
+The special topic variable (`_`) is declared at compile-time in all the block-objects of a program. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator:
 
 ```ruby
 [25,36,49].map {.sqrt} \
