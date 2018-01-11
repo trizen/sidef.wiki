@@ -1855,7 +1855,7 @@ var B = [
         ]
 ```
 
-Starting with version 3.06, Sidef provides a set of basic matrix operations, such as addition, subtraction, multiplication, transposition, inverse, determinant and support for solving systems of linear equations. This operations are described bellow:
+Starting with version 3.10, Sidef provides a set of basic matrix operations, such as addition, subtraction, multiplication, transposition, inverse, determinant and support for solving systems of linear equations. This operations are described bellow:
 
 ```ruby
 A `mmul` B      # matrix multiplication
