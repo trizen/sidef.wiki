@@ -2836,4 +2836,4 @@ say block(28)
 
 ## More examples
 
-For Sidef examples, see also: https://github.com/trizen/sidef-scripts
+A nice collection of Sidef scripts: https://github.com/trizen/sidef-scripts
