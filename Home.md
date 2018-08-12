@@ -147,7 +147,7 @@ for i,j in (^b.height ~X ^b.width) {
 
 By executing the code, the following image is produced:
 
-![palette](http://trizen.go.ro/files/palette.png)
+![color-palette](https://raw.githubusercontent.com/trizen/rc/master/img/color_palette-sidef.png)
 
 Another example is the implementation of the [LCG algorithm](https://en.wikipedia.org/wiki/Linear_congruential_generator), illustrating modules and classes.
 
