@@ -2833,3 +2833,7 @@ CODE
 var block = Perl.eval(perl_code)
 say block(28)
 ```
+
+## More examples
+
+For Sidef examples, see also: https://github.com/trizen/sidef-scripts
