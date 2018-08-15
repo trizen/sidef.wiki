@@ -426,10 +426,10 @@ log(length("string"))   # =//=
 This makes the syntax of the language very dynamic, as illustrated in the following 4 statements, which are all equivalent:
 
 ```ruby
-grep(1..100, {.is_prime})
-grep({.is_prime}, 1..100)
-1..100 -> grep {.is_prime}
-{.is_prime} -> grep(1..100)
+grep(1..100, {.is_prime})          # calls RangeNum.grep()
+1..100 -> grep {.is_prime}         # =//=
+grep({.is_prime}, 1..100)          # calls Block.grep()
+{.is_prime} -> grep(1..100)        # =//=
 ```
 
 Starting with Sidef 2.30, a method can be invoked, using the prefix notation, even when a function with the same name is declared in the same scope:
