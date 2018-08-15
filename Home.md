@@ -426,7 +426,7 @@ log(length("string"))   # =//=
 This makes the syntax of the language very dynamic, as illustrated in the following 4 statements, which are all equivalent:
 
 ```ruby
-grep(1..100, {.is_prime})          # calls RangeNum.grep()
+grep(1..100, {.is_prime})          # calls Range.grep()
 1..100 -> grep {.is_prime}         # =//=
 grep({.is_prime}, 1..100)          # calls Block.grep()
 {.is_prime} -> grep(1..100)        # =//=
