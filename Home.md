@@ -532,7 +532,7 @@ In the current implementation of the language, we have the following built-in cl
     * [String](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/String)
       * [String](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/String/String.pod)
 
-## Variables
+# Variables
 
 Variables are commonly declared using the `var` keyword:
 
@@ -749,7 +749,7 @@ some data
 lines
 ```
 
-### Constants
+## Constants
 
 Sidef implements three kinds of constants:
 
@@ -808,7 +808,7 @@ say α             # prints: 'a'
 say β             # prints: 'b'
 ```
 
-### Variable references
+## Variable references
 
 Like other programming languages, Sidef is capable of taking references to variables.
 
@@ -830,7 +830,7 @@ assign2ref(\x, 20)
 say x                 # prints: 20
 ```
 
-## Blocks
+# Blocks
 
 In Sidef, a block of code is an object which encapsulates one or more expressions. The block is delimited by a pair of curly braces (`{}`).
 
@@ -977,7 +977,7 @@ var eqv2 = 2.method('==')
 say (1..100 -> map{ add1(_) }.grep{ eqv2(_) })    #=> [2]
 ```
 
-## Method introspection
+# Method introspection
 
 `Object.methods()` provides a simple way to find the methods implemented in the class of the self object. It returns a `Hash` with the method names as keys and `LazyMethod` objects as values.
 
@@ -989,7 +989,7 @@ say methods.keys                   #=> ["call", "dump", "iter", "new", "prod", "
 say methods{:sum}()                #=> 55
 ```
 
-## Functions
+# Functions
 
 Like mathematical functions, Sidef's functions can be recursive, take arguments and return values.
 
@@ -1430,7 +1430,7 @@ Output:
 [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 ```
 
-## Loops
+# Loops
 
 Creating loops in Sidef is as simple as it can get. Any loop can be stopped with the `break` keyword.
 
@@ -1526,7 +1526,7 @@ Things to remember:
  6. The keyword `break` will break a loop.
  7. Any block is an object and can be stored in variables and executed at any time.
 
-## Strings
+# Strings
 
 ```ruby
 "I am a string"
@@ -1666,7 +1666,7 @@ EOT
 EOD
 ```
 
-## Numbers
+# Numbers
 
 In Sidef, numbers play an important role and are treated correspondingly. Starting with version 2.20, the numerical system is implemented with [Math::GMPq](https://metacpan.org/pod/Math::GMPq), [Math::GMPz](https://metacpan.org/pod/Math::GMPz), [Math::MPFR](https://metacpan.org/pod/Math::MPFR), and [Math::MPC](https://metacpan.org/pod/Math::MPC), giving us a really good precision in calculations with an astonishing performance.
 
@@ -1849,7 +1849,7 @@ The reverse scalar operator uses the given scalar as a first operand to the give
 
 Internally, the `rscalar_operator` method is called.
 
-## Matrices
+# Matrices
 
 In Sidef, matrices can be represented with 2-dimensional arrays:
 
@@ -2022,7 +2022,7 @@ arr[] = ('foo', 'bar')         # replaces the entire array
 say arr                        # prints: ['foo', 'bar']
 ```
 
-## Ranges
+# Ranges
 
 A range is a definition of some consecutive values, either in increasing or decreasing order. The main advantage of a range over an array is that a range can be infinite, while an array can't, and this is because ranges are lazy.
 
