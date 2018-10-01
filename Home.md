@@ -3,7 +3,7 @@
 The Sidef Programming Language: http://trizen.gitbooks.io/sidef-lang/content/
 
 
-### Introduction
+# Introduction
 
 Sidef is a modern, high-level, general-purpose programming language, focusing on simplicity, readability and elegance, taking the best from languages like Ruby, Go, Perl 6 and Julia.
 
@@ -207,7 +207,7 @@ func findLongestCommon(String first, String second) -> String {
 say findLongestCommon("thisisatest", "testing123testing")
 ```
 
-## Syntax
+# Syntax
 
 The syntax of Sidef looks very much like the syntax of Ruby or JavaScript, but we'll see that there are some important differences regarding the semantics.
 
@@ -390,7 +390,7 @@ false                      # same as: Bool(0)
 "first":"second"           # same as: Pair("first", "second")
 ```
 
-## Method invocations
+# Method invocations
 
 A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with the same name that is defined for array-type objects.
 
@@ -471,7 +471,7 @@ say ( 50.(["+", "-"].rand)(30) )    # prints 20 or 80
 
 If a method is not found for a given object, Sidef will throw a run-time error.
 
-## Built-in classes
+# Built-in classes
 
 In the current implementation of the language, we have the following built-in classes:
 
@@ -526,6 +526,9 @@ In the current implementation of the language, we have the following built-in cl
     * [Regex](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Regex)
       * [Match](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Regex/Match.pod)
       * [Regex](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Regex/Regex.pod)
+    * [Set](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Regex)
+      * [Set](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Set/Set.pod)
+      * [Bag](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Set/Bag.pod)
     * [String](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/String)
       * [String](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/String/String.pod)
 
@@ -1694,7 +1697,7 @@ In Sidef, there is no real distinction between integers and floating-point numbe
 12.34e5;        # 1234000
 ```
 
-## Arrays
+# Arrays
 
 ```ruby
 var array = [1, 2, 3, 4, 5]
@@ -2089,7 +2092,7 @@ say  sum(1..10, {|n| n**3 })     # sum of the first 10 cubes
 say prod(1..10, {|n| n**2 })     # product of the first 10 squares
 ```
 
-## Hashes
+# Hashes
 
 Hashes are used to quickly locate a data record (e.g., a dictionary definition) given its search key.
 
@@ -2173,7 +2176,7 @@ var keys_array = hash.keys.sort{|a,b| hash{b} <=> hash{a}}
 
 For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
 
-## Sets
+# Sets
 
 A set is an ordered collection of objects, with no duplicates.
 
@@ -2210,7 +2213,7 @@ say (A + B)         #=> Set("baz", "bar", "qux", "foo")
 
 The method `set.delete(obj)` can be used for removing a given object from the set.
 
-## Bags
+# Bags
 
 A bag (also known as a multi-set) is a unordered collection of objects, similar to a hash table, where each object has a count number, which represents the number of times it exists in the bag.
 
@@ -2266,7 +2269,7 @@ say A   #=> Bag("baz", "baz", "bar", "foo")
 
 Furthermore, the method `bag.delete(obj)` can be used for removing one occurrence of object `obj` from the bag, while the `.delete_all(obj)` can be used for removing all the occurrences of `obj` from the bag.
 
-## Pairs
+# Pairs
 
 Creating a long chained list in Sidef is as simple as it can get:
 
@@ -2312,7 +2315,7 @@ array_of_pairs.each { |pair|
 }
 ```
 
-## Structs
+# Structs
 
 A structure is very similar with a class without methods and can be used as a stricter alternative to hashes.
 
@@ -2335,7 +2338,7 @@ say john.name;       #=> Dr. John Smith
 say john.age;        #=> 43
 ```
 
-## Files
+# Files
 
 A `File` is a built-in type in Sidef, in the same way as a `String` or an `Array` is.
 
@@ -2439,7 +2442,7 @@ fh.each { |line|
 }
 ```
 
-## Conditional expressions
+# Conditional expressions
 
 Conditional expression are almost the same in most programming languages and _Sidef_ will not make an exception, so we'll have the classic `if`, `while` and `for` conditional expressions.
 
@@ -2557,7 +2560,7 @@ given (1) {
 }
 ```
 
-## Regular expressions
+# Regular expressions
 
 Sidef borrows the regular expressions from Perl. Any regular expression is analyzed and compiled by Perl's regexp engine, so we have all the good stuff we are already familiar with.
 
@@ -2616,7 +2619,7 @@ while (var m = string.gmatch(/(\S+)/)) {
 }
 ```
 
-## Smart-matching
+# Smart-matching
 
 The smart-match operator (`~~`) take two operands and compare them based on their type and their order.
 
@@ -2634,7 +2637,7 @@ There is also `!~` which simply flips the Boolean value returned by `~~`.
 /abc/ !~ "abcdef";     # false
 ```
 
-## Modules
+# Modules
 
 A module in Sidef is an independent piece of code with its own namespace and variables.
 
@@ -2657,7 +2660,7 @@ module Test {
 }
 ```
 
-## Classes
+# Classes
 
 A class is just a distinct group of functions, which we now call them _methods_, and a bunch of _instance-variables_. When a class is _called_, an instance-object of that class is returned, which encapsulates the given data provided at class initialization. Each _call_ to a class, returns a different instance-object.
 
@@ -2795,7 +2798,7 @@ example.ding("dong")  # prints “tried to handle unknown method ding”
                       # prints “it had arguments: dong”
 ```
 
-## Parallel computation
+# Parallel computation
 
 Sidef has a very basic support for parallel computation, but pretty powerful. There is the `Block.ffork()` method which creates a new system process that executes (in parallel) the content of a given block and returns a new `Fork` object which accepts the `wait` (or `get`) method that waits for the process to finish and returns the computed value.
 
@@ -2824,7 +2827,7 @@ say quicksort(@("a".."z") -> shuffle)
 
 Alternatively, Sidef provides the `Block.thr` method, which creates a deprecated Perl thread, or a system fork if [forks](https://metacpan.org/pod/forks) is installed.
 
-## Interacting with Perl modules
+# Interacting with Perl modules
 
 Sidef can interact with Perl modules in a very easy way. There is the `require` keyword which will try to load an object-oriented Perl module.
 
@@ -2868,7 +2871,7 @@ if (nt.is_prime(43)) {
 nt.forprimes({|p| say p }, 0, 100)
 ```
 
-## Graphical interface
+# Graphical interface
 
 Due to the fact that we can interact with Perl modules, we can also create graphical interfaces from Sidef, by using the `Gtk2` library.
 
@@ -2888,7 +2891,7 @@ window.show_all
 gtk2.main
 ```
 
-## Inlining Perl code in Sidef
+# Inlining Perl code in Sidef
 
 `Perl.eval()` can evaluate arbitrary Perl code and convert the result into a Sidef data structure which can be used later in your program.
 
@@ -2936,6 +2939,6 @@ var block = Perl.eval(perl_code)
 say block(28)
 ```
 
-## More examples
+# More examples
 
 A nice collection of Sidef scripts: https://github.com/trizen/sidef-scripts
