@@ -2173,6 +2173,99 @@ var keys_array = hash.keys.sort{|a,b| hash{b} <=> hash{a}}
 
 For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
 
+## Sets
+
+A set is an ordered collection of objects, with no duplicates.
+
+```ruby
+Set('foo', 'bar', 'baz')
+```
+
+### Operations
+
+All the set operators, such as intersection, difference, symmetric difference, union and concatenation, are supported.
+
+```ruby
+var A = Set('foo', 'bar', 'baz', 'foo')
+var B = Set('bar', 'foo', 'qux')
+
+# Intersection
+say (A & B)         #=> Set("foo", "bar")
+
+# Union
+say (A | B)         #=> Set("foo", "qux", "bar", "baz")
+
+# Difference
+say (A - B)         #=> Set("baz")
+say (B - A)         #=> Set("qux")
+
+# Symmetric difference
+say (A ^ B)         #=> Set("baz", "qux")
+
+# Concatenation
+say (A + B)         #=> Set("baz", "bar", "qux", "foo")
+```
+
+### Updating
+
+The method `set.delete(obj)` can be used for removing a given object from the set.
+
+## Bags
+
+A bag (also known as a multi-set) is a unordered collection of objects, similar to a hash table, where each object has a count number, which represents the number of times it exists in the bag.
+
+```ruby
+Bag('foo', 'bar', 'baz')
+```
+
+### Operations
+
+The Bag class supports all the set operators, such as intersection, difference, symmetric difference, union and concatenation.
+
+```ruby
+var A = Bag('foo', 'bar', 'baz', 'foo')
+var B = Bag('bar', 'foo', 'qux')
+
+# Count how many times is 'foo' present in the bag A
+say A.count('foo')  #=> 2
+
+# Intersection
+say (A & B)         #=> Bag("foo", "bar")
+
+# Union
+say (A | B)         #=> Bag("qux", "bar", "baz", "foo", "foo")
+
+# Difference
+say (A - B)         #=> Bag("baz", "foo")
+say (B - A)         #=> Bag("qux")
+
+# Symmetric difference
+say (A ^ B)         #=> Bag("foo", "qux", "baz")
+
+# Concatenation
+say (A + B)         #=> Bag("foo", "foo", "foo", "bar", "bar", "baz", "qux")
+```
+
+### Updating
+
+The methods `bag.add_pair(obj, count)` and `bag.update_pair(obj, count)` can be used for efficiently updating a bag in-place.
+
+```ruby
+var A = Bag('foo', 'foo', 'bar')
+
+# Add 'bar' with count=2
+A.add_pair('baz', 2)
+
+say A   #=> Bag("baz", "baz", "bar", "foo", "foo")
+
+# Update the count of 'foo'
+A.update_pair('foo', 1)
+
+say A   #=> Bag("baz", "baz", "bar", "foo")
+```
+
+Furthermore, the method `bag.delete(obj)` can be used for removing one occurrence of object `obj` from the bag, while the `.delete_all(obj)` can be used for removing all the occurrences of `obj` from the bag.
+
 ## Pairs
 
 Creating a long chained list in Sidef is as simple as it can get:
