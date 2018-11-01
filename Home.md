@@ -1968,9 +1968,11 @@ for a,b in ([1,2] ~X [3,4]) {
 
 This is equivalent with:
 
+```ruby
 [[1,2], [3,4]].cartesian {|a,b|
     say "#{a} #{b}"
 }
+```
 
 and outputs:
 
