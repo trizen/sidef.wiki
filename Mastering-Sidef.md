@@ -72,7 +72,7 @@ Captured values from regular expressions:
 ```ruby
 var match = ("Sidef <3 Perl" =~ /^(\S+)/)
 if (match) {
-   say match.cap[0]
+   say match[0]
 }
 ```
 
