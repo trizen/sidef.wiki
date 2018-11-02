@@ -163,7 +163,7 @@ module LCG {
   # as BSD rand().
   class Berkeley < Common {
     method rand {
-      self.r = ((1103515245 * self.r + 12345) & 0x7fff_ffff);
+      self.r = ((1103515245 * self.r + 12345) & 0x7fff_ffff)
     }
   }
 
@@ -171,8 +171,8 @@ module LCG {
   # as rand() from the Microsoft C Runtime.
   class Microsoft < Common {
     method rand {
-      self.r = ((214013 * self.r + 2531011) & 0x7fff_ffff);
-      self.r >> 16;
+      self.r = ((214013 * self.r + 2531011) & 0x7fff_ffff)
+      self.r >> 16
     }
   }
 }
