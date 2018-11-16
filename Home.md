@@ -465,14 +465,14 @@ Additionally, any alphanumeric method name can be used as an infix operator, by 
 (Math `sum` (1,2,3))  # means: Math.sum(1,2,3)
 ```
 
-Sidef 3.60 introduced a new pipeline operator, which is defined for any object, except `nil`:
+Sidef 3.60 introduced the pipeline operator `|>`, which is defined for any object, except `nil`:
 
 ```ruby
 25 |> :sqrt |> :say       # means: 25.sqrt.say
 25 |> (:pow, 2) |> :say   # means: 25.pow(2).say
 ```
 
-It can also be used with functions:
+It can also be used for making function-calls in postfix notation:
 
 ```ruby
 func increment(n) { n+1 }
