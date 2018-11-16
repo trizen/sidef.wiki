@@ -423,16 +423,17 @@ length("string").log    # =//=
 log(length("string"))   # =//=
 ```
 
-This makes the syntax of the language very dynamic, as illustrated in the following 4 statements, which are all equivalent:
+This enables , as illustrated in the following 4 statements, which are all equivalent:
 
 ```ruby
 grep(1..100, {.is_prime})          # calls Range.grep()
 1..100 -> grep {.is_prime}         # =//=
+
 grep({.is_prime}, 1..100)          # calls Block.grep()
 {.is_prime} -> grep(1..100)        # =//=
 ```
 
-Starting with Sidef 2.30, a method can be invoked, using the prefix notation, even when a function with the same name is declared in the same scope:
+Using the prefix notation, a method can be invoked even when a function with the same name is declared in the same scope, by preceding the method-name with `::`:
 
 ```ruby
 func sqrt(n) { "sqrt of #{n} is #{n.sqrt}" }
@@ -441,7 +442,7 @@ say   sqrt(42)     # calls the `sqrt` function defined above
 say ::sqrt(42)     # calls the `Number.sqrt()` method
 ```
 
-Also, by placing `::` in front of a method name, Sidef will parse it as a prefix operator, which allows the parenthesis to be omitted when invoked on only one object:
+By placing `::` in front of a method-name, Sidef will parse it as a prefix operator, which allows the parenthesis to be omitted when invoked on only one object:
 
 ```ruby
 ::log 42       # means: log(42)
@@ -464,12 +465,32 @@ Additionally, any alphanumeric method name can be used as an infix operator, by 
 (Math `sum` (1,2,3))  # means: Math.sum(1,2,3)
 ```
 
-There is also support for calling a method of which name is not known until at run-time, which can be any expression that evaluates to a string:
+Sidef 3.60 introduced a new pipeline operator, which is defined for any object, except `nil`:
+
+```ruby
+25 |> :sqrt |> :say       # means: 25.sqrt.say
+25 |> (:pow, 2) |> :say   # means: 25.pow(2).say
+```
+
+It can also be used with functions:
+
+```ruby
+func increment(n) { n+1 }
+func double(n)    { 2*n }
+func triple(n)    { 3*n }
+
+say increment(double(triple(42)))                   #=> 253
+42 |> triple |> double |> increment |> :say         #=> 253
+42 |> {_*3} |> {_*2} |> {_+1} |> :say               #=> 253
+42 |> (->(a,b){a*b}, 3) |> {_+_} |> :inc |> :say    #=> 253
+```
+
+There is also support for calling a method of which name is not known until at runtime, which can be any expression that evaluates to a string:
 ```ruby
 say ( 50.(["+", "-"].rand)(30) )    # prints 20 or 80
 ```
 
-If a method is not found for a given object, Sidef will throw a run-time error.
+If a method is not found for a given object, Sidef will throw a runtime error.
 
 # Built-in classes
 
@@ -1908,6 +1929,42 @@ which is equivalent with:
 ```ruby
 say scalar_op([1,2,[3,[4]]], '+', 42)  #=> [43, 44, [45,  [46]]]
 say scalar_op([1,2,[3,[4]]], '*', 42)  #=> [42, 84, [126, [168]]]
+```
+
+## Pipeline array operators
+
+Sidef 3.60 introduced three new Array operators: `|>>`, `|Z>` and `|X>`, which can be used in a pipeline-fashion to map the elements of an array, given a list of method names or function objects.
+
+### Map pipeline operator
+
+The map pipeline operator `|>>` maps the array to a given method or function, with optional arguments:
+
+```ruby
+[1,2,3] |>> (:pow, 2) |>> (:mul, 5) |> :say                   #=> [5, 20, 45]
+[1,2,3] |>> { _**2 } |>> { _*5 } |> :say                      #=> [5, 20, 45]
+[1,2,3] |>> ({|a,b| a**b }, 2) |>> ({|a,b| a*b }, 5) |> :say  #=> [5, 20, 45]
+```
+
+### Zip pipeline operator
+
+The zip pipeline operator, `|Z>`, zips the array over the argument list, which is a list of callbacks. Each callback that contains arguments, must be enclosed inside an array.
+
+```ruby
+[42, 100, 99, 49] |Z> ([{|a,b| a + b }, 3], :sqrt) |> :say     #=> [45, 10, 102, 7]
+```
+
+### Cross-product pipeline operator
+
+The cross-product pipeline operator, `|X>`, maps each element of the array over each element of the argument list, which is a list of callbacks. Each callback that contains arguments, must be enclosed inside an array.
+
+```ruby
+[25, 36, 49] |X> (:sqrt, [{|a,b| a + b }, 3]) |> :say     #=> [5, 28, 6, 39, 7, 52]
+```
+
+The pipeline operators can be combined freely in any order:
+
+```ruby
+[25, 36, 49] |X> (:sqrt, [{|a,b| a+b }, 3]) |Z> ({_*_}, [{|a,b| a-b }, 3]) |> :say
 ```
 
 # Matrix
