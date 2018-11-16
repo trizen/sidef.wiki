@@ -423,7 +423,7 @@ length("string").log    # =//=
 log(length("string"))   # =//=
 ```
 
-This enables , as illustrated in the following 4 statements, which are all equivalent:
+This provides very good expressivity, as illustrated with the following 4 statements, which are all equivalent:
 
 ```ruby
 grep(1..100, {.is_prime})          # calls Range.grep()
