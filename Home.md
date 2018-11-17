@@ -1947,7 +1947,13 @@ The map pipeline operator `|>>` maps the array to a given method or function, wi
 
 ### Zip pipeline operator
 
-The zip pipeline operator, `|Z>`, zips the array over the argument list, which is a list of callbacks. Each callback that contains arguments, must be enclosed inside an array.
+The zip pipeline operator, `|Z>`, zips the array over the callback argument list, `n`-elements at a type, where `n` is the number of callbacks:
+
+```ruby
+[1,2,3,4,5,6] |Z> (:exp2, :exp10) |> :say   #=> [2, 100, 8, 10000, 32, 1000000]
+```
+
+Each callback that contains arguments, must be enclosed inside an array:
 
 ```ruby
 [42, 100, 99, 49] |Z> ([{|a,b| a + b }, 3], :sqrt) |> :say     #=> [45, 10, 102, 7]
