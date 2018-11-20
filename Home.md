@@ -2926,14 +2926,14 @@ say spec.rel2abs(spec.curdir)
 
 ### Literal Perl modules
 
-There is a special syntax for literal names of Perl modules, creating a special module-interface object, without `require`-ing the module in the first place.
+There is also a special syntax for literal names of Perl modules, creating a module-interface object, without `require`-ing the module in the first place.
 
 ```ruby
 %O<LWP::UserAgent>         # object-oriented module
 %S<File::Spec::Functions>  # subroutine/function oriented module
 ```
 
-This allows us to ignore the return value of `require` and declare the module-interface object afterwards.
+This allows us to ignore the return value of `require` and create the module-interface object afterwards.
 
 ```ruby
 require('ntheory')
