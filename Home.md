@@ -2926,19 +2926,18 @@ say spec.rel2abs(spec.curdir)
 
 ### Literal Perl modules
 
-There is a special syntax for literal Perl modules, which creates a special module-caller object, without `require`-ing the module in the first place.
+There is a special syntax for literal names of Perl modules, creating a special module-interface object, without `require`-ing the module in the first place.
 
 ```ruby
-%O<LWP::UserAgent>;         # object-oriented module
-%S<File::Spec::Functions>;  # subroutine/function oriented module
+%O<LWP::UserAgent>         # object-oriented module
+%S<File::Spec::Functions>  # subroutine/function oriented module
 ```
 
-This allows us to ignore the return value of `require` and declare the module-caller afterwards.
+This allows us to ignore the return value of `require` and declare the module-interface object afterwards.
 
 ```ruby
 require('ntheory')
-
-var nt = %S<ntheory>
+var nt = %S<ntheory>   # function-oriented module
 
 if (nt.is_prime(43)) {
     say "43 is prime!";
@@ -2969,10 +2968,10 @@ gtk2.main
 
 # Inlining Perl code in Sidef
 
-`Perl.eval()` can evaluate arbitrary Perl code and convert the result into a Sidef data structure which can be used later in your program.
+`Perl.eval()` can evaluate arbitrary Perl code and convert the result into a Sidef data structure which can be used later in the program.
 
 ```ruby
-var perl_code = <<'CODE';
+var perl_code = <<'CODE'
 
 sub fact {
     my $p = 1;
@@ -2984,18 +2983,18 @@ my %data = (
     result => fact(10)
 );
 
-\%data;
+\%data;   # returned data to Sidef
 CODE
 
-var data = Perl.eval(perl_code);
-say data{:result};                 #=> 3628800
-say Sys.ref(data{:result});        #=> Sidef::Types::Number::Number
+var data = Perl.eval(perl_code)
+say data{:result}                 #=> 3628800
+say Sys.ref(data{:result})        #=> Sidef::Types::Number::Number
 ```
 
 A practical example would be the creation of Sidef blocks which incorporate arbitrary Perl code. Doing so, the returned object will behave exactly like a native Sidef block:
 
 ```ruby
-var perl_code = <<'CODE';
+var perl_code = <<'CODE'
 
 Sidef::Types::Block::Block->new(
     code => sub {
@@ -3012,9 +3011,9 @@ Sidef::Types::Block::Block->new(
 CODE
 
 var block = Perl.eval(perl_code)
-say block(28)
+say block(28)     # 28-th Fibonacci number
 ```
 
 # More examples
 
-A nice collection of Sidef scripts: https://github.com/trizen/sidef-scripts
+For more examples, see: https://github.com/trizen/sidef-scripts
