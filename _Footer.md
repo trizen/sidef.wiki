@@ -1,1 +1,1 @@
-See more examples on: [http://rosettacode.org/wiki/Category:Sidef](http://rosettacode.org/wiki/Category:Sidef)
+Rosettacode: [http://rosettacode.org/wiki/Category:Sidef](http://rosettacode.org/wiki/Category:Sidef)
