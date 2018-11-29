@@ -2715,7 +2715,7 @@ There is also `!~` which simply flips the Boolean value returned by `~~`.
 
 # Modules
 
-A module in Sidef is an independent piece of code with its own namespace and variables.
+In Sidef, a module is the declaration of a new namespace:
 
 ```ruby
 module Fibonacci {
@@ -2727,18 +2727,36 @@ module Fibonacci {
 say Fibonacci::nth(12)    # prints: 144
 ```
 
-A module is independent in the way that you can't access variables from other namespaces:
+The default namespace name is `main`. Variables from other namespaces can be used inside a module by either importing them, or by specifying their full name, including the namespace:
 
 ```ruby
-var x = 42
-module Test {
-   say x        # parse-time error: can't find variable 'x'
+var foo = 42
+
+module Bar {
+    var baz = 99
+    say main::foo   #=> 42
 }
+
+say Bar::baz        #=> 99
+```
+
+Importing an identifier in the current namespace, can be done using the syntax `import namespace::identifier_name`:
+
+```ruby
+var foo = 42
+
+module Bar {
+    import main::foo
+    var baz = 2*foo
+}
+
+import Bar::baz
+say baz          #=> 84
 ```
 
 # Classes
 
-A class is just a distinct group of functions, which we now call them _methods_, and a bunch of _instance-variables_. When a class is _called_, an instance-object of that class is returned, which encapsulates the given data provided at class initialization. Each _call_ to a class, returns a different instance-object.
+A class is a collection of methods and variables. From classes, we can create objects. When a class is _called_, an instance-object of that class is returned, which encapsulates the given data provided at class initialization. Each _call_ to a class, returns a different instance-object.
 
 ```ruby
 class Person (name, age, address) {
@@ -2763,7 +2781,7 @@ obj.increment_age          # increments age by 1
 say obj.age                # prints: 51
 ```
 
-Classes in Sidef are a little bit different than traditional classes. Values of a class are accessible via a method call which can either `get` or `set` a value, so the programmer don't have to worry about creating separated `get_*` and `set_*` methods.
+Classes in Sidef are a little bit different than classes from other languages. Instance-variable are accessible via a method call which can either get or set a value, as illustrated in the above example.
 
 ### Class inheritance:
 
