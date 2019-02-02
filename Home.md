@@ -553,7 +553,7 @@ In the current implementation of the language, we have the following built-in cl
     * [Regex](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Regex)
       * [Match](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Regex/Match.pod)
       * [Regex](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Regex/Regex.pod)
-    * [Set](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Regex)
+    * [Set](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Set)
       * [Set](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Set/Set.pod)
       * [Bag](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Set/Bag.pod)
     * [String](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/String)
