@@ -352,8 +352,12 @@ FileHandle
 Dir
 DirHandle
 Arr Array
+Vector
+Matrix
 Pair
 Hash
+Set
+Bag
 Str String
 Num Number
 RangeStr RangeString
@@ -517,6 +521,8 @@ In the current implementation of the language, we have the following built-in cl
     * [Array](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Array)
       * [Array](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Array.pod)
       * [Pair](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Pair.pod)
+      * [Matrix](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Matrix.pod)
+      * [Vector](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Array/Vector.pod)
     * [Block](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Block)
       * [Block](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Block/Block.pod)
       * [Fork](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Block/Fork.pod)
