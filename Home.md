@@ -396,7 +396,7 @@ false                      # same as: Bool(0)
 
 # Method invocations
 
-A method is a function defined for a specific type of object. For strings, we have a method called `length`, which differs from the method with the same name that is defined for array-type objects.
+A method is a function defined for a specific type of object. For strings, we have a method named `length`, which differs from the method with the same name that is defined for array-type objects.
 
 ```ruby
 "string".length         #=> 6
@@ -2789,7 +2789,7 @@ say obj.age                # prints: 51
 
 Classes in Sidef are a little bit different than classes from other languages. Instance-variable are accessible via a method call which can either get or set a value, as illustrated in the above example.
 
-Extra object-initialization setup can be done by defining a method called `init`, which will be called automatically called whenever a new instance-object of the self-class is created.
+Extra object-initialization setup can be done by defining a method named `init`, which will be called automatically called whenever a new instance-object of the self-class is created.
 
 ```ruby
 class Example (a, b) {
