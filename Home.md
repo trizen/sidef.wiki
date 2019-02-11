@@ -2789,6 +2789,25 @@ say obj.age                # prints: 51
 
 Classes in Sidef are a little bit different than classes from other languages. Instance-variable are accessible via a method call which can either get or set a value, as illustrated in the above example.
 
+Extra object-initialization setup can be done by defining a method called `init`, which will be called automatically called whenever a new instance-object of the self-class is created.
+
+```ruby
+class Example (a, b) {
+   has r = 0
+
+   method init {      # called automatically
+      r = a+b
+   }
+
+   method foo {
+      r
+   }
+}
+
+var obj = Example(3, 4)
+say obj.foo              #=> 7
+```
+
 ### Class inheritance:
 
 A class can inherit methods from other classes by using the special operator `<`, followed by the name of the inherited class:
