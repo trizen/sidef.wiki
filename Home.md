@@ -2811,6 +2811,7 @@ The attributes of a class can be either specified as parameters, or declared wit
 ```ruby
 class Example(a, b) {
    has c = 3
+   has d = a+c
 }
 
 var obj = Example(1, 2)
@@ -2818,6 +2819,7 @@ var obj = Example(1, 2)
 say obj.a   #=> 1
 say obj.b   #=> 2
 say obj.c   #=> 3
+say obj.d   #=> 4
 ```
 
 ### Class initialization
