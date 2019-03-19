@@ -2777,7 +2777,7 @@ say baz          #=> 84
 
 # Classes
 
-A class is a collection of methods and variables. From classes, we can create objects. When a class is _called_, an instance-object of that class is returned, which encapsulates the given data provided at class initialization. Each _call_ to a class, returns a different instance-object.
+A class is a collection of methods and attributes. From classes, we can create objects. When a class is _called_, an instance-object of that class is returned, which encapsulates the given data provided at class initialization. Each individual _call_ to a class, returns a different instance-object.
 
 ```ruby
 class Person (name, age, address) {
@@ -2802,12 +2802,31 @@ obj.increment_age          # increments age by 1
 say obj.age                # prints: 51
 ```
 
-Classes in Sidef are a little bit different than classes from other languages. Instance-variable are accessible via a method call which can either get or set a value, as illustrated in the above example.
+Classes in Sidef are a little bit different than classes from other languages. Instance-variables (also known as attributes) are accessible via a method call which can either get or set a value, as illustrated in the example above.
 
-Extra object-initialization setup can be done by defining a method named `init`, which will be called automatically called whenever a new instance-object of the self-class is created.
+### Class attributes
+
+The attributes of a class can be either specified as parameters, or declared with the `has` keyword.
+
+```ruby
+class Example(a, b) {
+   has c = 3
+}
+
+var obj = Example(1, 2)
+
+say obj.a   #=> 1
+say obj.b   #=> 2
+say obj.c   #=>
+```
+
+### Class initialization
+
+Extra object-initialization setup can be done by defining a method named `init`, which will be called automatically called whenever a new instance-object is created.
 
 ```ruby
 class Example (a, b) {
+
    has r = 0
 
    method init {      # called automatically
@@ -2823,7 +2842,7 @@ var obj = Example(3, 4)
 say obj.foo              #=> 7
 ```
 
-### Class inheritance:
+### Class inheritance
 
 A class can inherit methods from other classes by using the special operator `<`, followed by the name of the inherited class:
 
