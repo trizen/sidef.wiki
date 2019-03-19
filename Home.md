@@ -2817,7 +2817,7 @@ var obj = Example(1, 2)
 
 say obj.a   #=> 1
 say obj.b   #=> 2
-say obj.c   #=>
+say obj.c   #=> 3
 ```
 
 ### Class initialization
