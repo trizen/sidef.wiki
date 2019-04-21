@@ -1188,7 +1188,7 @@ func add(a, b) {
 }
 
 var adder = curry(add, 1)
-say adder(3)                   #=>4
+say adder(3)                   #=> 4
 ```
 
 ### Automatically cached functions
