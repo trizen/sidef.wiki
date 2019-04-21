@@ -935,6 +935,8 @@ assign2ref(\x, 20)
 say x                 # prints: 20
 ```
 
+The `Ref` special type can be used for representing a variable reference.
+
 # Blocks
 
 In Sidef, a block of code is an object which encapsulates one or more expressions. The block is delimited by a pair of curly braces (`{}`).
