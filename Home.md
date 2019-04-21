@@ -583,6 +583,20 @@ static x = 42   # sets the static x to 42
 say x           # prints the static value of x
 ```
 
+Multiple static variables can be declared and initialized, using the syntax:
+
+```ruby
+static (
+    a = 42,
+   *b = (1,2,3,4),            # slurpy array
+   :c = (x => 1, y => 2),     # slurpy hash
+)
+
+say a   #=> 42
+say b   #=> [1,2,3,4]
+say c   #=> Hash(x => 1, y => 2)
+```
+
 #### LEXICAL VARIABLES
 
 This kind of variables are dynamic, but statically block scoped. This is the usual way of declaring variables in Sidef.
@@ -642,7 +656,7 @@ Declaring multiple variables on the same line works like expected:
 var (x, y, z) = (3.14, false, "foo")
 ```
 
-We can, also, declare variables with some default values:
+We can, also, declare variables with default values:
 
 ```ruby
 var (x, y=755, z=777) = (666, 655)
@@ -650,6 +664,32 @@ var (x, y=755, z=777) = (666, 655)
 say x        # prints: 666
 say y        # prints: 655
 say z        # prints: 777
+```
+
+It's also possible to omit the second assignment:
+
+```ruby
+var (
+    a = 42,
+   *b = (1,2,3,4),            # slurpy array
+   :c = (x => 1, y => 2),     # slurpy hash
+)
+
+say a   #=> 42
+say b   #=> [1,2,3,4]
+say c   #=> Hash(x => 1, y => 2)
+```
+
+Additionally, referring to a previously defined variable as a default value is also supported:
+
+```ruby
+var (
+  a = 42, 
+  b = 10+a
+)
+
+say a   #=> 42
+say b   #=> 52
 ```
 
 ### Slurpy variables:
@@ -787,12 +827,26 @@ The common way of declaring constants in Sidef, is by using the `const` keyword:
 ```ruby
 const pi = 3.14
 say pi                 # prints: 3.14
-#pi = 3                # compile-time error: can't modify non-lvalue constant
+#pi = 3                # runtime error: can't modify non-lvalue constant
 ```
 
 This kind of constants are created dynamically at runtime and cannot be changed after initialization.
 
-When declared inside function or a class, the constant is created and initialized dynamically, as illustrated in the following example:
+Multiple constant values can be declared and initialized, using the syntax:
+
+```ruby
+const (
+    a = 42,
+   *b = (1,2,3,4),            # slurpy array
+   :c = (x => 1, y => 2),     # slurpy hash
+)
+
+say a   #=> 42
+say b   #=> [1,2,3,4]
+say c   #=> Hash(x => 1, y => 2)
+```
+
+When declared inside a function or a class, the constant is created and initialized dynamically, as illustrated in the following example:
 
 ```ruby
 func f(a) {
@@ -810,9 +864,33 @@ This keyword will define a compile-time evaluated constant and will point direct
 
 ```ruby
 define PHI =   (1.25.sqrt + 0.5)
-define IHP = (-(1.25.sqrt - 0.5))
+define IHP =  -(1.25.sqrt - 0.5)
 
-say (PHI**7 - IHP**7 / PHI-IHP)
+say (PHI**12 - IHP**12 / PHI-IHP)   #=> 144
+```
+
+The value of a `define` constant must be a stand-alone constant expression that can be computed at compile-time.
+
+Multiple constant values can be declared and initialized, using the syntax:
+
+```ruby
+define (
+    a = 42,
+   *b = (1,2,3,4),            # slurpy array
+   :c = (x => 1, y => 2),     # slurpy hash
+)
+
+say a   #=> 42
+say b   #=> [1,2,3,4]
+say c   #=> Hash(x => 1, y => 2)
+```
+
+Attempting to change a `define` constant, would result in a compile-time error: 
+
+```ruby
+define pi = 3.14
+say pi         # prints: 3.14
+#pi = 3        # compile-time error: Can't modify constant item
 ```
 
 This type of constants are the most efficient ones.
