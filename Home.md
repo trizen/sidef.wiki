@@ -885,7 +885,7 @@ say b   #=> [1,2,3,4]
 say c   #=> Hash(x => 1, y => 2)
 ```
 
-Attempting to change a `define` constant, would result in a compile-time error: 
+Attempting to change a `define` constant, will result in a compile-time error: 
 
 ```ruby
 define pi = 3.14
