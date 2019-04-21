@@ -2687,7 +2687,7 @@ Given/when is used to compare two values using the rules of the smartmatch opera
 given ('b') {
   when ('a') { say "a" }
   when ('b') { say "b" }
-  default    { say "Unknown!" }
+  else       { say "Unknown!" }
 }
 ```
 
@@ -2701,7 +2701,7 @@ given (-1) {
   case (.is_neg) {
        say "Negative value!"
   }
-  default {
+  else {
        say "Positive value!"
   }
 }
