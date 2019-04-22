@@ -1203,7 +1203,7 @@ func fib(n) is cached {
 say fib(100)              # prints: 354224848179261915075
 ```
 
-Starting with Sidef 3.04, the method `Block.cache()` will turn on the memoization on the self-block. Correspondingly, `Block.uncache()` will disable the memoization mechanism and cleans-up the cache on the self-block.
+Additionally, the method `Block.cache()` enables memoization on the self-block, while `Block.uncache()` disables the memoization and also cleans-up the cache.
 
 ```ruby
 func fib(n) {
