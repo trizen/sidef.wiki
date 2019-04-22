@@ -272,8 +272,8 @@ class           # declare a class
 module          # declare a module
 subset          # declare a subset
 struct          # declare a structure
-const           # declare a run-time dynamic constant
-static          # declare a run-time static variable
+const           # declare a runtime dynamic constant
+static          # declare a runtime static variable
 define          # declare and assign a compile-time static constant
 enum            # declare and assign a list of constants with distinct numbers
 
@@ -1286,7 +1286,7 @@ f(a => 1, b => 2)
 
 ### Typed parameters
 
-A function can be declared with typed parameters, which are checked at run-time.
+A function can be declared with typed parameters, which are checked at runtime.
 
 ```ruby
 func concat(String a, String b) {
@@ -1298,7 +1298,7 @@ Now, the function can only be called with strings as arguments:
 
 ```ruby
 say concat("o", "k")  # ok
-say concat(1, 2)      # run-time error
+say concat(1, 2)      # runtime error
 ```
 
 The typed parameters require a specific type of object, but they do not default to anything when no value is provided.
@@ -1312,7 +1312,7 @@ func concat(String a="foo", String b="bar") {
 
 say concat()          # prints: "foobar"
 say concat("mini")    # prints: "minibar"
-say concat(1, 2)      # this is still a run-time error
+say concat(1, 2)      # this is still a runtime error
 ```
 
 ### Subsets
@@ -1329,7 +1329,7 @@ func foo(n < EvenNatural) {
 }
 
 foo(42)         # ok
-foo(43)         # failed assertion at run-time
+foo(43)         # failed assertion at runtime
 ```
 
 In some sense, a subset is the opposite of a type. For example, let's consider the following class hierarchy:
@@ -1513,7 +1513,7 @@ func concat(a, b) -> Array {
 }
 
 say concat([1,2,3], [4,5,6])   # ok
-say concat("123", "456")       # run-time error
+say concat("123", "456")       # runtime error
 ```
 
 Multiple return-type checks are supported as well:
@@ -2962,7 +2962,7 @@ class CameraPhone << Camera, MobilePhone { }
 
 ### Metaprogramming 
 
-An interesting feature is the definition of methods at run-time:
+An interesting feature is the definition of methods at runtime:
 
 ```ruby
 var colors = Hash(
