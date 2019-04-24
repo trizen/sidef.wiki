@@ -1544,7 +1544,7 @@ A function can also be declared by using the fancy unary operator `->`, which is
 -> my_add(a,b) { a + b }
 ```
 
-If the function is declared inside a class, it will be defined as a method belonging to that class. However, if the function is declared inside another method, it will be defined as a private function in the scope of that method, as expected.
+If the function is declared inside a class, it will be defined as a method belonging to that class. However, if the function is declared inside another method, it will be defined as a lexical function in the scope of that method, as expected.
 
 The name of the function is optional. If the name is omitted, an anonymous function will be created.
 
