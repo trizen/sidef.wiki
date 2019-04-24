@@ -1642,7 +1642,7 @@ or:
 n.times { ... }
 ```
 
-Collecting `n` items can be done very concisely, using the `n.of {...}` method, which calls the given block with the values `0` to `n-1` and stores the returned object from each call, returning an Array at the end:
+Collecting `n` items can be done very concisely by using the `n.of {...}` method, which calls the given block with the values `0` to `n-1` and stores the returned object from each call, returning an Array at the end:
 
 ```ruby
 say 5.of {|n| 2**n }   #=> [1, 2, 4, 8, 16]
