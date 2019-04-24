@@ -277,6 +277,7 @@ static          # declare a runtime static variable
 define          # declare and assign a compile-time static constant
 enum            # declare and assign a list of constants with distinct numbers
 
+del             # delete an identifier from the lexical scope
 eval            # evaluates any arbitrary Sidef code in the current scope
 warn            # prints an warning to STDERR followed by the current file name and the line number
 die             # raises an error followed by the current file name and the line number
@@ -297,6 +298,7 @@ with            # `with` statement
 while           # `while` statement
 loop            # infinite loop
 for             # `for` loop
+try             # `try/catch` statement
 given           # `given/when` statement
 gather          # `gather/take` statement
 continue        # fall-through in a `given/when` statement
@@ -743,6 +745,16 @@ say ENV{:HOME}
 ```
 
 This variables are defined only if they are used anywhere inside the program.
+
+### Deleting variables
+
+Any identifier can be deleted using the `del` keyword followed by the name of the identifier.
+
+```ruby
+var foo = 42
+del foo
+say foo          # parse-time error: attempt to use deleted identifier
+```
 
 ### Topic variable
 
@@ -1630,6 +1642,12 @@ or:
 n.times { ... }
 ```
 
+Collection of `n` items can be done using the `Number.of {...}` method:
+
+```ruby
+say 5.of {|n| 2**n }   #=> [1, 2, 4, 8, 16]
+```
+
 Recursive block:
 
 ```ruby
@@ -1647,6 +1665,33 @@ Things to remember:
  5. `|x,y,z|` is used to capture the block arguments in variables.
  6. The keyword `break` will break a loop.
  7. Any block is an object and can be stored in variables and executed at any time.
+
+# Other constructs
+
+The `gather/take` construct, borrowed from Perl 6:
+
+```ruby
+var arr = gather {
+   take(1)
+   take(2)
+   take(3)
+}
+
+say arr  #=> [1, 2, 3]
+```
+
+The `try/catch` construct:
+
+```ruby
+try {
+   # unsafe code here
+}
+catch { |type, msg|
+   say "[#{type}] try/catch failed with message: #{msg}"
+}
+```
+
+The `type` is either `warning` or `error`, while the `msg` is the warning/error text.
 
 # Strings
 
