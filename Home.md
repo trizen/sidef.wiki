@@ -1691,7 +1691,9 @@ catch { |type, msg|
 }
 ```
 
-The `type` is either `warning` or `error`, while the `msg` is the warning/error text. The `catch` branch is optional and can be omitted.
+The value of `type` is either the String `"warning"` or `"error"`, while the `msg` is a String containing the warning/error text produced in the `try` branch.
+
+Additionally, the `catch` branch is optional and can be omitted. If omitted and the `try` branch fails, the `nil` value is returned.
 
 # Strings
 
