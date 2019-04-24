@@ -1691,7 +1691,7 @@ catch { |type, msg|
 }
 ```
 
-The `type` is either `warning` or `error`, while the `msg` is the warning/error text.
+The `type` is either `warning` or `error`, while the `msg` is the warning/error text. The `catch` branch is optional and can be omitted.
 
 # Strings
 
