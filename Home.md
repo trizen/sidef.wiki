@@ -1459,7 +1459,7 @@ func fib (Number n) {
 say fib(12)      # prints: 144
 ```
 
-When a block is specified, the type and the name of the variable must come before the block and any default values goes after the block. The types and the default values can be omitted.
+When a block is specified, the type and the name of the parameter must come before the block, while an optional default value goes after the block. The types and the default values can be omitted.
 
 The name of the parameters can be omitted as well:
 
