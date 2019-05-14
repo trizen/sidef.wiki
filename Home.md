@@ -1491,14 +1491,14 @@ func arithmetic_derivative(n < Negative) {
 
 func arithmetic_derivative(n < Positive) is cached {
 
-    var a = n.factor.rand
+    var a = n.lpf
     var b = n/a
 
     arithmetic_derivative(a)*b + a*arithmetic_derivative(b)
 }
 
 func arithmetic_derivative(Number n) {
-    var (a, b) = n.parts
+    var (a, b) = n.nude
     (arithmetic_derivative(a)*b - arithmetic_derivative(b)*a) / b**2
 }
 
