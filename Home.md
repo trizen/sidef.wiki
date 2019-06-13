@@ -1855,15 +1855,45 @@ Here is `255` written as integer in different bases:
 0b1111_1111;      # binary
 ```
 
-### Float
+### Decimal literals
 
-In Sidef, there is no real distinction between integers and floating-point numbers, as all numbers are represented by `Math::GMPq` in rational form.
+In Sidef, decimal literals are always represented in rational form, using [Math::GMPz](https://metacpan.org/pod/Math::GMPz) or [Math::GMPq](https://metacpan.org/pod/Math::GMPq).
 
 ```ruby
 1.234;          # 1.234
 .1234;          # 0.1234
 1234e-5;        # 0.01234
 12.34e5;        # 1234000
+```
+
+Example:
+
+```ruby
+say 1.234.dump           #=> 617/500
+say (0.1 + 0.2 == 0.3)   #=> true
+```
+
+### Float
+
+A floating-point value is usually returned by some mathematical functions (including `sin`, `exp`, `log`, etc...).
+
+A literal floating-point value can also be created by calling the `.float` method on a given number:
+
+```ruby
+1.234.float      # floating-point value
+```
+
+### Complex numbers
+
+Complex numbers are represented by [Math::MPC](https://metacpan.org/pod/Math::MPC) in floating-point form.
+
+A complex number can be created by using either one of the following ways:
+
+```ruby
+3:4              # 3+4i
+3+4i             # 3+4i
+3+4.i            # 3+4i
+Complex(3,4)     # 3+4i
 ```
 
 # Arrays
