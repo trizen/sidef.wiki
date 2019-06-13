@@ -1844,7 +1844,7 @@ say Number.pi       # prints: 3.1415926535897932384626433832795
 say 2**999          # 535754303593133660474212524530...0214915826312193418602834034688
 ```
 
-### Integers:
+### Integers
 
 Here is `255` written as integer in different bases:
 
@@ -1873,7 +1873,7 @@ say 1.234.dump           #=> 617/500
 say (0.1 + 0.2 == 0.3)   #=> true
 ```
 
-### Float
+### Floating-point
 
 A floating-point value is usually returned by some mathematical functions (including `sin`, `exp`, `log`, etc...).
 
