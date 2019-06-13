@@ -1873,11 +1873,13 @@ say 1.234.dump           #=> 617/500
 say (0.1 + 0.2 == 0.3)   #=> true
 ```
 
-### Floating-point
+### Floating-point values
 
-A floating-point value is usually returned by some mathematical functions (including `sin`, `exp`, `log`, etc...).
+Floating-point values are represented by [Math::MPFR](https://metacpan.org/pod/Math::MPFR) with a default precision of 192 bits.
 
-A literal floating-point value can also be created by calling the `.float` method on a given number:
+A literal floating-point value is usually returned by some mathematical functions (including `sin(x)`, `log(x)`, etc...).
+
+A given number can be explicitly converted to a floating-point value by calling the `.float` method on it:
 
 ```ruby
 1.234.float      # floating-point value
@@ -1885,7 +1887,7 @@ A literal floating-point value can also be created by calling the `.float` metho
 
 ### Complex numbers
 
-Complex numbers are represented by [Math::MPC](https://metacpan.org/pod/Math::MPC) in floating-point form.
+Complex numbers are represented by [Math::MPC](https://metacpan.org/pod/Math::MPC) in floating-point form, with a default precision of 192 bits for each component.
 
 A complex number can be created by using either one of the following ways:
 
@@ -1894,6 +1896,24 @@ A complex number can be created by using either one of the following ways:
 3+4i             # 3+4i
 3+4.i            # 3+4i
 Complex(3,4)     # 3+4i
+```
+
+### Floating-point precision
+
+The default floating-point precision can be changed with the `-P int` command-line flag passed to `sidef`, which specifies the number of decimals of precision.
+
+Example:
+
+```console
+$ sidef -P100 script.sf    # executes "script.sf" with 100 decimals of precision
+```
+
+It's also possible to dynamically change the floating-point precision at runtime, by modifying the `Num!PREC` class variable:
+
+```ruby
+say sqrt(2)                     #=> 1.41421356237309504880168872420969807856967187538
+local Num!PREC = 42.numify      # sets the floating-point precision to 42 bits
+say sqrt(2)                     #=> 1.414213562
 ```
 
 # Arrays
