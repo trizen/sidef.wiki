@@ -3059,7 +3059,7 @@ class CameraPhone << Camera, MobilePhone { }
 
 ### Class variables
 
-The syntax `ClassName!var_name` can be used for accessing or modifying a global class variable.
+The syntax `ClassName!var_name` can be used for defining, accessing or modifying a class variable.
 
 ```ruby
 class Example {
