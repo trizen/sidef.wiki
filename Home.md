@@ -3057,6 +3057,39 @@ class MobilePhone { }
 class CameraPhone << Camera, MobilePhone { }
 ```
 
+### Class global variables
+
+The syntax `ClassName!var_name` can be used for accessing or modifying a global class variable.
+
+```ruby
+class Example {
+
+    Example!hidden = 'secret'    # global class variable
+
+    method concat (str) {
+        str + ' ' + Example!hidden
+    }
+}
+
+var x = Example()
+var y = Example()
+
+say x.concat('foo')   #=> 'foo secret'
+say y.concat('bar')   #=> 'bar secret'
+
+# Changing the class variables
+Example!hidden = 'public'
+
+say x.concat('foo')   #=> 'foo public'
+say y.concat('bar')   #=> 'bar public'
+```
+
+The modification of class variables can also be localized, by prefixing the declaration with the `local` keyword:
+
+```ruby
+local Example!hidden = 'local value'
+```
+
 ### Metaprogramming 
 
 An interesting feature is the definition of methods at runtime:
