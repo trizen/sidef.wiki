@@ -3077,14 +3077,13 @@ var y = Example()
 say x.concat('foo')   #=> 'foo secret'
 say y.concat('bar')   #=> 'bar secret'
 
-# Changing the class variables
-Example!hidden = 'public'
+Example!hidden = 'public'  # changing the class variable
 
 say x.concat('foo')   #=> 'foo public'
 say y.concat('bar')   #=> 'bar public'
 ```
 
-The modification of class variables can also be localized, by prefixing the declaration with the `local` keyword:
+The modification of a class variable can be localized by prefixing the declaration with the `local` keyword:
 
 ```ruby
 local Example!hidden = 'local value'
