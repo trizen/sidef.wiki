@@ -3057,7 +3057,7 @@ class MobilePhone { }
 class CameraPhone << Camera, MobilePhone { }
 ```
 
-### Class global variables
+### Class variables
 
 The syntax `ClassName!var_name` can be used for accessing or modifying a global class variable.
 
