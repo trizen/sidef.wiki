@@ -346,7 +346,7 @@ Additionally to prefix operators, Sidef also defines a small list of postfix ope
 
 ### Built-in types
 
-This objects deal with the data types in Sidef and implements the useful methods visible to the user.
+These classes deal with the standard data types in Sidef and implement the useful methods visible to the user.
 
 ```ruby
 File
@@ -965,7 +965,7 @@ Blocks are also used as arguments to many built-in methods as callback blocks:
 
 ```ruby
 { print "Sidef! " } * 3        # prints "Sidef! Sidef! Sidef! "
-5.times {|x| print x }         # prints "12345"
+5.times {|x| print x }         # prints "01234"
 [1,2,3].sort {|a,b| b <=> a }  # returns a new array: [3,2,1]
 ```
 
@@ -2452,7 +2452,7 @@ For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/li
 
 # Sets
 
-A set is an ordered collection of objects, with no duplicates.
+A set is an unordered collection of objects, with no duplicates.
 
 ```ruby
 Set('foo', 'bar', 'baz')
