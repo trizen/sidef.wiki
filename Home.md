@@ -47,7 +47,7 @@ $ ./Build test
 $ ./Build install --install_path script=/usr/bin
 ```
 
-If the installation succeeded, one should be able to run the `sidef` command:
+If the installation succeeded, the `sidef` command should be available:
 
 ```console
 $ sidef -h
