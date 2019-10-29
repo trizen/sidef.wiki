@@ -47,7 +47,7 @@ $ ./Build test
 $ ./Build install --install_path script=/usr/bin
 ```
 
-If the installation succeeded, you should be able to run the `sidef` command:
+If the installation succeeded, one should be able to run the `sidef` command:
 
 ```console
 $ sidef -h
@@ -55,7 +55,7 @@ $ sidef -h
 
 ## Run Sidef without installing it
 
-It is also possible to run Sidef without having to install it. If you're using a Unix-like OS, all you need to do is to execute the following commands:
+It is also possible to run Sidef without having to install it. In a Unix-like environment, the following commands can be executed:
 
 ```console
 $ wget 'https://github.com/trizen/sidef/archive/master.zip' -O 'master.zip'
@@ -71,7 +71,7 @@ To execute a Sidef script, run:
 $ ./sidef ../scripts/sierpinski_carpet.sf
 ```
 
-You can, also, add the following alias to your `~/.bashrc` or `~/.zshrc`:
+It's also possible to add the following alias to `~/.bashrc` or `~/.zshrc`:
 
 ```bash
 alias sidef="/path/to/bin/sidef"
@@ -610,7 +610,7 @@ say x         # prints the lexical value of x
 
 #### GLOBAL VARIABLES
 
-Global variables are declared at the top-level of the current namespace. They can be accessed from everywhere, anytime. However, try to avoid using them, unless you really don't have any better alternative.
+Global variables are declared at the top-level of the current namespace. They can be accessed from everywhere, anytime. However, it's recommended to avoid them, unless there isn't a better alternative.
 
 ```ruby
 global x = 42     # sets global x to 42
@@ -758,7 +758,7 @@ say foo          # parse-time error: attempt to use deleted identifier
 
 ### Topic variable
 
-The special topic variable (`_`) is declared at compile-time in all the block-objects of a program. You may not see its real name very often, because it has been overtaken by the elegant unary dot (`.`) operator:
+The special topic variable (`_`) is declared at compile-time in all the block-objects of a program. Its name may not be seen very often because it has been overtaken by the elegant unary dot (`.`) operator:
 
 ```ruby
 [25,36,49].map {.sqrt} \
@@ -1205,7 +1205,7 @@ say adder(3)                   #=> 4
 
 ### Automatically cached functions
 
-By specifying the `cached` trait to a function or a method, Sidef will automatically cache it for you.
+By specifying the `cached` trait to a function or a method, Sidef will automatically cache it.
 
 ```ruby
 func fib(n) is cached {
@@ -1814,7 +1814,7 @@ func hello(arg) {
 print hello('Sidef')    # prints: 'Hello, Sidef!'
 ```
 
-You can also single-quote an indented HERE-document, which will not interpolate:
+By single-quoting the name of an HERE-document, interpolation will be disabled:
 ```ruby
 {
     print <<-'EOT';
@@ -2438,14 +2438,14 @@ var asc_array = hash.sort_by{|_,v| v }
 var des_array = hash.sort_by{|_,v| v }.reverse
 ```
 
-For sorting the keys based on values, you can use traditional key-sorting:
+For lower-level comparisons, the `.sort{}` method can be used:
 
 ```ruby
 # Sorting in ascending order
-var keys_array = hash.keys.sort{|a,b| hash{a} <=> hash{b}}
+var keys_array = hash.keys.sort{|a,b| hash{a} <=> hash{b} }
 
 # Sorting in descending order
-var keys_array = hash.keys.sort{|a,b| hash{b} <=> hash{a}}
+var keys_array = hash.keys.sort{|a,b| hash{b} <=> hash{a} }
 ```
 
 For more methods, see: [Hash.pod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Hash/Hash.pod)
