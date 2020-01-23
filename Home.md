@@ -1,6 +1,6 @@
 # BOOK
 
-The Sidef Programming Language: http://trizen.gitbooks.io/sidef-lang/content/
+The Sidef Programming Language: https://trizen.gitbooks.io/sidef-lang/content/
 
 
 # Introduction
