@@ -317,7 +317,7 @@ Sidef defines the following list of built-in prefix operators:
 ```ruby
 >               # alias for `say`
 >>              # alias for `print`
-+               # same object (no-op)
++               # scalar context
 -               # the negative value of an object (calls `neg`)
 ++              # increments a variable's value (calls `inc`)
 --              # decrements a variable's value (calls `dec`)
