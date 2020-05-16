@@ -239,7 +239,7 @@ On the other hand, when too much precedence is defined, the order is from right 
 1+2*3           # means: (1 + (2 * 3))
 ```
 
-Starting with Sidef 2.30, the precedence can also be controlled by backslashing or preceding the operator with a dot.
+The precedence can also be controlled by backslashing or preceding the operator with a dot.
 
 ```ruby
 1 + 2 \* 3      # means: (1 + (2 * 3))
@@ -405,7 +405,7 @@ A method is a function defined for a specific type of object. For strings, we ha
 [1,2,3].length          #=> 3
 ```
 
-In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any argument.
+In many languages, method invocations require parentheses, but in Sidef the parentheses are optional when we call a method without any arguments.
 
 ### Methods
 
