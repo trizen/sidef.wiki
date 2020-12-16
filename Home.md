@@ -1665,7 +1665,7 @@ Things to remember:
  6. The keyword `break` will break a loop.
  7. Any block is an object and can be stored in variables and executed at any time.
 
-# gather/take
+## gather/take
 
 The `gather/take` construct, borrowed from Perl 6:
 
@@ -1679,7 +1679,7 @@ var arr = gather {
 say arr  #=> [1, 2, 3]
 ```
 
-# try/catch
+## try/catch
 
 The `try/catch` construct:
 
@@ -2833,6 +2833,23 @@ given (1) {
       say "true twice"
    }
 }
+```
+
+# Exceptions
+
+An exception is thrown by the `die` keyword, which, if not caught, it terminates the program with an appropriate exit code.
+
+```ruby
+try  {
+    die "I'm dead!"        # throws an exception
+}
+catch { |msg|
+    say "msg: #{msg}"      # msg: I'm dead! at test.sf line 2.
+}
+ 
+say "I'm alive..."
+die "Now I'm dead!"        # this line terminates the program
+say "Or am I?"             # Yes, you are!
 ```
 
 # Regular expressions
