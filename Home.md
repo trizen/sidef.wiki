@@ -1665,7 +1665,7 @@ Things to remember:
  6. The keyword `break` will break a loop.
  7. Any block is an object and can be stored in variables and executed at any time.
 
-# Other constructs
+# gather/take
 
 The `gather/take` construct, borrowed from Perl 6:
 
@@ -1679,18 +1679,20 @@ var arr = gather {
 say arr  #=> [1, 2, 3]
 ```
 
+# try/catch
+
 The `try/catch` construct:
 
 ```ruby
 try {
    # unsafe code here
 }
-catch { |type, msg|
-   say "[#{type}] try/catch failed with message: #{msg}"
+catch { |msg|
+   say "try/catch failed with message: #{msg}"
 }
 ```
 
-The value of `type` is either the String `"warning"` or `"error"`, while the `msg` is a String containing the warning/error text produced in the `try` branch.
+The value of `msg` is a String containing the error text produced in the `try` branch.
 
 Additionally, the `catch` branch is optional and can be omitted. If omitted and the `try` branch fails, the `nil` value is returned.
 
