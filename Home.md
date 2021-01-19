@@ -364,7 +364,10 @@ Str String
 Num Number
 RangeStr RangeString
 RangeNum RangeNumber
+Mod
 Complex
+Gauss
+Quadratic
 Math
 Pipe
 Ref
@@ -547,6 +550,9 @@ In the current implementation of the language, we have the following built-in cl
     * [Number](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Number)
       * [Complex](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Number/Complex.pod)
       * [Number](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Number/Number.pod)
+      * [Gauss](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Number/Gauss.pod)
+      * [Mod](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Number/Mod.pod)
+      * [Quadratic](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Number/Quadratic.pod)
     * [Range](https://github.com/trizen/sidef/tree/master/lib/Sidef/Types/Range)
       * [Range](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Range/Range.pod)
       * [RangeNumber](https://github.com/trizen/sidef/blob/master/lib/Sidef/Types/Range/RangeNumber.pod)
