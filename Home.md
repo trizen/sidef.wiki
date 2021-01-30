@@ -5,7 +5,7 @@ The Sidef Programming Language: https://trizen.gitbooks.io/sidef-lang/content/
 
 # Introduction
 
-Sidef is a modern, high-level, general-purpose programming language, focusing on simplicity, readability and elegance, taking the best from languages like Ruby, Go, Perl 6 and Julia.
+Sidef is a modern, high-level, general-purpose programming language, focusing on simplicity, readability and elegance, taking the best from languages like Ruby, Raku and Julia.
 
 ## Installation
 
