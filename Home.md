@@ -737,6 +737,40 @@ x += 10            # adds 10 to "x"
 say x              # prints: 15
 ```
 
+The special assignment defined-or operator `:=` can be used for changing a variable only when its value is `nil`:
+
+```ruby
+var x = nil
+x := 42        # sets x to 42
+x := 99        # x is already defined
+say x          # prints 42
+```
+
+This operator is commonly used in creating an hash of arrays:
+
+```ruby
+var hash = Hash()
+hash{:key} := [] << (1,2)
+hash{:key} := [] << 3
+say hash{:key}                #=> [1,2,3]
+```
+
+Additionally, the `:=` operator returns an lvalue:
+
+```ruby
+var hash = Hash()
+hash{:key} := 0 -> max!(10)
+hash{:key} := 0 -> max!(42)
+say hash{:key}                #=> 42
+```
+
+In addition to `:=`, there is also the defined-or operator `\\`, which can be used for checking if a value is defined:
+
+```ruby
+var x = nil
+x \\ say "x is not defined"     # prints "x is not defined"
+```
+
 ### Special variables
 
 Currently, there are only two real predefined variables: `ARGV` and `ENV`.
