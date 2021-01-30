@@ -776,7 +776,7 @@ The `map` method iterates over the anonymous array and calls the block for each 
 
 The `each` method, as the `map` method, will iterate over the array and will run the block for each element of the array, which will get assigned to the topic variable `_`, on which we call the `log` method, followed by `say`.
 
-Additionally, same as in Perl 6, we can lookup an element from an array or an hash stored inside the topic variable, using the following syntax:
+Additionally, same as in Raku, we can lookup an element from an array or an hash stored inside the topic variable, using the following syntax:
 
 ```ruby
 say [[41, 'a'], [42, 'b'], [43, 'c']].map { .[0] }          #=> [41, 42, 43]
@@ -1673,7 +1673,7 @@ Things to remember:
 
 ## gather/take
 
-The `gather/take` construct, borrowed from Perl 6:
+The `gather/take` construct, borrowed from Raku:
 
 ```ruby
 var arr = gather {
@@ -1977,7 +1977,7 @@ var new_arr arr.sort_by { .lc }
 
 ### Unroll operator
 
-It's a nice metaoperator borrowed from Perl 6, which unrolls two arrays and applies the operator on each two element-wise objects, creating a new array with the results. The operator can be a method or any other valid operator and must be enclosed between `» «` or `>> <<`.
+It's a nice metaoperator borrowed from Raku, which unrolls two arrays and applies the operator on each two element-wise objects, creating a new array with the results. The operator can be a method or any other valid operator and must be enclosed between `» «` or `>> <<`.
 
 ```ruby
 [1,2,3] »+« [4,5,6]           # [1+4, 2+5, 3+6]
