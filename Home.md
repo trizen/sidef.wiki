@@ -1681,10 +1681,16 @@ or:
 n.times { ... }
 ```
 
-Collecting `n` items can be done very concisely by using the `n.of {...}` method, which calls the given block with the values `0` to `n-1` and stores the returned object from each call, returning an Array at the end:
+Collecting `n` items can be done by using the `n.of {...}` method, which calls the given block with the values `0` to `n-1` and returns an array with the block-values from each call:
 
 ```ruby
-say 5.of {|n| 2**n }   #=> [1, 2, 4, 8, 16]
+say 5.of {|n| 2**n }     #=> [1, 2, 4, 8, 16]
+```
+
+Similarly, there is the `n.by { ... }` method, which returns the first `n` integers (`>= 0`) for which the block evaluates to a true value:
+
+```ruby
+say 5.by { .is_prime }   #=> [2, 3, 5, 7, 11]
 ```
 
 Recursive block:
@@ -1699,7 +1705,7 @@ Recursive block:
 Things to remember:
  1. `run` is used for running a block.
  2. `call` is used for calling a function.
- 3. `.each{}` method is used for iteration over arrays.
+ 3. `.each{...}` method is used for iteration over arrays.
  4. `while` is used to run the block as long as the condition is `true`.
  5. `|x,y,z|` is used to capture the block arguments in variables.
  6. The keyword `break` will break a loop.
