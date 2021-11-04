@@ -15,6 +15,12 @@ Sidef can be installed automatically from the [CPAN](https://metacpan.org/pod/di
 $ cpan Sidef
 ```
 
+To build and install without testing, add the `-T` flag:
+
+```console
+$ cpan -T Sidef
+```
+
 When the `cpan` command is not available, try:
 
 ```console
@@ -39,12 +45,23 @@ $ make test
 # make install
 ```
 
+### Packaging
+
 For packaging Sidef, run:
 
 ```console
 $ perl Build.PL --destdir "/my/package/path" --installdirs vendor
 $ ./Build test
 $ ./Build install --install_path script=/usr/bin
+```
+
+## Android installation
+
+It's also possible to install Sidef on Android, by installing [Termux](https://f-droid.org/en/packages/com.termux/) and executing the following commands:
+
+```console
+$ pkg install perl make clang libgmp libmpfr libmpc
+$ cpan -T Sidef
 ```
 
 If the installation succeeded, the `sidef` command should be available:
