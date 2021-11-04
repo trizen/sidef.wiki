@@ -15,7 +15,7 @@ Sidef can be installed automatically from the [CPAN](https://metacpan.org/pod/di
 $ cpan Sidef
 ```
 
-To build and install without testing, add the `-T` flag:
+If the testing takes a long time, add the `-T` flag to build and install Sidef without testing:
 
 ```console
 $ cpan -T Sidef
@@ -28,6 +28,8 @@ $ perl -MCPAN -e "CPAN::Shell->install(q{Sidef})"
 ```
 
 **IMPORTANT**: Sidef needs the [GMP](https://gmplib.org/), [MPFR](http://www.mpfr.org/) and [MPC](http://www.multiprecision.org/) C libraries.
+
+### Installing from git source
 
 To install Sidef manually, download the [latest version](https://github.com/trizen/sidef/archive/master.zip), unzip it and follow the installation steps:
 
@@ -55,7 +57,7 @@ $ ./Build test
 $ ./Build install --install_path script=/usr/bin
 ```
 
-## Android installation
+### Android installation
 
 It's also possible to install Sidef on Android, by installing [Termux](https://f-droid.org/en/packages/com.termux/) and executing the following commands:
 
