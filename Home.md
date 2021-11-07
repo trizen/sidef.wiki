@@ -718,7 +718,7 @@ say a   #=> 42
 say b   #=> 52
 ```
 
-### Slurpy variables:
+### Slurpy variables
 
 Slurpy variables are a special type of variables which can be initialized with a list of values, creating automatically a container to hold the data.
 
