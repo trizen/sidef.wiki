@@ -47,14 +47,23 @@ $ make test
 # make install
 ```
 
-### Packaging
+## Linux installation
 
-For packaging Sidef, run:
+### Arch Linux
+
+Sidef is available on the [AUR](https://aur.archlinux.org/packages/sidef) and can be installed using an AUR helper, like [trizen](https://github.com/trizen/trizen):
 
 ```console
-$ perl Build.PL --destdir "/my/package/path" --installdirs vendor
-$ ./Build test
-$ ./Build install --install_path script=/usr/bin
+$ trizen -S sidef
+```
+
+### Debian / Ubuntu / Linux Mint
+
+On Debian-based distributions, Sidef can be installed from the [CPAN](https://metacpan.org/dist/Sidef), by executing the following commands:
+
+```console
+$ sudo apt install libgmp-dev libmpfr-dev libmpc-dev libc-dev cpanminus
+$ sudo cpanm -n Sidef
 ```
 
 ### Android installation
@@ -95,6 +104,17 @@ It's also possible to add the following alias to `~/.bashrc` or `~/.zshrc`:
 ```bash
 alias sidef="/path/to/bin/sidef"
 ```
+
+## Packaging
+
+For packaging Sidef, run:
+
+```console
+$ perl Build.PL --destdir "/my/package/path" --installdirs vendor
+$ ./Build test
+$ ./Build install --install_path script=/usr/bin
+```
+
 
 ## Creating the first Sidef script
 
