@@ -1215,7 +1215,7 @@ By executing the above script with the `-r` argument, we will see how the code i
 $ sidef -r script.sf
 ```
 
-outputs:
+which outputs:
 
 ```ruby
 func f(g) { (g->call()) };
