@@ -1198,6 +1198,32 @@ func hello (name) {
 hello("Sidef")
 ```
 
+Unlike other programming languages, Sidef requires the arguments to be enclosed in `()` when calling a function:
+
+```ruby
+func f(g) {
+    g()
+}
+
+f({ say "foo" })        # prints "foo"
+f { say "bar" }         # this does nothing
+```
+
+By executing the above script with the `-r` argument, we will see how the code is parsed:
+
+```console
+$ sidef -r script.sf
+```
+
+outputs:
+
+```ruby
+func f(g) { (g->call()) };
+f({|_| (say("foo")) });
+f;
+{|_| (say("bar")) };
+``
+
 Recursive functions:
 
 ```ruby
