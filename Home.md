@@ -1222,7 +1222,7 @@ func f(g) { (g->call()) };
 f({|_| (say("foo")) });
 f;
 {|_| (say("bar")) };
-``
+```
 
 Recursive functions:
 
