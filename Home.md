@@ -3365,22 +3365,22 @@ nt.forprimes({|p| say p }, 0, 100)
 
 # Graphical interface
 
-Due to the fact that we can interact with Perl modules, we can also create graphical interfaces from Sidef, by using the `Gtk2` library.
+Due to the fact that we can interact with Perl modules, we can also create graphical interfaces from Sidef, by using the `Gtk3` library.
 
 ```ruby
-require('Gtk2') -> init
+Perl.eval('use Gtk3 -init')
 
-var gtk2   = %O<Gtk2>
-var window = %O<Gtk2::Window>.new
-var label  = %O<Gtk2::Label>.new('Goodbye, World!')
+var gtk3   = %O<Gtk3>
+var window = %O<Gtk3::Window>.new
+var label  = %O<Gtk3::Label>.new('Goodbye, World!')
 
 window.set_title('Goodbye, World!')
-window.signal_connect(destroy => { gtk2.main_quit })
+window.signal_connect(destroy => { gtk3.main_quit })
 
 window.add(label)
 window.show_all
 
-gtk2.main
+gtk3.main
 ```
 
 # Inlining Perl code in Sidef
