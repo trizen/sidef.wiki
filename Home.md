@@ -1,3 +1,7 @@
+# Introduction
+
+Sidef is a modern, high-level, general-purpose programming language, focusing on simplicity, readability and elegance, taking the best from languages like Ruby, Raku and Julia.
+
 # BOOK
 
 The Sidef Programming Language: https://trizen.gitbooks.io/sidef-lang/content/
@@ -7,10 +11,6 @@ The Sidef Programming Language: https://trizen.gitbooks.io/sidef-lang/content/
 The content of the wiki has been moved to: 
 
 * https://notabug.org/trizen/sidef/wiki
-
-# Introduction
-
-Sidef is a modern, high-level, general-purpose programming language, focusing on simplicity, readability and elegance, taking the best from languages like Ruby, Raku and Julia.
 
 ## Installation
 
