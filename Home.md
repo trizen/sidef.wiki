@@ -2,6 +2,11 @@
 
 The Sidef Programming Language: https://trizen.gitbooks.io/sidef-lang/content/
 
+# Full documentation
+
+The content of the wiki has been moved to: 
+
+* https://notabug.org/trizen/sidef/wiki
 
 # Introduction
 
@@ -133,12 +138,6 @@ If we save the content in a new file called **`hello.sf`**, we can execute the c
 ```console
 $ sidef hello.sf
 ```
-
-# Full documentation
-
-The content of the wiki has been moved to: 
-
-* https://notabug.org/trizen/sidef/wiki
 
 # More examples
 
