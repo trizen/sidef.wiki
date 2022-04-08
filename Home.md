@@ -13,7 +13,7 @@ The content of the wiki has been moved to:
 * https://notabug.org/trizen/sidef/wiki (main)
 * https://codeberg.org/trizen/sidef/wiki (backup)
 
-## Installation
+# Installation
 
 Sidef can be installed automatically from the [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by invoking the following command:
 
