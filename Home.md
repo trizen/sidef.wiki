@@ -4,7 +4,7 @@ Sidef is a modern, high-level, general-purpose programming language, focusing on
 
 # BOOK
 
-The Sidef Programming Language: https://trizen.gitbooks.io/sidef-lang/content/
+The Sidef Programming Language: https://trizen.gitbook.io/sidef-lang/ ([legacy](https://trizen.gitbooks.io/sidef-lang))
 
 # Full documentation
 
