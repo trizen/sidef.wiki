@@ -10,8 +10,7 @@ The Sidef Programming Language: https://trizen.gitbook.io/sidef-lang/ ([legacy](
 
 The content of the wiki has been moved to: 
 
-* https://notabug.org/trizen/sidef/wiki (main)
-* https://codeberg.org/trizen/sidef/wiki (backup)
+* https://notabug.org/trizen/sidef/wiki
 * https://github.com/trizen/sidef/blob/master/TUTORIAL.md
 
 # Installation
