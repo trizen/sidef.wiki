@@ -10,12 +10,11 @@ The Sidef Programming Language: https://trizen.gitbook.io/sidef-lang/ ([legacy](
 
 The content of the wiki has been moved to: 
 
-* https://notabug.org/trizen/sidef/wiki
-* https://github.com/trizen/sidef/blob/master/TUTORIAL.md
+* https://codeberg.org/trizen/sidef/src/branch/master/TUTORIAL.md
 
 # Installation
 
-Sidef can be installed automatically from the [CPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by invoking the following command:
+Sidef can be installed automatically from the [MetaCPAN](https://metacpan.org/pod/distribution/Sidef/lib/Sidef.pod), by invoking the following command:
 
 ```console
 $ cpan Sidef
